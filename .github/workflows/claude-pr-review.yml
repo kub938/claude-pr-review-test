@@ -1,0 +1,51 @@
+name: Claude PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:
+  group: claude-pr-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Claude PR Review
+        uses: anthropics/claude-code-action@v1
+        with:
+          # 둘 중 하나만 secret으로 등록하면 됩니다.
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Claude GitHub App 없이 워크플로 기본 토큰으로 댓글을 작성합니다.
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          track_progress: true
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            이 PR을 리뷰해 주세요. 저장소 루트의 CLAUDE.md에 있는 프로젝트 규칙을 참고하세요.
+
+            중점 사항:
+            1. 버그 및 로직 오류 (React 훅 규칙, 상태 관리, 엣지 케이스)
+            2. TypeScript 타입 안정성 (any 남용, 잘못된 타입 단언)
+            3. 보안 (XSS, dangerouslySetInnerHTML, 민감 정보 노출)
+            4. 성능 (불필요한 리렌더, 메모리 누수, effect cleanup 누락)
+            5. 가독성과 유지보수성
+
+            구체적인 문제는 해당 라인에 인라인 코멘트로 남기고,
+            전체 요약은 PR 최상위 코멘트로 남겨 주세요. 리뷰는 한국어로 작성하세요.
+          claude_args: |
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
