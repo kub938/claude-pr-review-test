@@ -1,0 +1,20 @@
+{
+  "sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec",
+  "introduced_on": "",
+  "baseline_monthly_resolved": {},
+  "baseline_is_sample": true,
+  "issue_key_prefix": "GH-",
+  "branch_issue_pattern": "(?:^|/)(?:issue-?)?(\\d+)(?:-|$)",
+  "pages_base_url": "https://kub938.github.io/claude-pr-review-test",
+  "module_depth": 0,
+  "ignore_patterns": [
+    "**/package-lock.json",
+    "**/yarn.lock",
+    "**/pnpm-lock.yaml",
+    "**/*.snap",
+    "**/__snapshots__/**",
+    "**/*.md",
+    "**/*.lock",
+    "docs/issues/**"
+  ]
+}
