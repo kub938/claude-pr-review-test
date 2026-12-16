@@ -68,7 +68,14 @@ def test_inject_twice_is_same():
     assert once.count(MARK_START) == 1 and once.index(MARK_START) < once.index("</body>")
 
 
+def test_empty_months_filled_with_zero():
+    from report import fill_months
+    got = fill_months({"2026-08": 2}, {"introduced_on": "2026-06-03"}, today="2026-09")
+    assert got == {"2026-06": 0, "2026-07": 0, "2026-08": 2, "2026-09": 0}
+
+
 if __name__ == "__main__":
+    test_empty_months_filled_with_zero()
     test_inject_twice_is_same()
     test_view_before_merge_and_accuracy()
     test_month_is_kst_and_issue_counted_once()

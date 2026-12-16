@@ -84,11 +84,26 @@ def after_intro(results: list[dict], cfg: dict) -> list[dict]:
             str(r.get("merged_at"))[:10] >= start]
 
 
+def fill_months(counts: dict[str, int], cfg: dict, today: str | None = None) -> dict[str, int]:
+    """도입월부터 이번 달까지 해결이 0건인 달도 0으로 채운다 (빠지면 월평균이 부풀려짐)."""
+    start = (cfg.get("introduced_on") or "")[:7]
+    if not start:
+        return counts
+    end = max([today or datetime.now().strftime("%Y-%m")] + list(counts))
+    y, m = int(start[:4]), int(start[5:7])
+    out = {}
+    while f"{y:04d}-{m:02d}" <= end:
+        key = f"{y:04d}-{m:02d}"
+        out[key] = counts.get(key, 0)
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
 # ------------------------------------------------------------- 섹션들 ----
 
 def section_resolved(results, cfg) -> str:
     before = {str(k): int(v) for k, v in (cfg.get("baseline_monthly_resolved") or {}).items()}
-    after = resolved_by_month(after_intro(results, cfg))
+    after = fill_months(resolved_by_month(after_intro(results, cfg)), cfg)
     sample = cfg.get("baseline_is_sample", True)
 
     out = ["## 1. 월별 해결 이슈 수 (주 지표)"]
