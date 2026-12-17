@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#23 태블릿 너비에서 하단 Documentation / Connect with us 영역 레이아웃 깨짐</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/claude-pr-review-test/issues/23">이슈 #23</a></span>
+    <span>작성 기준 커밋 <code>aa847a2</code></span>
+    <span>2026-12-17</span>
+  </div>
+  <h1>태블릿 너비에서 하단 Documentation / Connect with us 영역 레이아웃 깨짐</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <p>브라우저 너비를 1024px 근처(iPad 가로)로 줄이면, 하단 Documentation / Connect with us 두 영역이 좌우 배치에서 위아래 배치로 바뀌는데, 이때 구분선과 구분선 양끝의 삼각형(ticks), 간격이 어긋나 보입니다. 1025px ↔ 1024px을 오가면 화면이 확 튀며, 기대 동작은 너비가 바뀌어도 자연스럽게 정렬되는 것입니다. 모바일(375px)도 함께 확인 요청이 있습니다.</p>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 230" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="10" y="20" width="120" height="44" rx="8"/><text x="70" y="47" text-anchor="middle">index.html</text></g>
+      <path class="edge" d="M130,42 L170,42" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="170" y="20" width="120" height="44" rx="8"/><text x="230" y="47" text-anchor="middle">main.tsx</text></g>
+      <path class="edge" d="M290,42 L330,42" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="310" y="34" text-anchor="middle">render</text>
+      <g class="node hot"><rect x="330" y="20" width="130" height="44" rx="8"/><text x="395" y="47" text-anchor="middle">App.tsx (마크업)</text></g>
+      <path class="edge" d="M395,64 L395,110" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="460" y="92" text-anchor="middle">className / id</text>
+      <g class="node hot"><rect x="300" y="110" width="190" height="44" rx="8"/><text x="395" y="137" text-anchor="middle">App.css (@media 1024px)</text></g>
+      <g class="node"><rect x="560" y="110" width="190" height="44" rx="8"/><text x="655" y="137" text-anchor="middle">index.css (#root, 타이포)</text></g>
+      <path class="edge" d="M560,132 L490,132" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="525" y="124" text-anchor="middle">var(--border)</text>
+      <g class="node"><rect x="300" y="180" width="190" height="40" rx="8"/><text x="395" y="204" text-anchor="middle">public/icons.svg (아이콘)</text></g>
+      <path class="edge" d="M395,154 L395,180" marker-end="url(#arrow)"/>
+    </svg>
+  </div>
+
+  <h2>모듈별 동작</h2>
+
+  <div class="card hot">
+    <h3><code>src/App.css</code> <span class="badge role">스타일</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>하단 영역(<code>#next-steps</code>, <code>#docs</code>, <code>#social</code>, <code>#spacer</code>, <code>.ticks</code>)의 레이아웃과 반응형 규칙을 정의합니다.</dd>
+      <dt>입력</dt><dd>뷰포트 너비. 모든 반응형 규칙이 같은 기준 <code>@media (max-width: 1024px)</code>를 씁니다. 1024px는 "모바일" 쪽에 포함되고 1025px부터 데스크톱입니다.</dd>
+      <dt>동작</dt><dd>데스크톱(≥1025px): <code>#next-steps</code>는 가로 flex, 자식 <code>div</code>는 <code>flex: 1 1 0</code>·패딩 32px, <code>#docs</code>는 오른쪽 1px 구분선. ≤1024px: <code>flex-direction: column</code>, 패딩 24px 20px, <code>#docs</code>는 구분선이 오른쪽에서 아래쪽으로 바뀌고 <code>text-align: center</code>. 버튼 목록 <code>ul</code>은 <code>flex-wrap</code> + 각 <code>li</code>가 <code>calc(50% - 8px)</code>로 2열이 됩니다. <code>#spacer</code> 높이는 88px → 48px.</dd>
+      <dt>출력</dt><dd>한 픽셀 경계에서 구분선 위치(세로선 → 가로선), 패딩, 높이, 정렬이 한꺼번에 바뀝니다.</dd>
+      <dt>이슈 관계</dt><dd>이슈가 말하는 "구분선과 간격이 어긋남"의 직접 원인 후보. 전환이 점진적이지 않고 한 지점에서 모든 값이 동시에 바뀝니다.</dd>
+    </dl>
+    <pre><code><span class="ln">73</span>#next-steps {
+<span class="ln">74</span>  display: flex;
+<span class="ln">75</span>  border-top: 1px solid var(--border);
+<span class="ln">78</span>  &amp; &gt; div { flex: 1 1 0; padding: 32px; ... }
+<span class="hl"><span class="ln">92</span>  @media (max-width: 1024px) {</span>
+<span class="hl"><span class="ln">93</span>    flex-direction: column;</span>
+<span class="ln">94</span>    text-align: center;
+<span class="ln">95</span>  }
+<span class="ln">98</span>#docs {
+<span class="ln">99</span>  border-right: 1px solid var(--border);
+<span class="hl"><span class="ln">101</span>  @media (max-width: 1024px) {</span>
+<span class="hl"><span class="ln">102</span>    border-right: none;</span>
+<span class="hl"><span class="ln">103</span>    border-bottom: 1px solid var(--border);</span></code></pre>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.css#L73-L105">src/App.css:73-105</a>
+    ·
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.css#L107-L154">버튼 목록 src/App.css:107-154</a>
+    ·
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.css#L156-L184">spacer / ticks src/App.css:156-184</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>.ticks</code> (<code>src/App.css:164-184</code>) <span class="badge role">장식 구분선</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>구분선 양끝에 작은 삼각형(<code>::before</code>, <code>::after</code>)을 그려 "눈금" 모양을 만듭니다.</dd>
+      <dt>동작</dt><dd><code>position: absolute; top: -4.5px</code>에 5px 투명 border 삼각형. 높이 0인 <code>div</code>에 붙어 있어 선 자체는 다른 요소(<code>#next-steps</code>의 <code>border-top</code>, <code>#spacer</code>의 <code>border-top</code>)에 의존합니다.</dd>
+      <dt>이슈 관계</dt><dd>삼각형은 항상 두 줄 사이 경계에 고정되지만, 위쪽 선은 <code>#next-steps</code>의 높이·패딩 변화(가로 → 세로 배치)로 위치가 크게 달라져 "ticks가 어긋나 보이는" 인상을 줄 수 있습니다. <span class="badge guess">추정</span> 브라우저에서 시각 확인은 하지 않았습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">164</span>.ticks {
+<span class="ln">165</span>  position: relative;
+<span class="ln">166</span>  width: 100%;
+<span class="hl"><span class="ln">172</span>    top: -4.5px;</span>
+<span class="ln">173</span>    border: 5px solid transparent;</code></pre>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.css#L164-L184">src/App.css:164-184</a>
+  </div>
+
+  <div class="card">
+    <h3><code>src/App.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>하단 영역의 마크업. 상태 없이 정적 JSX입니다 (<code>useState</code>는 위쪽 카운터에만 사용).</dd>
+      <dt>동작</dt><dd><code>&lt;div className="ticks"&gt;</code>(33행) → <code>&lt;section id="next-steps"&gt;</code> 안에 <code>#docs</code>, <code>#social</code> 두 <code>div</code>(35-114행) → 다시 <code>.ticks</code>(116행) → <code>#spacer</code>(117행). <code>.ticks</code>가 <code>#next-steps</code> 위·아래에 한 번씩, 총 두 번 쓰입니다.</dd>
+      <dt>이슈 관계</dt><dd>레이아웃 자체는 CSS가 결정하며, 마크업에는 너비에 따른 분기가 없습니다. <code>#social</code>에는 세로 배치 시 윗영역과 구분하는 별도 선이 없고, 구분은 <code>#docs</code>의 <code>border-bottom</code>에만 의존합니다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.tsx#L33-L117">src/App.tsx:33-117</a>
+  </div>
+
+  <div class="card">
+    <h3><code>src/index.css</code> <span class="badge role">전역 스타일</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>--border</code> 등 CSS 변수, <code>#root</code>(너비 1126px, 좌우 1px 테두리, 세로 flex), 타이포.</dd>
+      <dt>동작</dt><dd>같은 1024px 기준으로 루트 폰트 18px → 16px(28-30행), <code>h1</code> 56 → 36px·마진 변경(80-83행), <code>h2</code> 24 → 20px(90-92행)로 바뀝니다.</dd>
+      <dt>이슈 관계</dt><dd><code>rem/em</code>이 아닌 px 위주지만 <code>line-height: 145%</code>와 폰트 크기 변화가 <code>#next-steps</code> 높이 변화에 더해져 전환 시 도약이 커집니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/index.css#L28-L30">src/index.css:28-30</a>
+    ·
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/index.css#L53-L63">#root src/index.css:53-63</a>
+    ·
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/index.css#L76-L93">제목 src/index.css:76-93</a>
+  </div>
+
+  <div class="card">
+    <h3><code>src/main.tsx</code> / <code>index.html</code> <span class="badge role">진입점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>index.html</code>의 <code>#root</code>에 <code>main.tsx</code>가 <code>&lt;App /&gt;</code>을 <code>StrictMode</code>로 렌더합니다.</dd>
+      <dt>이슈 관계</dt><dd>직접 관련 없음. 다만 <code>#root</code>가 모든 하단 영역의 부모 컨테이너입니다.</dd>
+    </dl>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>브라우저가 <code>App</code>의 JSX를 렌더하고 <code>App.css</code>, <code>index.css</code>를 적용한다 (너비 1025px 이상).</li>
+      <li><code>#next-steps</code>는 가로 flex: <code>#docs</code>와 <code>#social</code>이 50:50, 사이에 <code>#docs</code>의 세로 구분선(<code>border-right</code>).</li>
+      <li>사용자가 너비를 1024px로 줄인다 → <code>@media (max-width: 1024px)</code>가 활성화된다.</li>
+      <li class="hot"><code>flex-direction: column</code>으로 바뀌며 구분선이 세로선(<code>border-right</code>) → 가로선(<code>border-bottom</code>)으로 바뀌고, 패딩 32px → 24px 20px, 텍스트 정렬 left → center, 버튼 목록 2열 wrap, 루트 폰트와 제목 크기 축소, <code>#spacer</code> 88px → 48px이 <strong>한 번에</strong> 적용된다. <span class="badge hot">증상 발생</span></li>
+      <li class="hot">전체 높이와 구분선·ticks 상대 위치가 즉시 바뀌므로 1025px ↔ 1024px을 오가면 화면이 튄다. <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>이슈 발생 지점</h2>
+  <div class="card hot">
+    <p><strong>확인된 사실:</strong> 하단 영역의 반응형 전환은 모두 <code>src/App.css</code>와 <code>src/index.css</code>의 단일 브레이크포인트 <code>max-width: 1024px</code>에 몰려 있고, 전환 시점에 방향, 구분선 종류, 패딩, 정렬, 폰트 크기, 높이가 동시에 바뀝니다(<a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.css#L73-L105">App.css:73-105</a>). 또한 세로 배치에서 두 번째 영역(<code>#social</code>)에는 별도 구분선이 없고, 첫 영역 하단선과 <code>.ticks</code>·<code>#spacer</code>의 선에 의존합니다.</p>
+    <p><strong>추정:</strong> <span class="badge guess">추정</span> 1025px 부근 가로 배치에서 <code>#social</code>의 버튼 4개(GitHub, Discord, X.com, Bluesky)는 <code>flex-wrap</code>이 없는 한 줄 <code>ul</code>(App.css:107-112)이라 폭이 좁아지면 한 줄에 압축되어 간격이 어긋날 수 있습니다. 또 <code>.ticks</code>의 삼각형(top: -4.5px)이 전환 전후 위쪽 선과 다른 요소의 선에 걸치는 위치가 달라 어긋나 보일 수 있습니다. 실제 렌더링은 확인하지 않았습니다.</p>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>1025px 전후(예: 1025, 1100, 1024)에서 실제 스크린샷으로 어느 요소의 선이 어긋나는지 확인이 필요합니다. 코드만으로는 픽셀 단위 위치를 단정할 수 없습니다.</li>
+    <li>데스크톱 폭에서 <code>#social</code> 버튼 4개가 한 줄에 들어가는지(넘치거나 줄어드는지) 확인이 필요합니다.</li>
+    <li>375px 모바일: 1024px 이하 규칙을 그대로 쓰므로 2열 wrap, 중앙 정렬이 적용됩니다. 별도 모바일 전용 브레이크포인트는 코드에 없습니다.</li>
+    <li>다크 모드의 <code>#social .button-icon</code> 필터(index.css:48-50)는 레이아웃과 무관하나, 확인 시 함께 보면 좋습니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.css"><code>src/App.css</code></a> — 하단 영역 레이아웃과 1024px 미디어 쿼리, ticks</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.tsx"><code>src/App.tsx</code></a> — 하단 영역 마크업</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/index.css"><code>src/index.css</code></a> — 전역 변수, #root, 폰트/제목 반응형</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/main.tsx"><code>src/main.tsx</code></a> — 진입점</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "GH-23", "generated_at": "2026-12-17T15:50:58+00:00", "files": ["src/App.css", "src/index.css", "src/App.tsx", "index.html", "src/main.tsx"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { opacity: 1; border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function lock(vote, text) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (buttons[i].getAttribute("data-vote") === vote) buttons[i].className = "cbm-picked";
+    }
+    msg.textContent = text;
+  }
+
+  var previous = store(voteKey);
+  if (previous) lock(previous, "이미 '" + (LABELS[previous] || previous) + "'(으)로 투표하셨어요.");
+
+  function send(vote) {
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 투표할 수 있어요."; return; }
+    var reason = "";
+    if (vote === "wrong") {
+      reason = (window.prompt("어떤 부분이 틀렸나요? (선택, 비워도 돼요)") || "").trim().slice(0, 300);
+    }
+    lock(vote, "전송 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: vote, reason: reason }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) { store(voteKey, vote); lock(vote, "감사합니다! 투표가 기록됐어요."); }
+        else if (res.error === "already_voted") { store(voteKey, res.vote); lock(res.vote, "이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 투표하셨어요."); }
+        else { unlock("전송 실패: " + res.error); }
+      })
+      .catch(function () { unlock("전송에 실패했어요. 잠시 후 다시 눌러 주세요."); });
+  }
+
+  function unlock(text) {
+    for (var i = 0; i < buttons.length; i++) { buttons[i].disabled = false; buttons[i].className = ""; }
+    msg.textContent = text;
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-vote")); };
+  }
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
