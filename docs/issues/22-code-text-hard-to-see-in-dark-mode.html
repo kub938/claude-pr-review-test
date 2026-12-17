@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#22 다크 모드에서 코드 글자가 잘 안 보여요</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/claude-pr-review-test/issues/22">이슈 #22</a></span>
+    <span>작성 기준 커밋 <code>aa847a2</code></span>
+    <span>2026-12-17</span>
+  </div>
+  <h1>다크 모드에서 코드 글자가 잘 안 보여요</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <p>macOS 다크 모드에서 "Edit <code>src/App.tsx</code> and save to test <code>HMR</code>" 문장의 코드 부분이 배경과 색이 비슷해 거의 안 보인다는 보고입니다. 라이트 모드는 정상이며, 시스템 설정을 다크로 바꾸면 재현된다고 합니다. 스크린샷은 없습니다.</p>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 150" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="10" y="50" width="140" height="50" rx="8"/><text x="80" y="80" text-anchor="middle">main.tsx</text></g>
+      <path class="edge" d="M150,75 L200,75" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="200" y="50" width="140" height="50" rx="8"/><text x="270" y="80" text-anchor="middle">App.tsx</text></g>
+      <path class="edge" d="M340,75 L400,75" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="370" y="68" text-anchor="middle">&lt;code&gt;</text>
+      <g class="node hot"><rect x="400" y="50" width="160" height="50" rx="8"/><text x="480" y="80" text-anchor="middle">index.css (code)</text></g>
+      <path class="edge" d="M560,75 L610,75" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="610" y="50" width="140" height="50" rx="8"/><text x="680" y="80" text-anchor="middle">index.css (:root)</text></g>
+    </svg>
+  </div>
+
+  <h2>모듈별 동작</h2>
+  <div class="card">
+    <h3><code>src/main.tsx</code> <span class="badge role">진입점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>./index.css</code>를 import하고 <code>&lt;App /&gt;</code>을 <code>#root</code>에 렌더합니다.</dd>
+      <dt>이슈 관계</dt><dd>전역 스타일(<code>index.css</code>)이 여기서 로드됩니다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/main.tsx#L3-L9">src/main.tsx:3-9</a>
+  </div>
+
+  <div class="card">
+    <h3><code>src/App.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>히어로·카운터·링크 화면. 문제의 문장을 렌더합니다.</dd>
+      <dt>동작</dt><dd><code>&lt;code&gt;</code> 요소 두 개를 별도 클래스·인라인 스타일 없이 렌더합니다.</dd>
+      <dt>이슈 관계</dt><dd>이슈의 두 요소(<code>src/App.tsx</code>, <code>HMR</code>)가 여기 있습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">20</span>&lt;p&gt;
+<span class="hl"><span class="ln">21</span>  Edit &lt;code&gt;src/App.tsx&lt;/code&gt; and save to test &lt;code&gt;HMR&lt;/code&gt;</span>
+<span class="ln">22</span>&lt;/p&gt;</code></pre>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.tsx#L20-L22">src/App.tsx:20-22</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>src/index.css</code> <span class="badge role">전역 스타일</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>색상 변수와 <code>code</code> 스타일을 정의합니다. <code>App.css</code>에는 <code>code</code> 규칙이 없습니다.</dd>
+      <dt>동작</dt><dd><code>code</code>는 글자색 <code>var(--text-h)</code>, 배경 <code>var(--code-bg)</code>를 씁니다. 다크 모드(<code>prefers-color-scheme: dark</code>)에서는 변수가 <code>--text-h: #f3f4f6</code>, <code>--code-bg: #1f2028</code>, <code>--bg: #16171d</code>로 바뀝니다.</dd>
+      <dt>이슈 관계</dt><dd>코드 글자색과 배경은 대비가 충분히 큽니다(밝은 글자 on 어두운 배경). 반면 코드 박스 배경(<code>#1f2028</code>)과 페이지 배경(<code>#16171d</code>)은 거의 구분되지 않습니다. 보고된 "안 보임"이 이 박스 경계 구분 부족을 뜻하는지는 확인되지 않았습니다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">98</span>code,
+<span class="ln">99</span>.counter {
+<span class="ln">100</span>  font-family: var(--mono);
+<span class="ln">101</span>  display: inline-flex;
+<span class="ln">102</span>  border-radius: 4px;
+<span class="hl"><span class="ln">103</span>  color: var(--text-h);</span>
+<span class="ln">104</span>}
+<span class="ln">105</span>
+<span class="ln">106</span>code {
+<span class="ln">107</span>  font-size: 15px;
+<span class="ln">108</span>  line-height: 135%;
+<span class="ln">109</span>  padding: 4px 8px;
+<span class="hl"><span class="ln">110</span>  background: var(--code-bg);</span>
+<span class="ln">111</span>}</code></pre>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/index.css#L98-L111">src/index.css:98-111</a> ·
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/index.css#L33-L47">다크 변수 src/index.css:33-47</a>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>OS를 다크로 설정하고 페이지를 엽니다.</li>
+      <li><code>main.tsx</code>가 <code>index.css</code>를 로드하고 <code>App</code>을 렌더합니다.</li>
+      <li><code>@media (prefers-color-scheme: dark)</code>가 매치되어 <code>:root</code> 변수가 다크 값으로 바뀝니다.</li>
+      <li><code>&lt;code&gt;</code> 요소가 <code>color: #f3f4f6</code>, <code>background: #1f2028</code>로 그려집니다.</li>
+      <li class="hot">코드 박스가 페이지 배경(<code>#16171d</code>)과 거의 같아 보입니다 <span class="badge hot">증상 발생 지점</span> <span class="badge guess">추정</span></li>
+    </ol>
+  </div>
+
+  <h2>이슈 발생 지점</h2>
+  <div class="card hot">
+    <p><strong>확인된 사실:</strong> 다크 모드의 <code>code</code> 글자색은 <code>#f3f4f6</code>, 배경은 <code>#1f2028</code>이라 글자와 코드 배경 사이 대비는 높습니다. 다른 파일에서 <code>code</code> 색을 덮어쓰는 규칙도 찾지 못했습니다. 그래서 CSS만 읽어서는 "글자가 배경에 묻힌다"는 증상이 설명되지 않습니다.</p>
+    <p><strong>가능한 해석:</strong> 코드 박스 배경과 페이지 배경의 차이가 매우 작아 박스가 보이지 않는 것을 말하는 것일 수 있습니다. <span class="badge guess">추정</span></p>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>실제 다크 모드 스크린샷이나 브라우저 정보가 필요합니다. 정적 분석만으로는 재현하지 못했습니다.</li>
+    <li>보고자가 말한 "안 보임"이 글자색인지 박스 경계인지 확인이 필요합니다.</li>
+    <li><code>.counter</code>(버튼)도 같은 규칙에 묶여 있어, <code>code</code> 스타일을 바꾸면 버튼에도 영향이 갑니다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/index.css"><code>src/index.css</code></a> — 색상 변수와 <code>code</code> 스타일</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.tsx"><code>src/App.tsx</code></a> — 문제의 문장 렌더</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/App.css"><code>src/App.css</code></a> — <code>.counter</code> 등 컴포넌트 스타일(<code>code</code> 규칙 없음)</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/aa847a27145d66e56e851bc1c6a61c063c93b816/src/main.tsx"><code>src/main.tsx</code></a> — 진입점</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "GH-22", "generated_at": "2026-12-17T15:49:57+00:00", "files": ["src/index.css", "src/App.tsx", "src/App.css"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { opacity: 1; border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function lock(vote, text) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (buttons[i].getAttribute("data-vote") === vote) buttons[i].className = "cbm-picked";
+    }
+    msg.textContent = text;
+  }
+
+  var previous = store(voteKey);
+  if (previous) lock(previous, "이미 '" + (LABELS[previous] || previous) + "'(으)로 투표하셨어요.");
+
+  function send(vote) {
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 투표할 수 있어요."; return; }
+    var reason = "";
+    if (vote === "wrong") {
+      reason = (window.prompt("어떤 부분이 틀렸나요? (선택, 비워도 돼요)") || "").trim().slice(0, 300);
+    }
+    lock(vote, "전송 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: vote, reason: reason }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) { store(voteKey, vote); lock(vote, "감사합니다! 투표가 기록됐어요."); }
+        else if (res.error === "already_voted") { store(voteKey, res.vote); lock(res.vote, "이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 투표하셨어요."); }
+        else { unlock("전송 실패: " + res.error); }
+      })
+      .catch(function () { unlock("전송에 실패했어요. 잠시 후 다시 눌러 주세요."); });
+  }
+
+  function unlock(text) {
+    for (var i = 0; i < buttons.length; i++) { buttons[i].disabled = false; buttons[i].className = ""; }
+    msg.textContent = text;
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-vote")); };
+  }
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
