@@ -1,0 +1,6 @@
+{
+  "id": "hj09",
+  "sha": "3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2",
+  "title": "Lighthouse 검사 시 404 에러가 콘솔에 찍혀요",
+  "body": "배포된 사이트를 Lighthouse로 검사하면 콘솔에 404 에러가 기록돼서 Best Practices 점수가 깎여요. 어떤 리소스 요청이 404가 나는지 확인이 필요해요."
+}

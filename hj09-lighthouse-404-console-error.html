@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighthouse 검사 시 404 에러가 콘솔에 찍혀요</title>
+<style>
+:root{--bg:#fff;--surface:#f6f7f9;--border:#e2e5ea;--text:#1d2330;--muted:#5d6675;--accent:#2f6feb;--hot:#d1242f;--hot-soft:#fdecee;--guess:#9a6700;--guess-soft:#fff4d6;--code-bg:#f3f4f6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--surface:#171b23;--border:#2a303b;--text:#e6e9ef;--muted:#9aa3b2;--accent:#6ea8fe;--hot:#ff6b6b;--hot-soft:#3a1d22;--guess:#e3b341;--guess-soft:#3a2f12;--code-bg:#1d222b}}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,"Apple SD Gothic Neo",sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}
+h1{font-size:26px}h2{font-size:19px;margin:36px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}h3{font-size:16px;margin:0 0 6px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:12px 0}.card.hot{border-color:var(--hot);background:var(--hot-soft)}
+.badge{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid}.badge.guess{color:var(--guess);background:var(--guess-soft);border-color:var(--guess)}.badge.hot{color:var(--hot);border-color:var(--hot)}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow-x:auto}pre code{background:none;padding:0}
+.ln{color:var(--muted);display:inline-block;width:3ch;text-align:right;margin-right:12px}
+svg text{fill:var(--text);font:13px sans-serif}.node rect{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.node.hot rect{fill:var(--hot-soft);stroke:var(--hot)}.edge{stroke:var(--muted);stroke-width:1.5;fill:none}
+ol.flow li{margin:6px 0}ol.flow li.hot{color:var(--hot)}
+.meta{color:var(--muted);font-size:13px}
+</style></head><body><main>
+<div class="meta">이슈 번호 없음(hj09) · 작성 기준 커밋 <code>3cf4a97</code></div>
+<h1>Lighthouse 검사 시 404 에러가 콘솔에 찍혀요</h1>
+
+<h2>이슈 요약</h2>
+<div class="card"><p>배포된 사이트를 Lighthouse로 검사하면 콘솔에 404 에러가 남아 Best Practices 점수가 깎인다. 어떤 리소스 요청이 404인지는 이슈에 적혀 있지 않아, 코드에서 <b>초기 로드 시 요청되는 리소스</b>를 전부 따라가 후보를 좁혔다. 실제 404 URL은 배포 환경의 DevTools Network 탭이나 Lighthouse 리포트로 확인해야 한다.</p></div>
+
+<h2>연관 모듈 지도</h2>
+<div class="card"><svg viewBox="0 0 760 230" width="100%" role="img" aria-label="모듈 관계도">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#888"/></marker></defs>
+<g class="node"><rect x="10" y="85" width="140" height="50" rx="8"/><text x="80" y="115" text-anchor="middle">브라우저/Lighthouse</text></g>
+<path class="edge" d="M150,110L230,110" marker-end="url(#a)"/>
+<g class="node"><rect x="230" y="85" width="140" height="50" rx="8"/><text x="300" y="115" text-anchor="middle">nginx.conf</text></g>
+<path class="edge" d="M370,100L450,40" marker-end="url(#a)"/><path class="edge" d="M370,110L450,110" marker-end="url(#a)"/><path class="edge" d="M370,120L450,180" marker-end="url(#a)"/>
+<g class="node hot"><rect x="450" y="15" width="290" height="50" rx="8"/><text x="595" y="45" text-anchor="middle">index.html (favicon 링크, hotjar)</text></g>
+<g class="node hot"><rect x="450" y="85" width="290" height="50" rx="8"/><text x="595" y="115" text-anchor="middle">fonts.css → /fonts/*.woff2</text></g>
+<g class="node"><rect x="450" y="155" width="290" height="50" rx="8"/><text x="595" y="185" text-anchor="middle">App.tsx → GET /api/v1/auth/login</text></g>
+</svg></div>
+
+<h2>모듈별 동작</h2>
+<div class="card hot"><h3><code>frontend/index.html</code> <span class="badge hot">후보 1</span></h3>
+<p>진입 HTML. <code>/favicon/favicon-96x96.png</code>를 아이콘으로 선언하지만 <code>type="image/svg+xml"</code>로 잘못 표기돼 있다(실제는 PNG). <code>public/favicon/</code>에는 <code>favicon-32x32.png</code>, <code>favicon-96x96.png</code>만 있고 <b><code>/favicon.ico</code>는 없다</b>. 브라우저/Lighthouse는 <code>&lt;link rel="icon"&gt;</code>가 있어도 경우에 따라 <code>/favicon.ico</code>를 따로 요청할 수 있다 <span class="badge guess">추정</span>. 또 Hotjar 스크립트를 외부(static.hotjar.com)에서 로드한다.</p>
+<pre><code><span class="ln">4</span>&lt;link rel="icon" type="image/svg+xml" href="/favicon/favicon-96x96.png" /&gt;</code></pre>
+<a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/index.html#L4-L4">frontend/index.html:4</a></div>
+
+<div class="card hot"><h3><code>frontend/nginx.conf</code> <span class="badge hot">후보 2</span></h3>
+<p>정적 파일 서빙 설정. 확인한 사실: <code>.ico|png|jpg|jpeg|svg</code>와 <code>js|css|...</code> 확장자 location은 <code>try_files $uri =404</code>라서 <b>없는 이미지/ico 파일은 실제 404</b>를 반환한다. 반면 <code>error_page 404 =200 /index.html</code>이 있어 일반 경로는 200으로 바뀌지만, 이 location들에서는 <code>try_files ... =404</code>의 404가 internal redirect로 <code>error_page</code>를 타므로 최종 응답이 어떻게 되는지는 환경에서 확인 필요 <span class="badge guess">추정</span>. <code>.woff2</code>, <code>.txt</code>는 확장자 location에 걸리지 않고 <code>location /</code>의 SPA fallback으로 가서 파일이 없으면 index.html(200)이 내려간다(콘솔엔 폰트 파싱 오류가 찍힐 수 있음).</p>
+<pre><code><span class="ln">22</span>location ~* \.(ico|png|jpg|jpeg|svg)$ {
+<span class="ln">23</span>    root /usr/share/nginx/html;
+<span class="ln">24</span>    try_files $uri =404;
+<span class="ln">32</span>}
+<span class="ln">37</span>error_page 404 =200 /index.html;</code></pre>
+<a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/nginx.conf#L21-L26">frontend/nginx.conf:21-26</a></div>
+
+<div class="card"><h3><code>frontend/src/style/fonts.css</code> <span class="badge guess">후보 3</span></h3>
+<p><code>index.css</code>가 import. 폰트를 <code>/fonts/...woff2</code> 절대 경로로 요청한다. 확인한 파일: <code>public/fonts/</code>에 LINESeed, NEXON, <code>woff2-subset/</code>에 Pretendard Bold/SemiBold/Medium/Regular 모두 존재하므로 경로 자체는 맞다. 다만 LINESeed·NEXON은 <code>format("truetype")</code>인데 파일은 woff2라 형식 불일치 경고가 날 수 있다(404는 아님). 또 <code>font-weight: light</code>는 유효하지 않은 값이다.</p>
+<a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/src/style/fonts.css#L1-L15">frontend/src/style/fonts.css:1-15</a></div>
+
+<div class="card"><h3><code>frontend/src/App.tsx</code> + <code>src/api/userAuth.ts</code> <span class="badge guess">후보 4</span></h3>
+<p>마운트 시 <code>useEffect</code>에서 <code>GET /api/v1/auth/login</code>을 호출해 로그인 여부를 확인하고, 실패하면 <code>setIsLoggedIn(false)</code>만 한다. 비로그인 상태(Lighthouse는 항상 비로그인)에서는 이 요청이 401/403 등 4xx를 반환하고 브라우저 콘솔에 네트워크 에러가 찍힌다. 404인지는 서버 응답을 봐야 한다 <span class="badge guess">추정</span>. 또 <code>useSSE</code>도 연결을 시도하는지는 확인하지 않았다.</p>
+<a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/src/App.tsx#L17-L31">frontend/src/App.tsx:17-31</a> · <a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/src/api/userAuth.ts#L3-L5">userAuth.ts:3-5</a></div>
+
+<div class="card"><h3><code>frontend/public/robots.txt</code>, <code>vite.config.ts</code></h3>
+<p><code>robots.txt</code>는 존재한다. <code>vite.config.ts</code>의 <code>removeConsole</code>은 앱 코드의 console 호출만 제거하며 브라우저가 자동으로 찍는 네트워크 에러 로그는 막지 못한다.</p></div>
+
+<h2>동작 흐름</h2>
+<div class="card"><ol class="flow">
+<li>Lighthouse가 배포 URL을 비로그인 상태로 로드 → nginx가 <code>index.html</code> 반환</li>
+<li>HTML 파싱 중 <code>/favicon/favicon-96x96.png</code>와 Hotjar 스크립트 요청</li>
+<li>CSS 로드 후 <code>/fonts/*.woff2</code> 요청</li>
+<li><code>main.tsx</code> 실행 → <code>App</code> 마운트 → <code>/api/v1/auth/login</code> 요청</li>
+<li class="hot">이 중 하나 이상이 4xx/404 응답 → 콘솔에 에러 기록 → Best Practices 감점 <span class="badge hot">증상 발생</span></li>
+</ol></div>
+
+<h2>이슈 발생 지점</h2>
+<div class="card hot"><p>코드만으로는 단일 원인을 확정할 수 없다. 정적 파일 쪽에서 <b>확실히 없는 파일은 <code>/favicon.ico</code></b>이고(nginx의 <code>.ico</code> location이 <code>=404</code> 처리), 그 외 Hotjar 로드나 비로그인 상태의 인증 확인 요청이 후보다. <span class="badge guess">추정</span></p></div>
+
+<h2>추가로 확인할 점</h2>
+<ul><li>배포 사이트에서 DevTools Network 탭의 404 URL 확인(<code>/favicon.ico</code> 여부).</li>
+<li><code>/api/v1/auth/login</code>의 비로그인 응답 코드.</li>
+<li><code>hooks/sse</code>가 초기 로드 때 요청을 보내는지(미확인).</li>
+<li>배포 서버가 이 <code>nginx.conf</code>를 그대로 쓰는지, 앞단 프록시가 있는지.</li></ul>
+
+<h2>참고 파일</h2>
+<ul>
+<li><a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/index.html"><code>frontend/index.html</code></a> — favicon 링크, Hotjar</li>
+<li><a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/nginx.conf"><code>frontend/nginx.conf</code></a> — 정적 파일/404 처리</li>
+<li><a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/src/style/fonts.css"><code>frontend/src/style/fonts.css</code></a> — 폰트 요청</li>
+<li><a href="https://github.com/kub938/hello-job/blob/3cf4a971e6d7b4f55aa0d591ab25590ecbf110f2/frontend/src/App.tsx"><code>frontend/src/App.tsx</code></a> — 초기 인증 API 호출</li>
+</ul>
+<footer class="meta">issue-explainer 스킬로 생성됨 · 작성 시점 커밋 기준</footer>
+</main></body></html>
