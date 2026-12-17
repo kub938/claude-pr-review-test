@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>면접 자기소개 화면에서 헤더 메뉴가 강조돼요</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span>이슈 hj03 (번호 없음)</span>
+    <span>작성 기준 커밋 <code>3a357bb</code></span>
+    <span>2026-12-17</span>
+  </div>
+  <h1>면접 자기소개 화면에서 헤더 메뉴가 강조돼요</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <p>면접 진행 중 자기소개 화면으로 이동하면 헤더 메뉴 하나가 강조(<code>text-accent</code>)된다. 이 화면은 헤더 메뉴에 해당하는 페이지가 아니므로 어떤 메뉴도 강조되면 안 된다는 것이 이슈의 기대 동작이다.</p>
+    <p>이슈 본문에는 정확한 URL이 없다. 코드상 "자기소개"에 해당하는 면접 화면은 <code>/interview/cover-letter</code>(자기소개서 기반 질문 선택)로 보이며, 이 경우를 기준으로 설명한다 <span class="badge guess">추정</span></p>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 210" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="10" y="30" width="170" height="50" rx="8"/><text x="95" y="60" text-anchor="middle">routes.tsx</text></g>
+      <path class="edge" d="M180,55 L260,55" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="260" y="30" width="190" height="50" rx="8"/><text x="355" y="60" text-anchor="middle">DefaultLayout.tsx</text></g>
+      <path class="edge" d="M450,55 L530,55" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="490" y="48" text-anchor="middle">render</text>
+      <g class="node hot"><rect x="530" y="30" width="200" height="50" rx="8"/><text x="630" y="60" text-anchor="middle">Header.tsx</text></g>
+      <path class="edge" d="M355,80 L355,130" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="395" y="110" text-anchor="middle">Outlet</text>
+      <g class="node"><rect x="260" y="130" width="190" height="50" rx="8"/><text x="355" y="160" text-anchor="middle">CoverLetterQuestionPage</text></g>
+      <g class="node"><rect x="10" y="130" width="190" height="50" rx="8"/><text x="105" y="160" text-anchor="middle">CategorySelectModal</text></g>
+      <path class="edge" d="M200,155 L260,155" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="230" y="148" text-anchor="middle">navigate</text>
+    </svg>
+  </div>
+
+  <h2>모듈별 동작</h2>
+
+  <div class="card hot">
+    <h3><code>frontend/src/components/Common/Header.tsx</code> <span class="badge role">컴포넌트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>상단 헤더. 메뉴 3개(기업/직무분석, 자기소개서, 모의 면접)를 렌더하고 현재 경로에 맞는 메뉴를 <code>text-accent</code>로 강조한다.</dd>
+      <dt>입력</dt><dd><code>useLocation().pathname</code> (<code>nowPath</code>), <code>isMinimize</code> prop</dd>
+      <dt>동작</dt><dd>메뉴마다 <code>nowPath</code>를 문자열 비교한다. 첫 메뉴는 <code>===</code>, 나머지 둘은 <code>=== || includes(...)</code> 이다.</dd>
+      <dt>출력</dt><dd>조건이 참인 <code>&lt;li&gt;</code>에 <code>text-accent</code> 클래스</dd>
+      <dt>이슈 관계</dt><dd>경로가 <code>/interview/cover-letter</code>이면 "자기소개서"(<code>includes("/cover-letter")</code>)와 "모의 면접"(<code>includes("/interview")</code>) 두 조건이 모두 참이 되어 둘 다 강조된다.</dd>
+    </dl>
+    <pre><code><span class="ln">16</span>const pathName = ["/corporate-search", "/cover-letter", "/interview"];
+<span class="ln">87</span>&lt;li className={`${nowPath === pathName[0] &amp;&amp; "text-accent "}`}&gt;
+<span class="hl"><span class="ln">93</span>  nowPath === pathName[1] || nowPath.includes("/cover-letter")</span>
+<span class="hl"><span class="ln">102</span> nowPath === pathName[2] || nowPath.includes("/interview")</span></code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/components/Common/Header.tsx#L87-L108">Header.tsx:87-108</a>
+    <p>참고: 첫 메뉴의 클래스는 조건이 거짓일 때 <code>false</code> 문자열이 클래스에 들어가는 형태다(동작 영향은 없음).</p>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/routes/routes.tsx</code> <span class="badge role">라우터</span></h3>
+    <dl>
+      <dt>역할</dt><dd>URL과 페이지/레이아웃 연결.</dd>
+      <dt>동작</dt><dd><code>interview</code> 라우트는 <code>DefaultLayout</code>(Header 포함) 아래에 있고, 자식으로 <code>cover-letter</code>, <code>:category</code>(cs/cover-letter/personality), <code>practice</code> 등이 있다.</dd>
+      <dt>이슈 관계</dt><dd>면접 하위 화면은 모두 Header가 있는 레이아웃에서 렌더되므로, 헤더가 현재 경로를 보고 메뉴를 강조하는 로직이 그대로 적용된다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/routes/routes.tsx#L109-L143">routes.tsx:109-143</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/components/layouts/DefaultLayout.tsx</code> <span class="badge role">레이아웃</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>&lt;Header /&gt;</code> + <code>&lt;Outlet /&gt;</code>. Header에 prop을 넘기지 않아 항상 메뉴 모드(<code>isMinimize=false</code>)이다.</dd>
+      <dt>이슈 관계</dt><dd>면접 화면에서 메뉴를 숨기거나 강조를 끌 수 있는 수단(prop 등)이 현재 전달되지 않는다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/components/layouts/DefaultLayout.tsx#L4-L13">DefaultLayout.tsx:4-13</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/pages/Interview/components/CategorySelectModal.tsx</code> <span class="badge role">모달</span></h3>
+    <dl>
+      <dt>역할</dt><dd>면접 카테고리 선택. <code>question</code> 타입에서 "cover-letter"를 고르면 <code>/interview/cover-letter</code>로 이동한다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/pages/Interview/components/CategorySelectModal.tsx#L38-L56">CategorySelectModal.tsx:38-56</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/pages/Interview/pages/CoverLetterQuestionPage.tsx</code> <span class="badge role">페이지</span></h3>
+    <dl>
+      <dt>역할</dt><dd>자기소개서 기반 질문 선택 화면. 이슈에서 말하는 "자기소개 화면"의 후보 <span class="badge guess">추정</span></dd>
+    </dl>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 모의 면접 → 카테고리 모달에서 "자기소개서"를 선택한다 → <code>handleSelectCategory</code></li>
+      <li><code>navigate("/interview/cover-letter")</code> 호출</li>
+      <li>라우터가 <code>DefaultLayout</code> → <code>InterviewPage</code> → <code>CoverLetterQuestionPage</code>를 렌더하고 Header도 같이 렌더된다.</li>
+      <li><code>Header</code>가 <code>useLocation()</code>으로 <code>nowPath = "/interview/cover-letter"</code>를 얻는다.</li>
+      <li class="hot">"자기소개서" li: <code>nowPath.includes("/cover-letter")</code> → true → <code>text-accent</code>. "모의 면접" li: <code>includes("/interview")</code> → true → <code>text-accent</code> <span class="badge hot">증상 발생</span></li>
+    </ol>
+  </div>
+
+  <h2>이슈 발생 지점</h2>
+  <div class="card hot">
+    <p><code>Header.tsx:93</code>의 <code>nowPath.includes("/cover-letter")</code>와 <code>:102</code>의 <code>nowPath.includes("/interview")</code>가 부분 문자열 매칭이라, 메뉴의 최상위 페이지가 아닌 하위 경로(<code>/interview/cover-letter</code> 등)에서도 참이 된다. 특히 <code>/interview/cover-letter</code>는 두 메뉴를 동시에 강조한다 (확인됨: 코드 읽기 기준).</p>
+    <p>"어떤 메뉴도 강조되면 안 된다"는 기대 동작은, 면접 진행 화면(<code>/interview/*</code>)에서 "모의 면접"도 강조하지 않는다는 뜻인지, 자기소개서 메뉴만 잘못 강조되는 것인지 이슈 본문만으로는 불분명하다 <span class="badge guess">추정</span></p>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>이슈의 "자기소개 화면"이 정확히 어느 URL인지 (<code>/interview/cover-letter</code>, <code>/interview/personality</code>, <code>/interview/practice</code> 등).</li>
+    <li><code>/interview/select</code> 같은 면접 진입 화면에서는 "모의 면접" 강조가 유지되어야 하는지.</li>
+    <li>브라우저에서 실제 렌더링은 확인하지 않았다(코드 분석만).</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/components/Common/Header.tsx"><code>frontend/src/components/Common/Header.tsx</code></a> — 메뉴 강조 로직</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/routes/routes.tsx"><code>frontend/src/routes/routes.tsx</code></a> — 면접 라우트 구성</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/components/layouts/DefaultLayout.tsx"><code>frontend/src/components/layouts/DefaultLayout.tsx</code></a> — Header 포함 레이아웃</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/pages/Interview/components/CategorySelectModal.tsx"><code>frontend/src/pages/Interview/components/CategorySelectModal.tsx</code></a> — 면접 화면 진입</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/3a357bb05b4122d700344991320dc8618d7f099e/frontend/src/pages/Interview/pages/CoverLetterQuestionPage.tsx"><code>frontend/src/pages/Interview/pages/CoverLetterQuestionPage.tsx</code></a> — 자기소개서 질문 화면</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
