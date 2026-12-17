@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 폰트 파일이 중복으로 로드돼요</title>
+<style>
+  :root { --bg:#fff; --surface:#f6f7f9; --border:#e2e5ea; --text:#1d2330; --muted:#5d6675; --accent:#2f6feb; --accent-soft:#e8f0fe; --hot:#d1242f; --hot-soft:#fdecee; --guess:#9a6700; --guess-soft:#fff4d6; --code-bg:#f3f4f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --surface:#171b23; --border:#2a303b; --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea8fe; --accent-soft:#1b2a44; --hot:#ff6b6b; --hot-soft:#3a1d22; --guess:#e3b341; --guess-soft:#3a2f12; --code-bg:#1d222b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",sans-serif; }
+  main { max-width:920px; margin:0 auto; padding:32px 16px 64px; }
+  a { color:var(--accent); }
+  h1 { font-size:26px; line-height:1.3; margin:4px 0 8px; }
+  h2 { font-size:19px; margin:40px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  h3 { font-size:16px; margin:0 0 6px; }
+  .meta { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:12px 0; }
+  .card.hot { border-color:var(--hot); background:var(--hot-soft); }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; vertical-align:middle; }
+  .badge.hot { color:var(--hot); background:var(--hot-soft); border:1px solid var(--hot); }
+  .badge.guess { color:var(--guess); background:var(--guess-soft); border:1px solid var(--guess); }
+  .badge.role { color:var(--accent); background:var(--accent-soft); }
+  dl { display:grid; grid-template-columns:96px 1fr; gap:6px 12px; margin:10px 0 0; }
+  dt { color:var(--muted); font-size:13px; } dd { margin:0; }
+  code { font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--code-bg); padding:1px 5px; border-radius:4px; }
+  pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }
+  pre code { background:none; padding:0; display:block; }
+  .ln { color:var(--muted); user-select:none; display:inline-block; width:3ch; text-align:right; margin-right:12px; }
+  .hl { background:var(--hot-soft); display:inline-block; width:100%; }
+  .diagram { overflow-x:auto; }
+  .diagram svg { display:block; margin:0 auto; max-width:100%; height:auto; }
+  .diagram svg text { fill:var(--text); font:13px -apple-system,"Apple SD Gothic Neo",sans-serif; }
+  .diagram .node rect { fill:var(--surface); stroke:var(--border); stroke-width:1.5; }
+  .diagram .node.hot rect { fill:var(--hot-soft); stroke:var(--hot); }
+  .diagram .edge { stroke:var(--muted); stroke-width:1.5; fill:none; }
+  .diagram .edge-label { fill:var(--muted); font-size:11px; }
+  ol.flow { list-style:none; counter-reset:step; padding:0; margin:12px 0; }
+  ol.flow li { counter-increment:step; position:relative; padding:8px 12px 8px 44px; border-left:2px solid var(--border); margin-left:14px; }
+  ol.flow li::before { content:counter(step); position:absolute; left:-15px; top:8px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13px; display:grid; place-items:center; }
+  ol.flow li.hot { border-left-color:var(--hot); }
+  ol.flow li.hot::before { background:var(--hot); color:#fff; }
+  ul.files { padding-left:18px; }
+  footer { margin-top:48px; color:var(--muted); font-size:12px; }
+  @media (max-width:560px) { dl { grid-template-columns:1fr; } dt { margin-top:6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span>이슈 번호 없음 (local)</span><span>작성 기준 커밋 <code>63dc418</code></span><span>2026-12-17</span></div>
+  <h1>같은 폰트 파일이 중복으로 로드돼요</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card"><p>첫 화면 로딩 시 네트워크 탭에 같은 웹폰트 요청이 두 번 나가고, 로딩 성능 측정에도 폰트 로딩이 중복으로 잡힙니다. 기대 동작은 Pretendard 폰트(Bold/Regular)가 한 번씩만 내려받아지는 것입니다.</p></div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 230" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node hot"><rect x="20" y="20" width="230" height="60" rx="8"/><text x="135" y="46" text-anchor="middle">frontend/index.html</text><text x="135" y="64" text-anchor="middle">&lt;link rel="preload"&gt; ×2</text></g>
+      <g class="node hot"><rect x="20" y="140" width="230" height="60" rx="8"/><text x="135" y="166" text-anchor="middle">frontend/src/index.css</text><text x="135" y="184" text-anchor="middle">@font-face "Pretendard" ×2</text></g>
+      <g class="node"><rect x="500" y="20" width="240" height="60" rx="8"/><text x="620" y="46" text-anchor="middle">/fonts/Pretendard-*.subset.woff2</text><text x="620" y="64" text-anchor="middle">(public/fonts에 없음)</text></g>
+      <g class="node"><rect x="500" y="140" width="240" height="60" rx="8"/><text x="620" y="166" text-anchor="middle">/fonts/woff2-subset/</text><text x="620" y="184" text-anchor="middle">Pretendard-*.subset.woff2</text></g>
+      <path class="edge" d="M250,50 L500,50" marker-end="url(#arrow)"/><text class="edge-label" x="375" y="42" text-anchor="middle">preload 요청</text>
+      <path class="edge" d="M250,170 L500,170" marker-end="url(#arrow)"/><text class="edge-label" x="375" y="162" text-anchor="middle">폰트 사용 시 요청</text>
+    </svg>
+  </div>
+
+  <h2>모듈별 동작</h2>
+  <div class="card hot">
+    <h3><code>frontend/index.html</code> <span class="badge role">HTML 진입점</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Pretendard Bold/Regular 폰트를 HTML 파싱 직후 미리 받도록 <code>preload</code> 힌트를 선언한다.</dd>
+      <dt>동작</dt><dd>두 <code>&lt;link rel="preload" as="font"&gt;</code>가 <code>/fonts/Pretendard-Bold.subset.woff2</code>, <code>/fonts/Pretendard-Regular.subset.woff2</code>를 요청한다.</dd>
+      <dt>이슈 관계</dt><dd>이 경로에는 <code>woff2-subset/</code> 디렉터리가 빠져 있다. <code>public/fonts/</code> 바로 아래에는 해당 파일이 없고 실제 파일은 <code>public/fonts/woff2-subset/</code> 안에 있다.</dd>
+    </dl>
+    <pre><code><span class="ln">6</span>&lt;link
+<span class="ln">7</span>  rel="preload"
+<span class="hl"><span class="ln">8</span>  href="/fonts/Pretendard-Bold.subset.woff2"</span>
+<span class="ln">9</span>  as="font" type="font/woff2" crossorigin
+<span class="ln">10</span>/&gt;</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/63dc4182f98b88613e530a557497b49bec2abe54/frontend/index.html#L6-L19">frontend/index.html:6-19</a>
+  </div>
+  <div class="card hot">
+    <h3><code>frontend/src/index.css</code> <span class="badge role">스타일</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Pretendard(700/400)를 <code>@font-face</code>로 정의하고 <code>:root</code> 기본 폰트로 지정한다.</dd>
+      <dt>동작</dt><dd>페이지가 이 폰트를 쓰면 브라우저가 <code>src</code>의 <code>url(...)</code>을 요청한다. 경로는 <code>/fonts/woff2-subset/Pretendard-*.subset.woff2</code>다. <code>local()</code>이 먼저 있어 설치된 폰트가 있으면 네트워크 요청이 없다.</dd>
+      <dt>이슈 관계</dt><dd>preload URL과 문자열이 달라 브라우저는 서로 다른 리소스로 보고 각각 요청한다.</dd>
+    </dl>
+    <pre><code><span class="ln">42</span>@font-face {
+<span class="ln">43</span>  font-family: "Pretendard";
+<span class="ln">44</span>  font-weight: 700;
+<span class="ln">45</span>  font-display: swap;
+<span class="ln">46</span>  src: local("Pretendard Bold"),
+<span class="hl"><span class="ln">47</span>    url("/fonts/woff2-subset/Pretendard-Bold.subset.woff2") format("woff2");</span>
+<span class="ln">48</span>}</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/63dc4182f98b88613e530a557497b49bec2abe54/frontend/src/index.css#L42-L56">frontend/src/index.css:42-56</a>
+    · 기본 폰트 적용: <a href="https://github.com/kub938/hello-job/blob/63dc4182f98b88613e530a557497b49bec2abe54/frontend/src/index.css#L246-L248">index.css:246-248</a>
+  </div>
+  <div class="card">
+    <h3><code>frontend/public/fonts/</code> <span class="badge role">정적 자산</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Vite가 그대로 루트(<code>/fonts/...</code>)에 서빙하는 폰트 파일 위치.</dd>
+      <dt>구성</dt><dd><code>LINESeedSansKR-Regular.woff2</code>, <code>NEXONLv1GothicLight.woff2</code>, <code>woff2-subset/Pretendard-{Bold,Regular}.subset.woff2</code>.</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h3><code>frontend/vite.config.ts</code> / <code>nginx/conf.d/default.conf</code> <span class="badge role">빌드·서빙</span></h3>
+    <dl>
+      <dt>역할</dt><dd>Vite는 폰트 관련 설정이 없다(<code>public/</code> 정적 복사). nginx <code>location /</code>가 정적/SPA 요청을 처리한다.</dd>
+      <dt>이슈 관계</dt><dd>존재하지 않는 preload 경로가 404가 되는지 SPA fallback으로 <code>index.html</code>이 오는지는 서버 설정에 달려 있다. <span class="badge guess">추정</span> (nginx 설정은 끝까지 읽지 않음)</dd>
+    </dl>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>브라우저가 <code>index.html</code>을 받아 파싱한다.</li>
+      <li class="hot"><code>head</code>의 preload 두 개가 <code>/fonts/Pretendard-*.subset.woff2</code>를 요청한다. <span class="badge hot">첫 번째 요청</span></li>
+      <li><code>main.tsx</code>가 로드되고 <code>index.css</code>가 적용되어 <code>@font-face</code>가 등록된다.</li>
+      <li class="hot">텍스트 렌더링에 Pretendard가 필요해지면 <code>/fonts/woff2-subset/Pretendard-*.subset.woff2</code>를 요청한다. preload URL과 달라 preload 캐시를 재사용하지 못한다. <span class="badge hot">두 번째 요청 · 증상 발생</span></li>
+      <li>네트워크 탭과 성능 측정에 폰트 요청이 Bold/Regular마다 두 번씩 나타난다.</li>
+    </ol>
+  </div>
+
+  <h2>이슈 발생 지점</h2>
+  <div class="card hot">
+    <p><b>확인된 사실:</b> <code>index.html</code>의 preload URL(<code>/fonts/Pretendard-*.subset.woff2</code>)과 <code>index.css</code> <code>@font-face</code>의 URL(<code>/fonts/woff2-subset/Pretendard-*.subset.woff2</code>)이 서로 다르고, <code>public/fonts/</code> 바로 아래에는 Pretendard 파일이 없다. 브라우저는 preload 결과를 URL이 같은 요청에만 재사용하므로 두 경로는 별개의 요청이 된다.</p>
+    <p><span class="badge guess">추정</span> preload가 존재하지 않는 경로를 가리키므로 응답은 404이거나 SPA fallback HTML일 수 있고, 어느 쪽이든 폰트로는 쓰이지 않는 낭비 요청이다. 로컬 개발 서버와 배포 nginx에서 응답이 다를 수 있다.</p>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>배포 환경에서 preload 경로의 실제 응답 코드(404 vs 200 HTML).</li>
+    <li>이전에 폰트 경로를 <code>woff2-subset/</code>로 옮기면서 <code>index.html</code>만 갱신되지 않았는지(git 이력 미확인).</li>
+    <li><code>crossorigin</code> 속성 불일치로 인한 중복 가능성은 이 경로 불일치와 별개로 확인이 필요하다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/hello-job/blob/63dc4182f98b88613e530a557497b49bec2abe54/frontend/index.html"><code>frontend/index.html</code></a> — preload 선언</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/63dc4182f98b88613e530a557497b49bec2abe54/frontend/src/index.css"><code>frontend/src/index.css</code></a> — @font-face 정의와 기본 폰트</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/63dc4182f98b88613e530a557497b49bec2abe54/frontend/vite.config.ts"><code>frontend/vite.config.ts</code></a> — 빌드 설정(폰트 관련 설정 없음)</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/63dc4182f98b88613e530a557497b49bec2abe54/nginx/conf.d/default.conf"><code>nginx/conf.d/default.conf</code></a> — 정적 파일 서빙</li>
+  </ul>
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
