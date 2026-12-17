@@ -1,7 +1,11 @@
 {
   "sink_url": "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec",
-  "introduced_on": "",
-  "baseline_monthly_resolved": {},
+  "introduced_on": "2026-06-03",
+  "baseline_monthly_resolved": {
+    "2026-03": 6,
+    "2026-04": 7,
+    "2026-05": 5
+  },
   "baseline_is_sample": true,
   "issue_key_prefix": "GH-",
   "branch_issue_pattern": "(?:^|/)(?:issue-?)?(\\d+)(?:-|$)",
