@@ -1,0 +1,95 @@
+name: Codebase Map Replay
+
+# 과거 버그를 "고치기 직전" 시점에서 다시 분석해 정확도와 토큰 사용량을 재는 워크플로
+#  - 대상 저장소를 고치기 직전 커밋(depth 1)으로 받는다. 이후 커밋이 없어서 해결 내용을 볼 수 없다
+#  - 이슈 내용은 replay/cases.json 에서 읽는다 (GitHub 이슈를 만들지 않아서 기존 explainer가 돌지 않음)
+#  - main 에 push 하지 않고 HTML · manifest · 실행 기록을 artifact로 남긴다
+
+on:
+  workflow_dispatch:
+    inputs:
+      case_id:
+        description: "replay/cases.json 의 케이스 id (예: hj01)"
+        required: true
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: 도구 저장소 받기
+        uses: actions/checkout@v6
+        with:
+          path: _tool
+
+      - name: 케이스 읽기 · 도구 옮기기
+        id: case
+        run: |
+          mkdir -p "$RUNNER_TEMP/cbm" "$RUNNER_TEMP/tool"
+          CASES=_tool/.github/codebase-map/replay/cases.json
+          jq -e --arg id "${{ inputs.case_id }}" '.cases[] | select(.id == $id)' "$CASES" > "$RUNNER_TEMP/case.json"
+          echo "repo=$(jq -r .target_repo "$CASES")" >> "$GITHUB_OUTPUT"
+          echo "sha=$(jq -r .sha "$RUNNER_TEMP/case.json")" >> "$GITHUB_OUTPUT"
+          cp -r _tool/.claude "$RUNNER_TEMP/tool/.claude"
+          rm -rf _tool
+
+      - name: 대상 저장소를 고치기 직전 시점으로 받기
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ steps.case.outputs.repo }}
+          ref: ${{ steps.case.outputs.sha }}
+          fetch-depth: 1
+
+      - name: 스킬 넣기 · 이슈 본문 준비
+        run: |
+          mkdir -p .claude/skills docs/issues
+          cp -r "$RUNNER_TEMP/tool/.claude/skills/issue-explainer" .claude/skills/
+          {
+            echo "제목: $(jq -r .title "$RUNNER_TEMP/case.json")"
+            echo
+            jq -r .body "$RUNNER_TEMP/case.json"
+          } > "$RUNNER_TEMP/cbm/issue.md"
+
+      - name: Generate issue explanation
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            REPO: ${{ steps.case.outputs.repo }}
+            COMMIT: ${{ steps.case.outputs.sha }}
+
+            .claude/skills/issue-explainer/SKILL.md 스킬을 사용해서 아래 이슈에 대한 설명 HTML을 만드세요.
+            이슈 번호는 없습니다. 이슈 본문은 ${{ runner.temp }}/cbm/issue.md 에 있습니다 (gh issue view 를 쓰지 마세요).
+            HTML 경로: docs/issues/${{ inputs.case_id }}-<slug>.html
+            코드 링크의 저장소는 REPO, 커밋은 COMMIT 을 쓰세요.
+            스킬의 1~5단계만 합니다. 6단계(커밋, push, 이슈 댓글)는 하지 마세요.
+
+            추가로 ${{ runner.temp }}/cbm/manifest.json 을 Write 도구로 만드세요.
+               { "files": ["frontend/src/...", "..."] }
+               - 이 이슈를 해결하려면 수정해야 할 가능성이 높은 파일을 관련도 높은 순서로, 최대 15개
+               - 저장소 루트 기준 상대 경로, 실제로 존재하는 파일만
+               - "읽어볼 만한 파일"이 아니라 "고칠 곳"을 앞에 둔다
+          claude_args: |
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(git rev-parse:*),Bash(git log:*),Bash(mkdir:*),Bash(git status:*)"
+            --add-dir ${{ runner.temp }}/cbm
+
+      - name: 결과 모으기
+        if: always()
+        run: |
+          mkdir -p out
+          cp docs/issues/${{ inputs.case_id }}-*.html out/ 2>/dev/null || echo "HTML 없음"
+          cp "$RUNNER_TEMP/cbm/manifest.json" out/ 2>/dev/null || echo "manifest 없음"
+          cp "$RUNNER_TEMP/case.json" out/
+          cp "${{ steps.claude.outputs.execution_file }}" out/execution.json 2>/dev/null || echo "실행 기록 없음"
+
+      - name: artifact 업로드
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-${{ inputs.case_id }}
+          path: out/
