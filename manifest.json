@@ -1,0 +1,1 @@
+{ "files": ["frontend/src/api/instance.ts", "frontend/src/api/api.ts", "frontend/src/App.tsx", "frontend/src/store/userStore.ts", "frontend/src/api/jobRoleAnalysisApi.ts", "frontend/src/components/Error/RouterErrorHandler.tsx", "frontend/src/api/userAuth.ts"] }

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span>이슈 hj07 (번호 없음, 로컬 본문)</span>
+    <span>작성 기준 커밋 <code>91bc03e</code></span>
+    <span>2026-12-17</span>
+  </div>
+  <h1>로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <p>로그인 세션이 만료된 상태에서 기능을 쓰면 서버가 401을 반환하지만 화면에는 안내가 없고 동작만 실패합니다. 기대 동작은 401을 <b>공통으로</b> 처리해 사용자가 다시 로그인하도록 안내하는 것입니다.</p>
+    <p>코드를 보면 axios 인스턴스가 세 개(<code>plainApi</code>, <code>authApi</code>, <code>api</code>)이고 401 처리가 각각 다릅니다. 이 문서는 그 차이를 정리합니다.</p>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 300" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="10" y="20" width="170" height="44" rx="8"/><text x="95" y="47" text-anchor="middle">*Api.ts (authApi 사용)</text></g>
+      <g class="node"><rect x="10" y="130" width="170" height="44" rx="8"/><text x="95" y="157" text-anchor="middle">jobRoleAnalysisApi.ts</text></g>
+      <g class="node"><rect x="10" y="230" width="170" height="44" rx="8"/><text x="95" y="257" text-anchor="middle">plainApi 호출부</text></g>
+      <path class="edge" d="M180,42 L270,42" marker-end="url(#arrow)"/>
+      <path class="edge" d="M180,140 L270,70" marker-end="url(#arrow)"/>
+      <path class="edge" d="M180,160 L270,230" marker-end="url(#arrow)"/>
+      <path class="edge" d="M180,252 L270,252" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="270" y="20" width="190" height="50" rx="8"/><text x="365" y="49" text-anchor="middle">instance.ts: authApi</text></g>
+      <g class="node hot"><rect x="270" y="130" width="190" height="50" rx="8"/><text x="365" y="159" text-anchor="middle">api.ts: api</text></g>
+      <g class="node hot"><rect x="270" y="228" width="190" height="50" rx="8"/><text x="365" y="257" text-anchor="middle">instance.ts: plainApi</text></g>
+      <path class="edge" d="M460,45 L540,45" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="500" y="38" text-anchor="middle">refresh 실패 / 재401</text>
+      <g class="node"><rect x="540" y="20" width="200" height="50" rx="8"/><text x="640" y="49" text-anchor="middle">userStore.isLoginAlert</text></g>
+      <path class="edge" d="M640,70 L640,110" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="540" y="110" width="200" height="50" rx="8"/><text x="640" y="139" text-anchor="middle">App.tsx → toast</text></g>
+    </svg>
+  </div>
+
+  <h2>모듈별 동작</h2>
+
+  <div class="card">
+    <h3><code>frontend/src/api/instance.ts</code> — <code>authApi</code> <span class="badge role">axios 인스턴스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>쿠키가 필요한 API용 인스턴스(<code>withCredentials: true</code>). 대부분의 API 모듈이 사용.</dd>
+      <dt>동작</dt><dd>401이면 <code>/api/v1/auth/refresh</code>로 재발급 후 원 요청 재시도. 재발급이 실패하면 <code>invalidRefreshToken()</code>으로 스토어의 <code>isLoggedIn=false</code>, <code>isLoginAlert=true</code>를 설정. 재시도 후에도 401이거나 refresh 요청 자체가 401이면 <code>case 401</code>에서 같은 함수를 호출.</dd>
+      <dt>이슈 관계</dt><dd>이 경로는 안내가 나가도록 이미 구현돼 있음. 다만 안내는 <code>App.tsx</code> 토스트에 의존.</dd>
+    </dl>
+    <pre><code><span class="ln">139</span>try {
+<span class="ln">140</span>  await authApi.post("/api/v1/auth/refresh");
+<span class="ln">141</span>  return authApi(originalRequest);
+<span class="ln">142</span>} catch (refreshError) {
+<span class="hl"><span class="ln">146</span>  invalidRefreshToken();</span>
+<span class="ln">148</span>  return Promise.reject(refreshError);
+<span class="ln">149</span>}</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts#L126-L164">instance.ts:126-164</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>frontend/src/api/api.ts</code> — <code>api</code> <span class="badge role">axios 인스턴스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>쿠키를 쓰는 또 다른 인스턴스. <code>jobRoleAnalysisApi.getJobBookMarks</code>(<code>jobRoleAnalysisApi.ts:24-28</code>)가 사용하는 것을 확인.</dd>
+      <dt>동작</dt><dd>401에서 토큰 재발급을 시도하지 않고, 스토어도 건드리지 않으며, <code>alert</code> 후 <code>/login</code>으로 강제 이동.</dd>
+      <dt>이슈 관계</dt><dd><code>authApi</code>와 처리 방식이 달라 "공통 처리"가 아님. 재발급 없이 곧바로 이동해 access token만 만료된 경우에도 로그아웃 처럼 동작.</dd>
+    </dl>
+    <pre><code><span class="ln">42</span>case 401:
+<span class="ln">43</span>  console.error(...);
+<span class="hl"><span class="ln">47</span>  alert("인증이 만료되었습니다");</span>
+<span class="hl"><span class="ln">48</span>  window.location.replace("/login");</span>
+<span class="ln">49</span>  break;</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/api.ts#L42-L49">api.ts:42-49</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>frontend/src/api/instance.ts</code> — <code>plainApi</code> <span class="badge role">axios 인스턴스</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>쿠키 없는 API용. 이 저장소 <code>frontend/src</code>에서 <code>plainApi</code>를 참조하는 파일은 <code>instance.ts</code> 자신뿐임(grep 확인) — 즉 현재 호출부 없음.</dd>
+      <dt>동작</dt><dd>401이면 개발자용 문구 alert("쿠키를 포함하지 않는 요청을 보내는 인스턴스 입니다…") 후 <code>/</code>로 이동.</dd>
+      <dt>이슈 관계</dt><dd>사용자 안내로 부적절하지만 호출부가 없어 현재 증상과는 직접 관련 없을 가능성이 큼.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts#L56-L65">instance.ts:56-65</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/store/userStore.ts</code> <span class="badge role">zustand 스토어</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>isLoggedIn</code>, <code>isLoginAlert</code> 등 인증 상태 보관. 인터셉터가 <code>useAuthStore.getState()</code>로 컴포넌트 밖에서 값을 바꿈.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/store/userStore.ts#L6-L18">userStore.ts:6-18</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/App.tsx</code> <span class="badge role">루트 컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>&lt;Outlet/&gt;</code>과 <code>&lt;Toaster/&gt;</code>를 렌더하고, <code>isLoginAlert</code>가 true가 되면 "현재 로그아웃 상태입니다" 토스트(로그인 버튼 포함)를 띄운 뒤 false로 되돌림.</dd>
+      <dt>이슈 관계</dt><dd>안내 UI의 유일한 수신처. 메시지는 "로그아웃 상태" 문구라 "세션 만료"를 명시하지 않음.</dd>
+    </dl>
+    <pre><code><span class="ln">33</span>if (isLoginAlert) {
+<span class="ln">34</span>  toast("현재 로그아웃 상태입니다", {
+<span class="ln">35</span>    id: "login-alert", ...
+<span class="ln">42</span>  setIsLoginAlert(false);
+<span class="ln">43</span>}</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/App.tsx#L32-L44">App.tsx:32-44</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/components/Error/RouterErrorHandler.tsx</code> <span class="badge role">라우터 에러 UI</span></h3>
+    <dl>
+      <dt>역할</dt><dd>라우트 로더가 던진 <code>ErrorResponse</code>가 401이면 "로그인 하기" 버튼이 있는 화면을 보여줌. axios 401과는 별개 경로(axios 에러는 <code>isRouteErrorResponse</code>가 아님).</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/components/Error/RouterErrorHandler.tsx#L20-L26">RouterErrorHandler.tsx:20-26</a>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>세션 만료 상태에서 사용자가 기능을 사용 → <code>authApi.xxx()</code> 호출</li>
+      <li>서버가 401 응답 → <code>authApi</code> 응답 인터셉터 진입 (<code>instance.ts:100</code>)</li>
+      <li><code>/auth/refresh</code> 호출 → refresh token도 만료면 실패 → <code>invalidRefreshToken()</code> → <code>isLoginAlert=true</code></li>
+      <li><code>App.tsx</code> effect가 토스트 표시 후 <code>isLoginAlert=false</code></li>
+      <li class="hot">그러나 <code>api</code> 인스턴스를 쓰는 요청(<code>getJobBookMarks</code>)은 재발급 없이 alert+강제 이동, <code>plainApi</code>는 개발자용 alert+<code>/</code> 이동 <span class="badge hot">처리 불일치</span></li>
+      <li class="hot">호출한 쪽은 <code>Promise.reject</code>된 에러를 받음. 컴포넌트/훅에서 에러를 따로 처리하지 않으면 화면 변화 없이 실패 <span class="badge hot">증상</span> <span class="badge guess">추정</span></li>
+    </ol>
+  </div>
+
+  <h2>이슈 발생 지점</h2>
+  <div class="card hot">
+    <p><b>확인된 사실:</b> 401 처리가 인스턴스마다 다릅니다. <code>authApi</code>만 스토어+토스트 경로를 쓰고, <code>api</code>는 alert+리다이렉트, <code>plainApi</code>는 개발자용 alert입니다. 공통 처리 지점이 없습니다.</p>
+    <p><b>추정:</b> 보고된 "아무 안내가 없다"는 증상은 토스트가 뜨기 전에 사라지거나(<code>id: "login-alert"</code>로 중복 방지, 즉시 <code>false</code>로 리셋), 토스트가 <code>App</code> 렌더 트리 밖에서는 안 뜨거나, 호출 측 <code>catch</code>에서 에러를 삼키는 경우일 수 있습니다. 코드만으로는 재현해 확인하지 못했습니다. <span class="badge guess">추정</span></p>
+    <p>또한 초기 로드 시 <code>App.tsx</code>의 <code>checkLogin</code>이 401을 받으면 <code>authApi</code> 인터셉터가 재발급 실패로 토스트를 띄울 수 있어, 비로그인 방문자에게도 같은 안내가 나올 수 있습니다. <span class="badge guess">추정</span></p>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>실제 재현 시 어떤 API 모듈의 요청에서 안내가 없는지 (<code>api</code> vs <code>authApi</code>).</li>
+    <li>refresh 엔드포인트가 만료 시 401을 주는지, 다른 상태 코드를 주는지 (서버 동작은 이 저장소 프런트 코드로 확인 불가).</li>
+    <li>호출하는 훅/컴포넌트(<code>hooks/*</code>)가 에러를 catch해 삼키는지.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts"><code>frontend/src/api/instance.ts</code></a> — plainApi / authApi와 401 처리</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/api.ts"><code>frontend/src/api/api.ts</code></a> — 별도 api 인스턴스</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/App.tsx"><code>frontend/src/App.tsx</code></a> — 토스트 안내</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/store/userStore.ts"><code>frontend/src/store/userStore.ts</code></a> — 인증 상태</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/jobRoleAnalysisApi.ts"><code>frontend/src/api/jobRoleAnalysisApi.ts</code></a> — <code>api</code> 인스턴스 사용처</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/components/Error/RouterErrorHandler.tsx"><code>frontend/src/components/Error/RouterErrorHandler.tsx</code></a> — 라우터 401 화면</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>

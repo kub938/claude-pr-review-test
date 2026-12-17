@@ -1,0 +1,1996 @@
+[
+  {
+    "type": "system",
+    "subtype": "init",
+    "cwd": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "tools": [
+      "Task",
+      "Bash",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "DesignSync",
+      "Edit",
+      "EnterWorktree",
+      "ExitWorktree",
+      "Glob",
+      "Grep",
+      "ListAgents",
+      "Monitor",
+      "NotebookEdit",
+      "PushNotification",
+      "Read",
+      "RemoteTrigger",
+      "ReportFindings",
+      "ScheduleWakeup",
+      "SendMessage",
+      "Skill",
+      "TaskStop",
+      "ToolSearch",
+      "WebFetch",
+      "WebSearch",
+      "Workflow",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "model": "claude-sonnet-5-5",
+    "permissionMode": "auto",
+    "slash_commands": [
+      "issue-explainer",
+      "deep-research",
+      "design",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring",
+      "advisor",
+      "agents",
+      "auto-mode-setup",
+      "autocompact",
+      "clear",
+      "color",
+      "compact",
+      "config",
+      "output-style",
+      "context",
+      "effort",
+      "fast",
+      "focus",
+      "heapdump",
+      "init",
+      "mcp",
+      "import",
+      "model",
+      "__remote-workflow",
+      "workflow-launch-exec",
+      "reload-plugins",
+      "reload-skills",
+      "rename",
+      "ultrareview",
+      "security-review",
+      "usage",
+      "insights",
+      "recap",
+      "skill-doctor",
+      "goal",
+      "design-consent",
+      "design-revoke",
+      "list-agents",
+      "team-onboarding"
+    ],
+    "terminal_slash_commands": [
+      "doctor",
+      "color",
+      "focus",
+      "reload-plugins"
+    ],
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.345",
+    "output_style": "default",
+    "agents": [
+      "claude",
+      "claude-code-guide",
+      "Explore",
+      "general-purpose",
+      "Plan",
+      "statusline-setup"
+    ],
+    "skills": [
+      "issue-explainer",
+      "deep-research",
+      "design",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "plugins": [
+      {
+        "name": "cc-plugin-agents-md",
+        "path": "builtin",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "path": "builtin",
+        "source": "cc-plugin-telemetry@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "path": "builtin",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "path": "builtin",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      },
+      {
+        "name": "cc-plugin-verbs",
+        "path": "builtin",
+        "source": "cc-plugin-verbs@builtin"
+      }
+    ],
+    "capabilities": [
+      "interrupt_receipt_v1",
+      "interrupt_cancel_queued_v1",
+      "interrupt_send_now_v1",
+      "interrupt_requeue_taken_v1",
+      "msg_lifecycle_v1",
+      "request_marker_lists_v1",
+      "ask_user_question_unanswered_v1",
+      "lifecycle_wakeup_source_v1",
+      "sdk_mcp_tools_list_changed",
+      "sdk_mcp_manifests",
+      "mcp_read_resource_v1",
+      "mcp_tool_ui_meta_v1",
+      "ui_surface_v1",
+      "mcp_call_result_not_for_model_v1",
+      "mcp_call_soft_error_result_v1",
+      "mcp_call_check_permissions_v1",
+      "voice_call_talk_line_v1",
+      "withdrawn_files_note_v2",
+      "withdrawn_tools_v1",
+      "file_attachments_keep_existing_v1",
+      "ui_pane_widget_v1",
+      "reload_plugins_refuse_if_busy_v1",
+      "get_usage_detached_v1",
+      "rewind_replaces_restart_v1",
+      "draft_activity_no_model_request_v1",
+      "lifecycle_idle_v1",
+      "comment_images_v1"
+    ],
+    "analytics_disabled": false,
+    "product_feedback_disabled": false,
+    "served_by_anthropic": true,
+    "uuid": "433d6ee1-5ba8-4497-b4d6-fc13bf0ef2f5",
+    "sandbox_enabled": false,
+    "memory_paths": {
+      "auto": "/home/runner/.claude/projects/-home-runner-work-claude-pr-review-test-claude-pr-review-test/memory/"
+    },
+    "original_cwd": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+    "additional_directories": [
+      "/home/runner/work/_temp/cbm"
+    ],
+    "messaging_socket_path": "/run/user/1001/cc-socks/2682.sock",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "per_turn_effort_active": true,
+    "ultrathink_available": false,
+    "ultrathink_typed_raises": false,
+    "view_mode": "default",
+    "written_at": "2026-12-17T16:17:05.884Z"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgEL34Xcd89RftPZm5",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_016bJoRpwgmFwzeRLVLAp8Qk",
+          "name": "Skill",
+          "input": {
+            "skill": "issue-explainer"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5673,
+        "cache_read_input_tokens": 15384,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5673
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "1cfa26e0-fc88-4190-9f34-72efb9ccf090",
+    "timestamp": "2026-12-17T16:17:07.239Z",
+    "request_id": "req_011Ci7bgEFa45uCTDr61QA4P",
+    "wire_tool_inputs": {
+      "toolu_016bJoRpwgmFwzeRLVLAp8Qk": {
+        "skill": "issue-explainer"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_016bJoRpwgmFwzeRLVLAp8Qk",
+          "content": "Launching skill: issue-explainer"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "ac9d8724-d377-46b6-b774-5dd73e3f0f4d",
+    "timestamp": "2026-12-17T16:17:07.250Z",
+    "tool_use_result": {
+      "success": true,
+      "commandName": "issue-explainer"
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_016bJoRpwgmFwzeRLVLAp8Qk",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config"
+        }
+      }
+    ]
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Base directory for this skill: /home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer\n\n# Issue Explainer\n\n이슈를 처음 보는 개발자가 이 문서 하나만 읽고 \"어떤 코드가 관련돼 있고, 지금 그 코드가 어떻게 동작하며, 이슈가 그 흐름의 어디에서 생기는지\"를 파악할 수 있게 만드는 것이 목표다. 수정 방법을 제안하는 문서가 아니라 **현재 동작을 설명하는 문서**다. 원인 추정은 해도 되지만 코드를 고치지는 않는다.\n\n## 1. 이슈 읽기\n\n- 이슈 번호가 주어지면: `gh issue view <번호> --json number,title,body,labels,comments,url`\n- 본문만 주어지면 그 텍스트를 쓰고, 번호가 없으면 파일명에 `local`을 쓴다.\n- 이슈에서 검색 단서를 뽑는다: 화면 문구, 컴포넌트·함수·변수 이름, 파일 경로, 에러 메시지, URL/라우트, 재현 단계에 나오는 사용자 동작.\n\n## 2. 연관 모듈 찾기\n\n단서로 코드베이스를 검색(Grep/Glob)하고, 찾은 지점에서 **양방향으로 추적**한다.\n\n- 위로: 이 코드를 누가 import/렌더/호출하는가 → 진입점(`index.html`, `main.tsx`, 라우터 등)까지\n- 아래로: 이 코드가 의존하는 훅, 유틸, API 호출, 스타일, 외부 라이브러리\n\n추측으로 관계를 그리지 않는다. 문서에 넣는 모든 관계는 실제로 파일을 읽어서 확인한 것이어야 한다 — 이 문서를 믿고 디버깅을 시작할 사람이 있기 때문이다. 확인하지 못한 연결은 \"추정\"으로 명시한다.\n\n범위는 이슈를 이해하는 데 필요한 만큼만. 보통 3~8개 모듈이면 충분하고, 관련 없는 파일까지 나열하면 오히려 읽는 사람이 핵심을 놓친다.\n\n## 3. 동작 이해하기\n\n모듈마다 다음을 파악한다.\n\n- **역할**: 한두 문장. 이 모듈이 없으면 무엇이 안 되는가.\n- **핵심 코드**: 이슈와 관련된 함수/컴포넌트/훅과 그 위치(`경로:라인`).\n- **동작 방식**: 입력(props, 인자, 이벤트) → 내부 처리(상태 변경, effect, 비동기 호출) → 출력(렌더 결과, 반환값, 부수효과). React라면 언제 렌더되고 어떤 상태가 언제 바뀌는지가 핵심이다.\n- **이슈와의 관계**: 이 모듈이 이슈의 증상에 어떻게 관여하는지.\n\n그 다음 모듈들을 엮어 **시나리오 하나를 시간 순서로** 따라간다. 이슈의 재현 단계가 있으면 그걸 그대로 쓴다 (예: 사용자가 입력 → onChange → setState → 리렌더 → effect는 실행되지 않음 → 목록 그대로). 증상이 발생하는 단계를 표시한다.\n\n## 4. HTML 작성\n\n`assets/template.html`을 읽고 그 구조와 스타일을 그대로 써서 채운다. 템플릿의 `{{...}}` 자리표시자와 주석 처리된 예시 블록을 실제 내용으로 바꾸고, 쓰지 않는 예시는 지운다.\n\n- 파일 하나로 완결되게 만든다: CSS는 인라인, 외부 스크립트·폰트·CDN 없음. 비공개 레포나 오프라인에서도 열려야 하기 때문이다.\n- 모듈 관계도는 인라인 SVG로 직접 그린다 (박스 + 화살표, 이슈 지점은 강조색). 모듈이 많지 않으니 좌→우 또는 위→아래 단순 배치면 된다.\n- 코드 인용은 핵심 몇 줄만(대략 15줄 이하), 원본 라인 번호와 함께. HTML 특수문자(`<`, `>`, `&`)는 반드시 이스케이프한다.\n- 코드 위치는 GitHub 링크로 건다: `https://github.com/<owner>/<repo>/blob/<commit-sha>/<path>#L<start>-L<end>`. 저장소는 `gh repo view --json nameWithOwner -q .nameWithOwner`, 커밋은 `git rev-parse HEAD`로 얻는다. 브랜치 이름 대신 SHA를 쓰는 이유는 코드가 바뀌어도 링크가 문서 작성 시점을 가리키게 하기 위해서다.\n- 문서는 한국어로 쓰고, 코드 식별자는 원문 그대로 둔다.\n- 확인한 사실과 추정을 구분한다. 추정에는 템플릿의 `추정` 배지를 붙인다.\n\n## 5. 저장\n\n- 경로: `docs/issues/<이슈번호>-<slug>.html` (slug는 이슈 제목을 영문 소문자-하이픈으로 요약, 40자 이내. 예: `docs/issues/12-search-list-not-updating.html`)\n- 같은 이슈의 파일이 이미 있으면 덮어써서 갱신한다.\n\n## 6. 이슈에 붙이기\n\n이슈 번호가 있으면 문서를 이슈에 연결해야 작업이 끝난다. 이슈를 보는 사람은 레포의 `docs/` 폴더를 뒤지지 않기 때문이다. GitHub API로는 이슈에 파일을 첨부할 수 없으므로, 레포에 올린 파일의 링크와 핵심 내용을 댓글로 남긴다.\n\n1. 문서를 커밋하고 현재 브랜치로 push한다. 링크가 열리려면 파일이 원격에 있어야 한다.\n   `git add docs/issues/<파일> && git commit -m \"docs: explain issue #<번호>\" && git push origin HEAD`\n   다른 사람의 커밋이 먼저 올라가 push가 거절되면 `git pull --rebase` 후 다시 push한다.\n2. `gh issue comment <번호> --body-file <임시파일>`로 아래 형식의 댓글을 남긴다. 링크만 있으면 클릭해야 내용을 알 수 있으니, 댓글만 읽어도 핵심이 보이도록 요약을 함께 넣는다.\n\n```markdown\n## 📄 이슈 설명 문서\n\n**[docs/issues/<파일명>](https://github.com/<owner>/<repo>/blob/<커밋 SHA>/docs/issues/<파일명>)**\n> 브라우저에서 렌더링된 화면으로 보려면 파일을 내려받아 열어 주세요 (Raw → 저장).\n\n### 이슈 발생 지점\n<한두 문장. 핵심 위치는 `경로:라인` 링크>\n\n### 연관 모듈\n| 모듈 | 역할 | 이슈 관계 |\n|---|---|---|\n| `src/App.tsx` | ... | ... |\n\n<details><summary>동작 흐름</summary>\n\n1. ...\n2. ... ⚠️ 증상 발생\n\n</details>\n```\n\n링크는 push한 커밋의 SHA로 건다. 브랜치 이름으로 걸면 나중에 파일이 바뀌거나 브랜치가 지워질 때 링크가 깨지기 때문이다.\n\n이슈 번호 없이 본문만 받았다면 이 단계는 건너뛴다. 마지막으로 사용자에게 파일 경로와 댓글 링크를 알려준다.\n"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "f4c198c1-586d-4c2f-918a-75c7d5a5f1a8",
+    "timestamp": "2026-12-17T16:17:07.249Z",
+    "isSynthetic": true
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgEL34Xcd89RftPZm5",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Tx4KEfVuntLLnYLgyMatWg",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/_temp/cbm/issue.md"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5673,
+        "cache_read_input_tokens": 15384,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5673
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "717c03c3-a3a1-4d25-a0b3-0cdf5a4429b4",
+    "timestamp": "2026-12-17T16:17:07.463Z",
+    "request_id": "req_011Ci7bgEFa45uCTDr61QA4P",
+    "wire_tool_inputs": {
+      "toolu_01Tx4KEfVuntLLnYLgyMatWg": {
+        "file_path": "/home/runner/work/_temp/cbm/issue.md"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01Tx4KEfVuntLLnYLgyMatWg",
+          "type": "tool_result",
+          "content": "1\t제목: 로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요\n2\t\n3\t로그인 세션이 만료된 상태에서 기능을 쓰면 서버가 401을 주는데, 화면에서는 아무 안내 없이 동작만 안 돼요. 사용자는 왜 안 되는지 알 수 없어요.\n4\t\n5\t기대 동작: 401이 오면 공통으로 처리해서 다시 로그인하도록 안내돼야 해요.\n6\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "29070136-6d13-4e70-a113-dff4caa29c8d",
+    "timestamp": "2026-12-17T16:17:07.474Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/_temp/cbm/issue.md",
+        "content": "제목: 로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요\n\n로그인 세션이 만료된 상태에서 기능을 쓰면 서버가 401을 주는데, 화면에서는 아무 안내 없이 동작만 안 돼요. 사용자는 왜 안 되는지 알 수 없어요.\n\n기대 동작: 401이 오면 공통으로 처리해서 다시 로그인하도록 안내돼야 해요.\n",
+        "numLines": 6,
+        "startLine": 1,
+        "totalLines": 6
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01Tx4KEfVuntLLnYLgyMatWg",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.29,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.15,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "7dbb083e-bc79-4047-b331-dca3f1811a6a",
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "written_at": "2026-12-17T16:17:07.534Z"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgKtQL3Pn6wYHTwr48",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01DA7Q8ivywzfBv4CCvNgnvf",
+          "name": "Grep",
+          "input": {
+            "pattern": "axios|fetch\\(|401|interceptors",
+            "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+            "glob": "frontend/src/**",
+            "output_mode": "files_with_matches",
+            "head_limit": 50
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 3146,
+        "cache_read_input_tokens": 21057,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3146
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "2d105743-7075-4056-91a4-05b0225ca153",
+    "timestamp": "2026-12-17T16:17:09.312Z",
+    "request_id": "req_011Ci7bgKowhqTZHYYzLsGjq",
+    "wire_tool_inputs": {
+      "toolu_01DA7Q8ivywzfBv4CCvNgnvf": {
+        "pattern": "axios|fetch\\(|401|interceptors",
+        "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+        "glob": "frontend/src/**",
+        "output_mode": "files_with_matches",
+        "head_limit": 50
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01DA7Q8ivywzfBv4CCvNgnvf",
+          "type": "tool_result",
+          "content": "Found 5 files\nfrontend/src/pages/CoverLetterAnalysis/components/ReportList.tsx\nfrontend/src/hooks/coverLetterHooks.ts\nfrontend/src/components/Error/RouterErrorHandler.tsx\nfrontend/src/api/instance.ts\nfrontend/src/api/api.ts"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "8b612033-cd23-4b9f-bcac-72337685a8b4",
+    "timestamp": "2026-12-17T16:17:09.333Z",
+    "tool_use_result": {
+      "mode": "files_with_matches",
+      "filenames": [
+        "frontend/src/pages/CoverLetterAnalysis/components/ReportList.tsx",
+        "frontend/src/hooks/coverLetterHooks.ts",
+        "frontend/src/components/Error/RouterErrorHandler.tsx",
+        "frontend/src/api/instance.ts",
+        "frontend/src/api/api.ts"
+      ],
+      "numFiles": 5,
+      "totalFiles": 5
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01DA7Q8ivywzfBv4CCvNgnvf",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgKtQL3Pn6wYHTwr48",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Kn59azVeyp6bLPeSfmzYhJ",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer/assets/template.html"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 3146,
+        "cache_read_input_tokens": 21057,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3146
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "271ba9ed-188e-4e70-9f9c-3a66bbcd4d4e",
+    "timestamp": "2026-12-17T16:17:09.644Z",
+    "request_id": "req_011Ci7bgKowhqTZHYYzLsGjq",
+    "wire_tool_inputs": {
+      "toolu_01Kn59azVeyp6bLPeSfmzYhJ": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer/assets/template.html"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01Kn59azVeyp6bLPeSfmzYhJ",
+          "type": "tool_result",
+          "content": "1\t<!doctype html>\n2\t<html lang=\"ko\">\n3\t<head>\n4\t<meta charset=\"utf-8\">\n5\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n6\t<title>#{{ISSUE_NUMBER}} {{ISSUE_TITLE}}</title>\n7\t<style>\n8\t  :root {\n9\t    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n10\t    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n11\t    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n12\t  }\n13\t  @media (prefers-color-scheme: dark) {\n14\t    :root {\n15\t      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n16\t      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n17\t      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n18\t    }\n19\t  }\n20\t  * { box-sizing: border-box; }\n21\t  body { margin: 0; background: var(--bg); color: var(--text);\n22\t    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n23\t  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n24\t  a { color: var(--accent); }\n25\t  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n26\t  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n27\t  h3 { font-size: 16px; margin: 0 0 6px; }\n28\t  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n29\t  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n30\t  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n31\t  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n32\t  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n33\t  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n34\t  .badge.role { color: var(--accent); background: var(--accent-soft); }\n35\t  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n36\t  dt { color: var(--muted); font-size: 13px; }\n37\t  dd { margin: 0; }\n38\t  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n39\t  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n40\t  pre code { background: none; padding: 0; display: block; }\n41\t  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n42\t  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n43\t  .diagram { overflow-x: auto; }\n44\t  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n45\t  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n46\t  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n47\t  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n48\t  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n49\t  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n50\t  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n51\t  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n52\t  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n53\t    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n54\t  ol.flow li.hot { border-left-color: var(--hot); }\n55\t  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n56\t  ul.files { padding-left: 18px; }\n57\t  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n58\t  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n59\t</style>\n60\t</head>\n61\t<body>\n62\t<main>\n63\t  <div class=\"meta\">\n64\t    <span><a href=\"{{ISSUE_URL}}\">이슈 #{{ISSUE_NUMBER}}</a></span>\n65\t    <span>작성 기준 커밋 <code>{{COMMIT_SHORT}}</code></span>\n66\t    <span>{{DATE}}</span>\n67\t  </div>\n68\t  <h1>{{ISSUE_TITLE}}</h1>\n69\t\n70\t  <h2>이슈 요약</h2>\n71\t  <div class=\"card\">\n72\t    <!-- 무엇이 문제인지 2~4문장. 기대 동작 vs 실제 동작, 재현 조건. -->\n73\t    <p>{{ISSUE_SUMMARY}}</p>\n74\t  </div>\n75\t\n76\t  <h2>연관 모듈 지도</h2>\n77\t  <div class=\"card diagram\">\n78\t    <!-- 인라인 SVG로 모듈 관계도. 이슈 지점 노드에는 class=\"node hot\".\n79\t    <svg viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"모듈 관계도\">\n80\t      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n81\t        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n82\t      <g class=\"node\"><rect x=\"20\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"95\" y=\"100\" text-anchor=\"middle\">main.tsx</text></g>\n83\t      <path class=\"edge\" d=\"M170,95 L270,95\" marker-end=\"url(#arrow)\"/>\n84\t      <text class=\"edge-label\" x=\"220\" y=\"88\" text-anchor=\"middle\">render</text>\n85\t      <g class=\"node hot\"><rect x=\"270\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"345\" y=\"100\" text-anchor=\"middle\">App.tsx</text></g>\n86\t    </svg>\n87\t    -->\n88\t  </div>\n89\t\n90\t  <h2>모듈별 동작</h2>\n91\t  <!-- 모듈마다 카드 하나. 이슈 핵심 모듈은 class=\"card hot\".\n92\t  <div class=\"card hot\">\n93\t    <h3><code>src/App.tsx</code> <span class=\"badge role\">컴포넌트</span> <span class=\"badge hot\">이슈 지점</span></h3>\n94\t    <dl>\n95\t      <dt>역할</dt><dd>...</dd>\n96\t      <dt>입력</dt><dd>props / 이벤트 / 인자</dd>\n97\t      <dt>동작</dt><dd>상태 변경, effect, 비동기 호출 등 내부 처리</dd>\n98\t      <dt>출력</dt><dd>렌더 결과 / 반환값 / 부수효과</dd>\n99\t      <dt>이슈 관계</dt><dd>... <span class=\"badge guess\">추정</span></dd>\n100\t    </dl>\n101\t    <pre><code><span class=\"ln\">14</span>useEffect(() =&gt; {\n102\t<span class=\"hl\"><span class=\"ln\">15</span>  fetch(url)</span>\n103\t<span class=\"ln\">16</span>}, [])</code></pre>\n104\t    <a href=\"https://github.com/OWNER/REPO/blob/SHA/src/App.tsx#L14-L16\">src/App.tsx:14-16</a>\n105\t  </div>\n106\t  -->\n107\t\n108\t  <h2>동작 흐름</h2>\n109\t  <div class=\"card\">\n110\t    <!-- 이슈 재현 시나리오를 시간 순서로. 증상이 발생하는 단계는 class=\"hot\".\n111\t    <ol class=\"flow\">\n112\t      <li>사용자가 입력창에 글자를 입력한다 → <code>onChange</code></li>\n113\t      <li class=\"hot\">... 여기서 기대와 다르게 동작 <span class=\"badge hot\">증상 발생</span></li>\n114\t    </ol>\n115\t    -->\n116\t  </div>\n117\t\n118\t  <h2>이슈 발생 지점</h2>\n119\t  <div class=\"card hot\">\n120\t    <!-- 흐름 중 어디서, 왜 증상이 생기는지. 확인된 사실과 추정을 구분. 수정안은 쓰지 않는다. -->\n121\t    <p>{{ROOT_CAUSE}}</p>\n122\t  </div>\n123\t\n124\t  <h2>추가로 확인할 점</h2>\n125\t  <!-- 코드만으로 확인하지 못한 것, 재현 환경 의존 요소, 열린 질문. 없으면 섹션 삭제. -->\n126\t  <ul>\n127\t    <li>{{OPEN_QUESTION}}</li>\n128\t  </ul>\n129\t\n130\t  <h2>참고 파일</h2>\n131\t  <ul class=\"files\">\n132\t    <li><a href=\"{{FILE_URL}}\"><code>{{FILE_PATH}}</code></a> — {{FILE_NOTE}}</li>\n133\t  </ul>\n134\t\n135\t  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n136\t</main>\n137\t</body>\n138\t</html>\n139\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "f89eb91a-ae37-42d5-b2c8-db24b5aa7a5a",
+    "timestamp": "2026-12-17T16:17:09.654Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer/assets/template.html",
+        "content": "<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>#{{ISSUE_NUMBER}} {{ISSUE_TITLE}}</title>\n<style>\n  :root {\n    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n    }\n  }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--bg); color: var(--text);\n    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n  a { color: var(--accent); }\n  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n  h3 { font-size: 16px; margin: 0 0 6px; }\n  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n  .badge.role { color: var(--accent); background: var(--accent-soft); }\n  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n  dt { color: var(--muted); font-size: 13px; }\n  dd { margin: 0; }\n  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n  pre code { background: none; padding: 0; display: block; }\n  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n  .diagram { overflow-x: auto; }\n  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n  ol.flow li.hot { border-left-color: var(--hot); }\n  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n  ul.files { padding-left: 18px; }\n  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\">\n    <span><a href=\"{{ISSUE_URL}}\">이슈 #{{ISSUE_NUMBER}}</a></span>\n    <span>작성 기준 커밋 <code>{{COMMIT_SHORT}}</code></span>\n    <span>{{DATE}}</span>\n  </div>\n  <h1>{{ISSUE_TITLE}}</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\">\n    <!-- 무엇이 문제인지 2~4문장. 기대 동작 vs 실제 동작, 재현 조건. -->\n    <p>{{ISSUE_SUMMARY}}</p>\n  </div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <!-- 인라인 SVG로 모듈 관계도. 이슈 지점 노드에는 class=\"node hot\".\n    <svg viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"20\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"95\" y=\"100\" text-anchor=\"middle\">main.tsx</text></g>\n      <path class=\"edge\" d=\"M170,95 L270,95\" marker-end=\"url(#arrow)\"/>\n      <text class=\"edge-label\" x=\"220\" y=\"88\" text-anchor=\"middle\">render</text>\n      <g class=\"node hot\"><rect x=\"270\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"345\" y=\"100\" text-anchor=\"middle\">App.tsx</text></g>\n    </svg>\n    -->\n  </div>\n\n  <h2>모듈별 동작</h2>\n  <!-- 모듈마다 카드 하나. 이슈 핵심 모듈은 class=\"card hot\".\n  <div class=\"card hot\">\n    <h3><code>src/App.tsx</code> <span class=\"badge role\">컴포넌트</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>...</dd>\n      <dt>입력</dt><dd>props / 이벤트 / 인자</dd>\n      <dt>동작</dt><dd>상태 변경, effect, 비동기 호출 등 내부 처리</dd>\n      <dt>출력</dt><dd>렌더 결과 / 반환값 / 부수효과</dd>\n      <dt>이슈 관계</dt><dd>... <span class=\"badge guess\">추정</span></dd>\n    </dl>\n    <pre><code><span class=\"ln\">14</span>useEffect(() =&gt; {\n<span class=\"hl\"><span class=\"ln\">15</span>  fetch(url)</span>\n<span class=\"ln\">16</span>}, [])</code></pre>\n    <a href=\"https://github.com/OWNER/REPO/blob/SHA/src/App.tsx#L14-L16\">src/App.tsx:14-16</a>\n  </div>\n  -->\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <!-- 이슈 재현 시나리오를 시간 순서로. 증상이 발생하는 단계는 class=\"hot\".\n    <ol class=\"flow\">\n      <li>사용자가 입력창에 글자를 입력한다 → <code>onChange</code></li>\n      <li class=\"hot\">... 여기서 기대와 다르게 동작 <span class=\"badge hot\">증상 발생</span></li>\n    </ol>\n    -->\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <!-- 흐름 중 어디서, 왜 증상이 생기는지. 확인된 사실과 추정을 구분. 수정안은 쓰지 않는다. -->\n    <p>{{ROOT_CAUSE}}</p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <!-- 코드만으로 확인하지 못한 것, 재현 환경 의존 요소, 열린 질문. 없으면 섹션 삭제. -->\n  <ul>\n    <li>{{OPEN_QUESTION}}</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul class=\"files\">\n    <li><a href=\"{{FILE_URL}}\"><code>{{FILE_PATH}}</code></a> — {{FILE_NOTE}}</li>\n  </ul>\n\n  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>\n",
+        "numLines": 139,
+        "startLine": 1,
+        "totalLines": 139
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01Kn59azVeyp6bLPeSfmzYhJ",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgUxrKiJAaT7rA5nwV",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01LzMh6ZhaSTVkXgd6q73gd1",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/instance.ts"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4352,
+        "cache_read_input_tokens": 24203,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4352
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "63639f6c-2b5f-4de6-99ee-fb5821a64203",
+    "timestamp": "2026-12-17T16:17:10.940Z",
+    "request_id": "req_011Ci7bgUttLqzU8WtXi15te",
+    "wire_tool_inputs": {
+      "toolu_01LzMh6ZhaSTVkXgd6q73gd1": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/instance.ts"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01LzMh6ZhaSTVkXgd6q73gd1",
+          "type": "tool_result",
+          "content": "1\timport axios from \"axios\";\n2\timport { useAuthStore } from \"../store/userStore\";\n3\t\n4\t// 인증 없이 사용하는 API (즉, 쿠키 없이 사용하는 API)\n5\texport const plainApi = axios.create({\n6\t  baseURL: import.meta.env.BASE_URL,\n7\t  headers: {\n8\t    \"Content-Type\": \"application/json\",\n9\t  },\n10\t});\n11\t\n12\t// 인증이 필요한 API (즉, 쿠키가 필요한 API)\n13\texport const authApi = axios.create({\n14\t  baseURL: import.meta.env.BASE_URL,\n15\t  headers: {\n16\t    \"Content-Type\": \"application/json\",\n17\t  },\n18\t  withCredentials: true,\n19\t});\n20\t\n21\tconst invalidRefreshToken = () => {\n22\t  const { setIsLoggedIn, setIsLoginAlert } = useAuthStore.getState();\n23\t  setIsLoggedIn(false);\n24\t  setIsLoginAlert(true);\n25\t};\n26\t\n27\tplainApi.interceptors.response.use(\n28\t  (response) => response,\n29\t  (error) => {\n30\t    const requestInfo = {\n31\t      url: error.config?.url,\n32\t      method: error.config?.method,\n33\t      headers: error.config?.headers,\n34\t      data: error.config?.data,\n35\t      params: error.config?.params,\n36\t    };\n37\t\n38\t    if (error.response) {\n39\t      const errorStatus = error.response.status;\n40\t      const errorData = error.response.data;\n41\t      const requestUrl = error.config.url;\n42\t\n43\t      // 응답 정보\n44\t      const errorResponse = {\n45\t        requestUrl: requestUrl,\n46\t        status: errorStatus,\n47\t        statusText: error.response.statusText,\n48\t        data: errorData,\n49\t        headers: error.response.headers,\n50\t      };\n51\t\n52\t      switch (errorStatus) {\n53\t        case 400:\n54\t          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n55\t          break;\n56\t        case 401:\n57\t          console.error(\n58\t            `${errorStatus} Unauthorized: 인증 오류 - 인증 과정이 필요한 API를 사용하면 안되는 인스턴스입니다.`,\n59\t            errorResponse\n60\t          );\n61\t          alert(\n62\t            \"쿠키를 포함하지 않는 요청을 보내는 인스턴스 입니다. 로직을 확인하세요.\"\n63\t          );\n64\t          window.location.replace(\"/\");\n65\t          break;\n66\t        case 403:\n67\t          console.error(\n68\t            `${errorStatus} Forbidden: 권한 오류 - 인증 과정이 필요한 API를 사용하면 안되는 인스턴스입니다.`,\n69\t            errorResponse\n70\t          );\n71\t          break;\n72\t        case 404:\n73\t          console.error(\n74\t            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n75\t            errorResponse\n76\t          );\n77\t          break;\n78\t        case 413:\n79\t          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n80\t          break;\n81\t        case 422:\n82\t          console.error(\n83\t            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n84\t            errorResponse\n85\t          );\n86\t          break;\n87\t      }\n88\t    } else if (error.request) {\n89\t      console.error(\"네트워크 에러:\", error.request);\n90\t      console.error(\"요청 정보:\", requestInfo);\n91\t    } else {\n92\t      console.error(\"클라이언트 에러\", error.message);\n93\t      console.error(\"요청 정보:\", requestInfo);\n94\t    }\n95\t\n96\t    return Promise.reject(error);\n97\t  }\n98\t);\n99\t\n100\tauthApi.interceptors.response.use(\n101\t  (response) => response,\n102\t  //에러 핸들링 콜백 함수임임\n103\t  async (error) => {\n104\t    const requestInfo = {\n105\t      url: error.config?.url,\n106\t      method: error.config?.method,\n107\t      headers: error.config?.headers,\n108\t      data: error.config?.data,\n109\t      params: error.config?.params,\n110\t    };\n111\t\n112\t    if (error.response) {\n113\t      const errorStatus = error.response.status;\n114\t      const errorData = error.response.data;\n115\t      const requestUrl = error.config.url;\n116\t\n117\t      // 응답 정보\n118\t      const errorResponse = {\n119\t        requestUrl: requestUrl,\n120\t        status: errorStatus,\n121\t        statusText: error.response.statusText,\n122\t        data: errorData,\n123\t        headers: error.response.headers,\n124\t      };\n125\t\n126\t      // 401 응답 처리 (access token 만료 - 재발급 요청)\n127\t      const originalRequest = error.config;\n128\t      if (\n129\t        errorStatus === 401 &&\n130\t        !originalRequest._retry &&\n131\t        !originalRequest.url.includes(\"/api/v1/auth/refresh\")\n132\t      ) {\n133\t        originalRequest._retry = true;\n134\t        console.error(\n135\t          `${errorStatus} Unauthorized: 인증 오류 - access token 만료 - 재발급 요청`,\n136\t          errorResponse\n137\t        );\n138\t\n139\t        try {\n140\t          await authApi.post(\"/api/v1/auth/refresh\");\n141\t          return authApi(originalRequest);\n142\t        } catch (refreshError) {\n143\t          console.error(\"토큰 재발급 실패, 로그인 상태 변화\");\n144\t\n145\t          // 로그인 페이지 리다이렉트 대신 알림 표시\n146\t          invalidRefreshToken();\n147\t\n148\t          return Promise.reject(refreshError);\n149\t        }\n150\t      }\n151\t\n152\t      switch (errorStatus) {\n153\t        case 400:\n154\t          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n155\t          break;\n156\t        case 401:\n157\t          console.error(\n158\t            `${errorStatus} Unauthorized: 인증 오류`,\n159\t            errorResponse\n160\t          );\n161\t\n162\t          // 로그인 페이지 리다이렉트 대신 알림 표시\n163\t          invalidRefreshToken();\n164\t          break;\n165\t        case 403:\n166\t          console.error(\n167\t            `${errorStatus} Forbidden: 권한 오류. 인증 되었지만 권한 없음.`,\n168\t            errorResponse\n169\t          );\n170\t          break;\n171\t        case 404:\n172\t          console.error(\n173\t            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n174\t            errorResponse\n175\t          );\n176\t          break;\n177\t        case 413:\n178\t          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n179\t          break;\n180\t        case 422:\n181\t          console.error(\n182\t            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n183\t            errorResponse\n184\t          );\n185\t          break;\n186\t      }\n187\t    } else if (error.request) {\n188\t      console.error(\"네트워크 에러:\", error.request);\n189\t      console.error(\"요청 정보:\", requestInfo);\n190\t    } else {\n191\t      console.error(\"클라이언트 에러\", error.message);\n192\t      console.error(\"요청 정보:\", requestInfo);\n193\t    }\n194\t\n195\t    return Promise.reject(error);\n196\t  }\n197\t);\n198\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "44afee08-a468-43dd-9501-e72cbd249006",
+    "timestamp": "2026-12-17T16:17:10.948Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/instance.ts",
+        "content": "import axios from \"axios\";\nimport { useAuthStore } from \"../store/userStore\";\n\n// 인증 없이 사용하는 API (즉, 쿠키 없이 사용하는 API)\nexport const plainApi = axios.create({\n  baseURL: import.meta.env.BASE_URL,\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n});\n\n// 인증이 필요한 API (즉, 쿠키가 필요한 API)\nexport const authApi = axios.create({\n  baseURL: import.meta.env.BASE_URL,\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  withCredentials: true,\n});\n\nconst invalidRefreshToken = () => {\n  const { setIsLoggedIn, setIsLoginAlert } = useAuthStore.getState();\n  setIsLoggedIn(false);\n  setIsLoginAlert(true);\n};\n\nplainApi.interceptors.response.use(\n  (response) => response,\n  (error) => {\n    const requestInfo = {\n      url: error.config?.url,\n      method: error.config?.method,\n      headers: error.config?.headers,\n      data: error.config?.data,\n      params: error.config?.params,\n    };\n\n    if (error.response) {\n      const errorStatus = error.response.status;\n      const errorData = error.response.data;\n      const requestUrl = error.config.url;\n\n      // 응답 정보\n      const errorResponse = {\n        requestUrl: requestUrl,\n        status: errorStatus,\n        statusText: error.response.statusText,\n        data: errorData,\n        headers: error.response.headers,\n      };\n\n      switch (errorStatus) {\n        case 400:\n          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n          break;\n        case 401:\n          console.error(\n            `${errorStatus} Unauthorized: 인증 오류 - 인증 과정이 필요한 API를 사용하면 안되는 인스턴스입니다.`,\n            errorResponse\n          );\n          alert(\n            \"쿠키를 포함하지 않는 요청을 보내는 인스턴스 입니다. 로직을 확인하세요.\"\n          );\n          window.location.replace(\"/\");\n          break;\n        case 403:\n          console.error(\n            `${errorStatus} Forbidden: 권한 오류 - 인증 과정이 필요한 API를 사용하면 안되는 인스턴스입니다.`,\n            errorResponse\n          );\n          break;\n        case 404:\n          console.error(\n            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n            errorResponse\n          );\n          break;\n        case 413:\n          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n          break;\n        case 422:\n          console.error(\n            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n            errorResponse\n          );\n          break;\n      }\n    } else if (error.request) {\n      console.error(\"네트워크 에러:\", error.request);\n      console.error(\"요청 정보:\", requestInfo);\n    } else {\n      console.error(\"클라이언트 에러\", error.message);\n      console.error(\"요청 정보:\", requestInfo);\n    }\n\n    return Promise.reject(error);\n  }\n);\n\nauthApi.interceptors.response.use(\n  (response) => response,\n  //에러 핸들링 콜백 함수임임\n  async (error) => {\n    const requestInfo = {\n      url: error.config?.url,\n      method: error.config?.method,\n      headers: error.config?.headers,\n      data: error.config?.data,\n      params: error.config?.params,\n    };\n\n    if (error.response) {\n      const errorStatus = error.response.status;\n      const errorData = error.response.data;\n      const requestUrl = error.config.url;\n\n      // 응답 정보\n      const errorResponse = {\n        requestUrl: requestUrl,\n        status: errorStatus,\n        statusText: error.response.statusText,\n        data: errorData,\n        headers: error.response.headers,\n      };\n\n      // 401 응답 처리 (access token 만료 - 재발급 요청)\n      const originalRequest = error.config;\n      if (\n        errorStatus === 401 &&\n        !originalRequest._retry &&\n        !originalRequest.url.includes(\"/api/v1/auth/refresh\")\n      ) {\n        originalRequest._retry = true;\n        console.error(\n          `${errorStatus} Unauthorized: 인증 오류 - access token 만료 - 재발급 요청`,\n          errorResponse\n        );\n\n        try {\n          await authApi.post(\"/api/v1/auth/refresh\");\n          return authApi(originalRequest);\n        } catch (refreshError) {\n          console.error(\"토큰 재발급 실패, 로그인 상태 변화\");\n\n          // 로그인 페이지 리다이렉트 대신 알림 표시\n          invalidRefreshToken();\n\n          return Promise.reject(refreshError);\n        }\n      }\n\n      switch (errorStatus) {\n        case 400:\n          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n          break;\n        case 401:\n          console.error(\n            `${errorStatus} Unauthorized: 인증 오류`,\n            errorResponse\n          );\n\n          // 로그인 페이지 리다이렉트 대신 알림 표시\n          invalidRefreshToken();\n          break;\n        case 403:\n          console.error(\n            `${errorStatus} Forbidden: 권한 오류. 인증 되었지만 권한 없음.`,\n            errorResponse\n          );\n          break;\n        case 404:\n          console.error(\n            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n            errorResponse\n          );\n          break;\n        case 413:\n          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n          break;\n        case 422:\n          console.error(\n            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n            errorResponse\n          );\n          break;\n      }\n    } else if (error.request) {\n      console.error(\"네트워크 에러:\", error.request);\n      console.error(\"요청 정보:\", requestInfo);\n    } else {\n      console.error(\"클라이언트 에러\", error.message);\n      console.error(\"요청 정보:\", requestInfo);\n    }\n\n    return Promise.reject(error);\n  }\n);\n",
+        "numLines": 198,
+        "startLine": 1,
+        "totalLines": 198
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01LzMh6ZhaSTVkXgd6q73gd1",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgUxrKiJAaT7rA5nwV",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01DcMozre5kxZJzfTDAcpv7B",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/components/Error/RouterErrorHandler.tsx"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4352,
+        "cache_read_input_tokens": 24203,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4352
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "94ee94a1-7ea3-4e45-a11a-cd32dcaf3a21",
+    "timestamp": "2026-12-17T16:17:11.340Z",
+    "request_id": "req_011Ci7bgUttLqzU8WtXi15te",
+    "wire_tool_inputs": {
+      "toolu_01DcMozre5kxZJzfTDAcpv7B": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/components/Error/RouterErrorHandler.tsx"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01DcMozre5kxZJzfTDAcpv7B",
+          "type": "tool_result",
+          "content": "1\timport { useRouteError, isRouteErrorResponse, useNavigate } from \"react-router\";\n2\timport ErrorPage from \"./ErrorPage\"; // ErrorPage 공통 컴포넌트 임포트\n3\t\n4\tfunction RouterErrorHandler() {\n5\t  const error = useRouteError();\n6\t  const navigate = useNavigate();\n7\t  const isRouteError = isRouteErrorResponse(error);\n8\t\n9\t  // 기본 에러 상태 및 메시지 설정\n10\t  let status: number | string = \"\";\n11\t  let title: string = \"오류가 발생했습니다\";\n12\t  let message: string = \"예상치 못한 오류가 발생했습니다.\";\n13\t  let actionButton = undefined;\n14\t\n15\t  if (isRouteError) {\n16\t    status = error.status;\n17\t    if (error.status === 404) {\n18\t      title = \"페이지를 찾을 수 없습니다\";\n19\t      message = \"요청하신 URL에 해당하는 페이지가 존재하지 않습니다.\";\n20\t    } else if (error.status === 401) {\n21\t      title = \"접근 권한이 없습니다\";\n22\t      message = \"이 페이지에 접근하려면 로그인이 필요합니다.\";\n23\t      actionButton = {\n24\t        label: \"로그인 하기\",\n25\t        onClick: () => navigate(\"/login\"),\n26\t      };\n27\t    } else if (error.status === 403) {\n28\t      title = \"접근 권한이 없습니다\";\n29\t      message = \"이 페이지에 접근할 권한이 없습니다.\";\n30\t    } else if (error.status === 500) {\n31\t      title = \"서버 오류\";\n32\t      message = \"서버에서 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.\";\n33\t    }\n34\t  }\n35\t\n36\t  return (\n37\t    <ErrorPage\n38\t      status={status}\n39\t      title={title}\n40\t      message={message}\n41\t      actionButton={actionButton}\n42\t      showHomeButton={true}\n43\t      showBackButton={isRouteError ? error.status !== 401 : true}\n44\t    />\n45\t  );\n46\t}\n47\t\n48\texport default RouterErrorHandler;\n49\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "97810a13-367b-4c8a-b4a0-37cb60fe5fcd",
+    "timestamp": "2026-12-17T16:17:11.348Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/components/Error/RouterErrorHandler.tsx",
+        "content": "import { useRouteError, isRouteErrorResponse, useNavigate } from \"react-router\";\nimport ErrorPage from \"./ErrorPage\"; // ErrorPage 공통 컴포넌트 임포트\n\nfunction RouterErrorHandler() {\n  const error = useRouteError();\n  const navigate = useNavigate();\n  const isRouteError = isRouteErrorResponse(error);\n\n  // 기본 에러 상태 및 메시지 설정\n  let status: number | string = \"\";\n  let title: string = \"오류가 발생했습니다\";\n  let message: string = \"예상치 못한 오류가 발생했습니다.\";\n  let actionButton = undefined;\n\n  if (isRouteError) {\n    status = error.status;\n    if (error.status === 404) {\n      title = \"페이지를 찾을 수 없습니다\";\n      message = \"요청하신 URL에 해당하는 페이지가 존재하지 않습니다.\";\n    } else if (error.status === 401) {\n      title = \"접근 권한이 없습니다\";\n      message = \"이 페이지에 접근하려면 로그인이 필요합니다.\";\n      actionButton = {\n        label: \"로그인 하기\",\n        onClick: () => navigate(\"/login\"),\n      };\n    } else if (error.status === 403) {\n      title = \"접근 권한이 없습니다\";\n      message = \"이 페이지에 접근할 권한이 없습니다.\";\n    } else if (error.status === 500) {\n      title = \"서버 오류\";\n      message = \"서버에서 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.\";\n    }\n  }\n\n  return (\n    <ErrorPage\n      status={status}\n      title={title}\n      message={message}\n      actionButton={actionButton}\n      showHomeButton={true}\n      showBackButton={isRouteError ? error.status !== 401 : true}\n    />\n  );\n}\n\nexport default RouterErrorHandler;\n",
+        "numLines": 49,
+        "startLine": 1,
+        "totalLines": 49
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01DcMozre5kxZJzfTDAcpv7B",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgUxrKiJAaT7rA5nwV",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01FwFFhyeuvJLA9pzMZ6vpyp",
+          "name": "Grep",
+          "input": {
+            "pattern": "instance|401|interceptors",
+            "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src",
+            "output_mode": "content",
+            "head_limit": 40
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4352,
+        "cache_read_input_tokens": 24203,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4352
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "501f60ca-d4f8-499e-b3e6-67f9063f0ade",
+    "timestamp": "2026-12-17T16:17:12.037Z",
+    "request_id": "req_011Ci7bgUttLqzU8WtXi15te",
+    "wire_tool_inputs": {
+      "toolu_01FwFFhyeuvJLA9pzMZ6vpyp": {
+        "pattern": "instance|401|interceptors",
+        "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src",
+        "output_mode": "content",
+        "head_limit": 40
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01FwFFhyeuvJLA9pzMZ6vpyp",
+          "type": "tool_result",
+          "content": "frontend/src/api/api.ts:13:api.interceptors.response.use(\nfrontend/src/api/api.ts:42:        case 401:\nfrontend/src/api/companyApi.ts:2:import { authApi } from \"./instance\";\nfrontend/src/api/corporateReport.ts:8:import { authApi } from \"./instance\";\nfrontend/src/api/coverLetterApi.ts:5:import { authApi } from \"./instance\";\nfrontend/src/api/experienceApi.ts:1:import { authApi } from \"./instance\";\nfrontend/src/api/instance.ts:27:plainApi.interceptors.response.use(\nfrontend/src/api/instance.ts:56:        case 401:\nfrontend/src/api/instance.ts:100:authApi.interceptors.response.use(\nfrontend/src/api/instance.ts:126:      // 401 응답 처리 (access token 만료 - 재발급 요청)\nfrontend/src/api/instance.ts:129:        errorStatus === 401 &&\nfrontend/src/api/instance.ts:156:        case 401:\nfrontend/src/api/jobRoleAnalysisApi.ts:8:import { authApi } from \"./instance\";\nfrontend/src/api/mypageApi.ts:15:import { authApi } from \"./instance\";\nfrontend/src/api/projectApi.ts:5:import { authApi } from \"./instance\";\nfrontend/src/api/userAuth.ts:1:import { authApi } from \"./instance\";\nfrontend/src/components/Error/RouterErrorHandler.tsx:20:    } else if (error.status === 401) {\nfrontend/src/components/Error/RouterErrorHandler.tsx:43:      showBackButton={isRouteError ? error.status !== 401 : true}"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "ff6c6832-b0f9-4e8d-982f-6e1037b05e27",
+    "timestamp": "2026-12-17T16:17:12.055Z",
+    "tool_use_result": {
+      "mode": "content",
+      "numFiles": 0,
+      "filenames": [],
+      "content": "frontend/src/api/api.ts:13:api.interceptors.response.use(\nfrontend/src/api/api.ts:42:        case 401:\nfrontend/src/api/companyApi.ts:2:import { authApi } from \"./instance\";\nfrontend/src/api/corporateReport.ts:8:import { authApi } from \"./instance\";\nfrontend/src/api/coverLetterApi.ts:5:import { authApi } from \"./instance\";\nfrontend/src/api/experienceApi.ts:1:import { authApi } from \"./instance\";\nfrontend/src/api/instance.ts:27:plainApi.interceptors.response.use(\nfrontend/src/api/instance.ts:56:        case 401:\nfrontend/src/api/instance.ts:100:authApi.interceptors.response.use(\nfrontend/src/api/instance.ts:126:      // 401 응답 처리 (access token 만료 - 재발급 요청)\nfrontend/src/api/instance.ts:129:        errorStatus === 401 &&\nfrontend/src/api/instance.ts:156:        case 401:\nfrontend/src/api/jobRoleAnalysisApi.ts:8:import { authApi } from \"./instance\";\nfrontend/src/api/mypageApi.ts:15:import { authApi } from \"./instance\";\nfrontend/src/api/projectApi.ts:5:import { authApi } from \"./instance\";\nfrontend/src/api/userAuth.ts:1:import { authApi } from \"./instance\";\nfrontend/src/components/Error/RouterErrorHandler.tsx:20:    } else if (error.status === 401) {\nfrontend/src/components/Error/RouterErrorHandler.tsx:43:      showBackButton={isRouteError ? error.status !== 401 : true}",
+      "numLines": 18,
+      "totalLines": 18
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01FwFFhyeuvJLA9pzMZ6vpyp",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 50,
+    "estimated_tokens_delta": 50,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "c2646664-2d66-4dc9-a35b-171d1feb1494"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 181,
+    "estimated_tokens_delta": 131,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "75b38e69-4090-41ef-9d52-f0013f401a36"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgf7JTti3VRLuL4NQk",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSywUKEAgkGAI4AUIIdGhpbmtpbmcSDPo3OhwVDrIBallUMRoMK2Ql0Ozps5A5clknIjA/cgC2+awv7E60nBAjO8dsAeai+F+FDv2QxHBQW1MLx/Nw1wOdeC6pEAFROZ3Iw8Yq6ASf7oSlZLzQMuCS3E0rAuUYTzBof8Y1XH1EYHvMHSYHY+uvMEHal+CPcxdP/GmHfk8WNNPMVhi0FmCOYEgfvPcPptlvj06JmkN1UJ0ARjddAJ/Wni7rP62cS+kAPX66H04c9yGM+d+5Nld12myJ6SsqY4Bno1+yvtIAvwx9UsKWe5psfhd6BlvBOYuw8GHRkSm7fRYr3ipjHKg8NObc/oHRFkFxQv7Lj4xbm6gJOaKXAkdJXR3nnPGXKgbp/V6YMq+AWGxrTELXJziVi0GckNCwFEMDSKPOzzAmqZeiHp3PYOmGCDqBMbye45ckO9GmUmG7tECHK8vHELapfA/lKXYyWVs0RVIJIIfFMj3M2oHTejVzEVrlfNAVWALqHOq5ebet+MPLdleOrX0cvFxiiJiTPeO6EEJdui6o7sgzr2sEDv11j8YhF3OTGtHtR4neW3SXtJT8DRAaekxh5ECuIkaBctdek8XxddZg4HMg5EdBV+DOyx4nt0ISf/83uH2SmmOZhlWvqHnyj5ApTNxPraJQlJNCEmr8bMYIhT8ArgIuZ2RCL2fO2oYpQ0U4D34psT9y4xUy0g3H02Lq0+GGfEc9r7EE4/VfJU0Y/8VFEEZN2WcgDf3FfIhTuLzj2c8d86Vk6aTrftNatalFlrkP8JlXGIPFZVgq/Vbwsp0zOP1PcSPyFiea9Ve+YwSPJH9p+mBGeJZpm96y5wBDQrvYVGgiZ2LUBGSYhcyUWaUX9YsEMzYuh5YEyTpfP49VS4gfdyvdTmRUB8GN/Bv1w4+jq9MgG3HvV5ExoimT1/MbpIcL1eNtAwJZMs8yGAE="
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4303,
+        "cache_read_input_tokens": 28555,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4303
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "003b1d0d-fd32-42b5-a68a-ed21d646c726",
+    "timestamp": "2026-12-17T16:17:13.395Z",
+    "request_id": "req_011Ci7bgf3LNCnce5tAsrSU9",
+    "thinking_duration_ms": 309,
+    "thinking_display": "updates"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgf7JTti3VRLuL4NQk",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01V9vzV2UeB56FMCzkc6eURe",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/api.ts"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4303,
+        "cache_read_input_tokens": 28555,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4303
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "ad8827ab-d11f-416c-9504-97de5114dedd",
+    "timestamp": "2026-12-17T16:17:13.735Z",
+    "request_id": "req_011Ci7bgf3LNCnce5tAsrSU9",
+    "wire_tool_inputs": {
+      "toolu_01V9vzV2UeB56FMCzkc6eURe": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/api.ts"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01V9vzV2UeB56FMCzkc6eURe",
+          "type": "tool_result",
+          "content": "1\timport axios from \"axios\";\n2\t\n3\tconst baseURL = import.meta.env.DEV ? \"\" : \"https://k12b105.p.ssafy.io\";\n4\t\n5\texport const api = axios.create({\n6\t  baseURL,\n7\t  headers: {\n8\t    \"Content-Type\": \"application/json\",\n9\t  },\n10\t  withCredentials: true,\n11\t});\n12\t\n13\tapi.interceptors.response.use(\n14\t  (response) => response,\n15\t  (error) => {\n16\t    const requestInfo = {\n17\t      url: error.config?.url,\n18\t      method: error.config?.method,\n19\t      headers: error.config?.headers,\n20\t      data: error.config?.data,\n21\t      params: error.config?.params,\n22\t    };\n23\t\n24\t    if (error.response) {\n25\t      const errorStatus = error.response.status;\n26\t      const errorData = error.response.data;\n27\t      const requestUrl = error.config.url;\n28\t\n29\t      // 응답 정보\n30\t      const errorResponse = {\n31\t        requestUrl: requestUrl,\n32\t        status: errorStatus,\n33\t        statusText: error.response.statusText,\n34\t        data: errorData,\n35\t        headers: error.response.headers,\n36\t      };\n37\t\n38\t      switch (errorStatus) {\n39\t        case 400:\n40\t          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n41\t          break;\n42\t        case 401:\n43\t          console.error(\n44\t            `${errorStatus} Unauthorized: 인증 오류`,\n45\t            errorResponse\n46\t          );\n47\t          alert(\"인증이 만료되었습니다\");\n48\t          window.location.replace(\"/login\");\n49\t          break;\n50\t        case 403:\n51\t          console.error(`${errorStatus} Forbidden: 권한 오류`, errorResponse);\n52\t          break;\n53\t        case 404:\n54\t          console.error(\n55\t            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n56\t            errorResponse\n57\t          );\n58\t          break;\n59\t        case 413:\n60\t          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n61\t          break;\n62\t        case 422:\n63\t          console.error(\n64\t            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n65\t            errorResponse\n66\t          );\n67\t          break;\n68\t      }\n69\t    } else if (error.request) {\n70\t      console.error(\"네트워크 에러:\", error.request);\n71\t      console.error(\"요청 정보:\", requestInfo);\n72\t    } else {\n73\t      console.error(\"클라이언트 에러\", error.message);\n74\t      console.error(\"요청 정보:\", requestInfo);\n75\t    }\n76\t\n77\t    return Promise.reject(error);\n78\t  }\n79\t);\n80\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "7cfa81e3-027f-429b-8d5d-6f5da3f18202",
+    "timestamp": "2026-12-17T16:17:13.742Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/api.ts",
+        "content": "import axios from \"axios\";\n\nconst baseURL = import.meta.env.DEV ? \"\" : \"https://k12b105.p.ssafy.io\";\n\nexport const api = axios.create({\n  baseURL,\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  withCredentials: true,\n});\n\napi.interceptors.response.use(\n  (response) => response,\n  (error) => {\n    const requestInfo = {\n      url: error.config?.url,\n      method: error.config?.method,\n      headers: error.config?.headers,\n      data: error.config?.data,\n      params: error.config?.params,\n    };\n\n    if (error.response) {\n      const errorStatus = error.response.status;\n      const errorData = error.response.data;\n      const requestUrl = error.config.url;\n\n      // 응답 정보\n      const errorResponse = {\n        requestUrl: requestUrl,\n        status: errorStatus,\n        statusText: error.response.statusText,\n        data: errorData,\n        headers: error.response.headers,\n      };\n\n      switch (errorStatus) {\n        case 400:\n          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n          break;\n        case 401:\n          console.error(\n            `${errorStatus} Unauthorized: 인증 오류`,\n            errorResponse\n          );\n          alert(\"인증이 만료되었습니다\");\n          window.location.replace(\"/login\");\n          break;\n        case 403:\n          console.error(`${errorStatus} Forbidden: 권한 오류`, errorResponse);\n          break;\n        case 404:\n          console.error(\n            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n            errorResponse\n          );\n          break;\n        case 413:\n          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n          break;\n        case 422:\n          console.error(\n            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n            errorResponse\n          );\n          break;\n      }\n    } else if (error.request) {\n      console.error(\"네트워크 에러:\", error.request);\n      console.error(\"요청 정보:\", requestInfo);\n    } else {\n      console.error(\"클라이언트 에러\", error.message);\n      console.error(\"요청 정보:\", requestInfo);\n    }\n\n    return Promise.reject(error);\n  }\n);\n",
+        "numLines": 80,
+        "startLine": 1,
+        "totalLines": 80
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01V9vzV2UeB56FMCzkc6eURe",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgf7JTti3VRLuL4NQk",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01EQy1rmcnAHw2WLPqHr7vBv",
+          "name": "Grep",
+          "input": {
+            "pattern": "isLoginAlert|setIsLoginAlert|from \"(\\.\\./)+api/api\"|from \"\\./api\"",
+            "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src",
+            "output_mode": "content"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4303,
+        "cache_read_input_tokens": 28555,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4303
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "de5777ab-4a8c-4288-9903-b937c4113968",
+    "timestamp": "2026-12-17T16:17:14.403Z",
+    "request_id": "req_011Ci7bgf3LNCnce5tAsrSU9",
+    "wire_tool_inputs": {
+      "toolu_01EQy1rmcnAHw2WLPqHr7vBv": {
+        "pattern": "isLoginAlert|setIsLoginAlert|from \"(\\.\\./)+api/api\"|from \"\\./api\"",
+        "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src",
+        "output_mode": "content"
+      }
+    }
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.3,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.15,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "a7e00f5a-06fd-492c-9e92-ff9185dbd576",
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "written_at": "2026-12-17T16:17:14.413Z"
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01EQy1rmcnAHw2WLPqHr7vBv",
+          "type": "tool_result",
+          "content": "frontend/src/App.tsx:12:  //isLoginAlert는 로그인 페이지로 강제 이동하는 기능을 대체하는 역할이다.\nfrontend/src/App.tsx:13:  const { isLoginAlert, setIsLoggedIn, setUserName, setIsLoginAlert } =\nfrontend/src/App.tsx:33:    if (isLoginAlert) {\nfrontend/src/App.tsx:42:      setIsLoginAlert(false);\nfrontend/src/App.tsx:44:  }, [isLoginAlert, setIsLoginAlert, navigate]);\nfrontend/src/api/instance.ts:22:  const { setIsLoggedIn, setIsLoginAlert } = useAuthStore.getState();\nfrontend/src/api/instance.ts:24:  setIsLoginAlert(true);\nfrontend/src/api/jobRoleAnalysisApi.ts:7:import { api } from \"./api\";\nfrontend/src/store/userStore.ts:6:  isLoginAlert: boolean;\nfrontend/src/store/userStore.ts:9:  setIsLoginAlert: (status: boolean) => void;\nfrontend/src/store/userStore.ts:15:  isLoginAlert: false,\nfrontend/src/store/userStore.ts:18:  setIsLoginAlert: (status) => set({ isLoginAlert: status }),"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "f55bb087-a59c-477a-b995-5e0fac89aaff",
+    "timestamp": "2026-12-17T16:17:14.423Z",
+    "tool_use_result": {
+      "mode": "content",
+      "numFiles": 0,
+      "filenames": [],
+      "content": "frontend/src/App.tsx:12:  //isLoginAlert는 로그인 페이지로 강제 이동하는 기능을 대체하는 역할이다.\nfrontend/src/App.tsx:13:  const { isLoginAlert, setIsLoggedIn, setUserName, setIsLoginAlert } =\nfrontend/src/App.tsx:33:    if (isLoginAlert) {\nfrontend/src/App.tsx:42:      setIsLoginAlert(false);\nfrontend/src/App.tsx:44:  }, [isLoginAlert, setIsLoginAlert, navigate]);\nfrontend/src/api/instance.ts:22:  const { setIsLoggedIn, setIsLoginAlert } = useAuthStore.getState();\nfrontend/src/api/instance.ts:24:  setIsLoginAlert(true);\nfrontend/src/api/jobRoleAnalysisApi.ts:7:import { api } from \"./api\";\nfrontend/src/store/userStore.ts:6:  isLoginAlert: boolean;\nfrontend/src/store/userStore.ts:9:  setIsLoginAlert: (status: boolean) => void;\nfrontend/src/store/userStore.ts:15:  isLoginAlert: false,\nfrontend/src/store/userStore.ts:18:  setIsLoginAlert: (status) => set({ isLoginAlert: status }),",
+      "numLines": 12,
+      "totalLines": 12
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01EQy1rmcnAHw2WLPqHr7vBv",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgqTu2gV3swBopc2Y2",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01E6EFFZN5KqrnZipQBpFXpx",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/App.tsx"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1770,
+        "cache_read_input_tokens": 32858,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1770
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "71891839-5bc4-4877-ae78-c6f4f3c29882",
+    "timestamp": "2026-12-17T16:17:15.631Z",
+    "request_id": "req_011Ci7bgqPgTsnJyF5Cw4nxN",
+    "wire_tool_inputs": {
+      "toolu_01E6EFFZN5KqrnZipQBpFXpx": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/App.tsx"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01E6EFFZN5KqrnZipQBpFXpx",
+          "type": "tool_result",
+          "content": "1\timport { useEffect } from \"react\";\n2\timport { Outlet, useNavigate } from \"react-router\";\n3\timport { Toaster } from \"@/components/ui/sonner\";\n4\timport { toast } from \"sonner\";\n5\timport { addCookies } from \"./utils/addCookies\";\n6\timport { useAuthStore } from \"./store/userStore\";\n7\timport { userAuthApi } from \"./api/userAuth\";\n8\t\n9\tfunction App() {\n10\t  addCookies();\n11\t  const navigate = useNavigate();\n12\t  //isLoginAlert는 로그인 페이지로 강제 이동하는 기능을 대체하는 역할이다.\n13\t  const { isLoginAlert, setIsLoggedIn, setUserName, setIsLoginAlert } =\n14\t    useAuthStore();\n15\t\n16\t  useEffect(() => {\n17\t    const checkLogin = async () => {\n18\t      try {\n19\t        //error가 발생하지 않고 정보가 불러와지면 로그인 한 것.\n20\t        const res = await userAuthApi.getLoginUserInfo();\n21\t        setIsLoggedIn(true);\n22\t        setUserName(res.data.nickname);\n23\t        console.log(\"로그인 성공\");\n24\t      } catch (error) {\n25\t        setIsLoggedIn(false);\n26\t      }\n27\t    };\n28\t\n29\t    checkLogin();\n30\t  }, [setIsLoggedIn, setUserName]);\n31\t\n32\t  useEffect(() => {\n33\t    if (isLoginAlert) {\n34\t      toast(\"현재 로그아웃 상태입니다\", {\n35\t        id: \"login-alert\",\n36\t        description: \"다양한 기능 사용을 위해 로그인 해주세요.\",\n37\t        action: {\n38\t          label: \"로그인\",\n39\t          onClick: () => navigate(\"/login\"),\n40\t        },\n41\t      });\n42\t      setIsLoginAlert(false);\n43\t    }\n44\t  }, [isLoginAlert, setIsLoginAlert, navigate]);\n45\t\n46\t  return (\n47\t    <div id=\"wrap\" className=\"bg-background min-h-screen flex flex-col\">\n48\t      <Outlet />\n49\t      <Toaster />\n50\t    </div>\n51\t  );\n52\t}\n53\t\n54\texport default App;\n55\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "66681cd6-d43c-4d70-8194-31ac2b4a6243",
+    "timestamp": "2026-12-17T16:17:15.638Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/App.tsx",
+        "content": "import { useEffect } from \"react\";\nimport { Outlet, useNavigate } from \"react-router\";\nimport { Toaster } from \"@/components/ui/sonner\";\nimport { toast } from \"sonner\";\nimport { addCookies } from \"./utils/addCookies\";\nimport { useAuthStore } from \"./store/userStore\";\nimport { userAuthApi } from \"./api/userAuth\";\n\nfunction App() {\n  addCookies();\n  const navigate = useNavigate();\n  //isLoginAlert는 로그인 페이지로 강제 이동하는 기능을 대체하는 역할이다.\n  const { isLoginAlert, setIsLoggedIn, setUserName, setIsLoginAlert } =\n    useAuthStore();\n\n  useEffect(() => {\n    const checkLogin = async () => {\n      try {\n        //error가 발생하지 않고 정보가 불러와지면 로그인 한 것.\n        const res = await userAuthApi.getLoginUserInfo();\n        setIsLoggedIn(true);\n        setUserName(res.data.nickname);\n        console.log(\"로그인 성공\");\n      } catch (error) {\n        setIsLoggedIn(false);\n      }\n    };\n\n    checkLogin();\n  }, [setIsLoggedIn, setUserName]);\n\n  useEffect(() => {\n    if (isLoginAlert) {\n      toast(\"현재 로그아웃 상태입니다\", {\n        id: \"login-alert\",\n        description: \"다양한 기능 사용을 위해 로그인 해주세요.\",\n        action: {\n          label: \"로그인\",\n          onClick: () => navigate(\"/login\"),\n        },\n      });\n      setIsLoginAlert(false);\n    }\n  }, [isLoginAlert, setIsLoginAlert, navigate]);\n\n  return (\n    <div id=\"wrap\" className=\"bg-background min-h-screen flex flex-col\">\n      <Outlet />\n      <Toaster />\n    </div>\n  );\n}\n\nexport default App;\n",
+        "numLines": 55,
+        "startLine": 1,
+        "totalLines": 55
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01E6EFFZN5KqrnZipQBpFXpx",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgqTu2gV3swBopc2Y2",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01XbDrWQrZq2SJFaZ6kjMnvY",
+          "name": "Grep",
+          "input": {
+            "pattern": "\\bapi\\.|authApi|plainApi|import .*api\"",
+            "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/jobRoleAnalysisApi.ts",
+            "output_mode": "content"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1770,
+        "cache_read_input_tokens": 32858,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1770
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "7b521013-5f4d-4ff4-b999-4924887cf605",
+    "timestamp": "2026-12-17T16:17:16.377Z",
+    "request_id": "req_011Ci7bgqPgTsnJyF5Cw4nxN",
+    "wire_tool_inputs": {
+      "toolu_01XbDrWQrZq2SJFaZ6kjMnvY": {
+        "pattern": "\\bapi\\.|authApi|plainApi|import .*api\"",
+        "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/jobRoleAnalysisApi.ts",
+        "output_mode": "content"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01XbDrWQrZq2SJFaZ6kjMnvY",
+          "type": "tool_result",
+          "content": "7:import { api } from \"./api\";\n8:import { authApi } from \"./instance\";\n12:    return authApi.get<getJobRoleDetail>(\n18:    return authApi.get<getAllJobList[]>(\n25:    return api.get(`/api/v1/job-role-analysis/bookmark`, {\n31:    return authApi.post(\n37:    return authApi.delete(\n45:    return authApi.post("
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "fa8dac80-b668-4008-8e20-c111f081e10a",
+    "timestamp": "2026-12-17T16:17:16.390Z",
+    "tool_use_result": {
+      "mode": "content",
+      "numFiles": 0,
+      "filenames": [],
+      "content": "7:import { api } from \"./api\";\n8:import { authApi } from \"./instance\";\n12:    return authApi.get<getJobRoleDetail>(\n18:    return authApi.get<getAllJobList[]>(\n25:    return api.get(`/api/v1/job-role-analysis/bookmark`, {\n31:    return authApi.post(\n37:    return authApi.delete(\n45:    return authApi.post(",
+      "numLines": 8,
+      "totalLines": 8
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01XbDrWQrZq2SJFaZ6kjMnvY",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgqTu2gV3swBopc2Y2",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_013WeUFPxv3rdTieXgkDXvpN",
+          "name": "Bash",
+          "input": {
+            "command": "grep -rln \"plainApi\" frontend/src | head; ls docs/issues 2>/dev/null | head -3"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1770,
+        "cache_read_input_tokens": 32858,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1770
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "c3bea8f0-25a8-451a-9097-c32ff6444692",
+    "timestamp": "2026-12-17T16:17:16.819Z",
+    "request_id": "req_011Ci7bgqPgTsnJyF5Cw4nxN",
+    "wire_tool_inputs": {
+      "toolu_013WeUFPxv3rdTieXgkDXvpN": {
+        "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test && grep -rln \"plainApi\" frontend/src | head; ls docs/issues 2>/dev/null | head -3"
+      }
+    },
+    "wire_ingest_context": {
+      "toolu_013WeUFPxv3rdTieXgkDXvpN": {
+        "cwd": "/home/runner/work/claude-pr-review-test/claude-pr-review-test"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_013WeUFPxv3rdTieXgkDXvpN",
+          "type": "tool_result",
+          "content": "frontend/src/api/instance.ts",
+          "is_error": false
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "f3b4eddf-59c4-4cc2-b785-9bc1e4e6513d",
+    "timestamp": "2026-12-17T16:17:17.514Z",
+    "tool_use_result": {
+      "stdout": "frontend/src/api/instance.ts",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_013WeUFPxv3rdTieXgkDXvpN",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "classifier"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bh4YwdjVpjNndrLrPb",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS3QUKEAgkGAI4AUIIdGhpbmtpbmcSDN3u7OU3UgRoTQQqixoMDL8WWJ9IK4VcE0daIjAKxMnyyxV4ArrN+YP9+cNfpf34fefyrLrycvfrs9dhixZTPBJOHJVpFJ/AsEiada8q+gQTY/HSIwYNK/XlQrYqb5C+Y+kaUfb9yOnkEy3cxdji/dEgA0lW0qQkxKx+IzI3s8SEf+HWuUWm7ElAa+R/zM1WIOv1J3NVJq/LA4VhMYLcx67uvZBNdqkOFV2vtZ8QWcyGu5gLL0OcHvYOl/I7pq6er58vquVaG7trOhyst5m86rIwUE8mGzBup/mJ5oJqkSwpoAW3SiL9e2QSI0kwpeStihkeH+wqpznevAskw3ktefp2EOtgw+K1qnGdGpmIMBUltOVmaFL6FBk2RLUJu+VqO8Mb2CaOPehLbmp2EzE4QMhMtgHKhFuEcN3KSL19iLD8T+FEhjLc0lGEPkJdKmFMUFG23BJI8Y6+rAo8wXfS6mc9vtfH0o0oY2eHBNO+IusDFPGL6SNM2PksBlWdUyz/2blyK31q11h4Ta4vetPdBQCdCqPh8mWa3DY0UUKgeLbcCYju8eiD6AbYgwVHzY8jurEPKhaKDRWLf0iLD2MjJnuiUCm1Os+tmsFRDQSgbYnDYaNDzB5NLMWLpy8yCdeOlBEcdgi7XIwoJvIyZ/Bk+EOFycua2FO7zC5lPQOB5AZFY88Le8cHgZy1gp9FN6H0dHk5cSItJpMUZPhZKcBbkUD1JJzBBSKIkMS1MrQkyaKfYs6GKj0IuWI3OrGcg6KMOeIzkUeSclh2gXxa0R7ZzNUBx83k4z6oMH/tWkAEg4OjRL05RdNB1tyEHIgzCIMUU3XftnRxgct++/bQLgI7kOo/gfNtklJdx4sO3UERlLjTOo0gWcXIFPnir2ZjGBTg1zBgdJFGJXcXCgxgKdzNhQadkDRTaB/sEgHKoTJ2a7xJjJ3KbPdeCbmaGAE="
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1380,
+        "cache_read_input_tokens": 34628,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1380
+        },
+        "output_tokens": 5,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "2d66fa03-294f-455a-8c81-d506c06153b4",
+    "timestamp": "2026-12-17T16:17:19.145Z",
+    "request_id": "req_011Ci7bh4TzK6kd6b6Uknttz",
+    "thinking_duration_ms": 414,
+    "thinking_display": "updates"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bh4YwdjVpjNndrLrPb",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "지금까지 401 처리 코드를 읽어 봤습니다. 이제 HTML과 manifest를 작성합니다."
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1380,
+        "cache_read_input_tokens": 34628,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1380
+        },
+        "output_tokens": 5,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "8cea9490-838e-4526-be03-5c953e2f0c09",
+    "timestamp": "2026-12-17T16:17:19.146Z",
+    "request_id": "req_011Ci7bh4TzK6kd6b6Uknttz"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bh4YwdjVpjNndrLrPb",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01QbFFaRoPJiH1ApKTkQzgg5",
+          "name": "Bash",
+          "input": {
+            "command": "sed -n 22,30p frontend/src/api/jobRoleAnalysisApi.ts; mkdir -p docs/issues; ls frontend/src/store/userStore.ts frontend/src/api/userAuth.ts"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1380,
+        "cache_read_input_tokens": 34628,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1380
+        },
+        "output_tokens": 5,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "7cb737b1-f311-4412-aec5-343c4a06edfc",
+    "timestamp": "2026-12-17T16:17:19.852Z",
+    "request_id": "req_011Ci7bh4TzK6kd6b6Uknttz",
+    "wire_tool_inputs": {
+      "toolu_01QbFFaRoPJiH1ApKTkQzgg5": {
+        "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test && sed -n 22,30p frontend/src/api/jobRoleAnalysisApi.ts; mkdir -p docs/issues; ls frontend/src/store/userStore.ts frontend/src/api/userAuth.ts"
+      }
+    },
+    "wire_ingest_context": {
+      "toolu_01QbFFaRoPJiH1ApKTkQzgg5": {
+        "cwd": "/home/runner/work/claude-pr-review-test/claude-pr-review-test"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01QbFFaRoPJiH1ApKTkQzgg5",
+          "type": "tool_result",
+          "content": "  },\n\n  getJobBookMarks: (companyId: number) => {\n    return api.get(`/api/v1/job-role-analysis/bookmark`, {\n      params: { companyId },\n    });\n  },\n\n  postBookmark: (postJobBookmarkRequest: postJobBookmarkRequest) => {\nfrontend/src/api/userAuth.ts\nfrontend/src/store/userStore.ts",
+          "is_error": false
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "f067613a-48d9-4bbe-8664-d5ab0b1463ed",
+    "timestamp": "2026-12-17T16:17:20.004Z",
+    "tool_use_result": {
+      "stdout": "  },\n\n  getJobBookMarks: (companyId: number) => {\n    return api.get(`/api/v1/job-role-analysis/bookmark`, {\n      params: { companyId },\n    });\n  },\n\n  postBookmark: (postJobBookmarkRequest: postJobBookmarkRequest) => {\nfrontend/src/api/userAuth.ts\nfrontend/src/store/userStore.ts",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01QbFFaRoPJiH1ApKTkQzgg5",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "classifier"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bhF7wRu6BtWsgnujoz",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01HimBsHa6SNdUmvPTzRYnDa",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/docs/issues/hj07-401-expired-no-notice.html",
+            "content": "<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요</title>\n<style>\n  :root {\n    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n    }\n  }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--bg); color: var(--text);\n    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n  a { color: var(--accent); }\n  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n  h3 { font-size: 16px; margin: 0 0 6px; }\n  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n  .badge.role { color: var(--accent); background: var(--accent-soft); }\n  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n  dt { color: var(--muted); font-size: 13px; }\n  dd { margin: 0; }\n  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n  pre code { background: none; padding: 0; display: block; }\n  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n  .diagram { overflow-x: auto; }\n  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n  ol.flow li.hot { border-left-color: var(--hot); }\n  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n  ul.files { padding-left: 18px; }\n  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\">\n    <span>이슈 hj07 (번호 없음, 로컬 본문)</span>\n    <span>작성 기준 커밋 <code>91bc03e</code></span>\n    <span>2026-12-17</span>\n  </div>\n  <h1>로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\">\n    <p>로그인 세션이 만료된 상태에서 기능을 쓰면 서버가 401을 반환하지만 화면에는 안내가 없고 동작만 실패합니다. 기대 동작은 401을 <b>공통으로</b> 처리해 사용자가 다시 로그인하도록 안내하는 것입니다.</p>\n    <p>코드를 보면 axios 인스턴스가 세 개(<code>plainApi</code>, <code>authApi</code>, <code>api</code>)이고 401 처리가 각각 다릅니다. 이 문서는 그 차이를 정리합니다.</p>\n  </div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <svg viewBox=\"0 0 760 300\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"10\" y=\"20\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"47\" text-anchor=\"middle\">*Api.ts (authApi 사용)</text></g>\n      <g class=\"node\"><rect x=\"10\" y=\"130\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"157\" text-anchor=\"middle\">jobRoleAnalysisApi.ts</text></g>\n      <g class=\"node\"><rect x=\"10\" y=\"230\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"257\" text-anchor=\"middle\">plainApi 호출부</text></g>\n      <path class=\"edge\" d=\"M180,42 L270,42\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,140 L270,70\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,160 L270,230\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,252 L270,252\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"270\" y=\"20\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"49\" text-anchor=\"middle\">instance.ts: authApi</text></g>\n      <g class=\"node hot\"><rect x=\"270\" y=\"130\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"159\" text-anchor=\"middle\">api.ts: api</text></g>\n      <g class=\"node hot\"><rect x=\"270\" y=\"228\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"257\" text-anchor=\"middle\">instance.ts: plainApi</text></g>\n      <path class=\"edge\" d=\"M460,45 L540,45\" marker-end=\"url(#arrow)\"/>\n      <text class=\"edge-label\" x=\"500\" y=\"38\" text-anchor=\"middle\">refresh 실패 / 재401</text>\n      <g class=\"node\"><rect x=\"540\" y=\"20\" width=\"200\" height=\"50\" rx=\"8\"/><text x=\"640\" y=\"49\" text-anchor=\"middle\">userStore.isLoginAlert</text></g>\n      <path class=\"edge\" d=\"M640,70 L640,110\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"540\" y=\"110\" width=\"200\" height=\"50\" rx=\"8\"/><text x=\"640\" y=\"139\" text-anchor=\"middle\">App.tsx → toast</text></g>\n    </svg>\n  </div>\n\n  <h2>모듈별 동작</h2>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/instance.ts</code> — <code>authApi</code> <span class=\"badge role\">axios 인스턴스</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키가 필요한 API용 인스턴스(<code>withCredentials: true</code>). 대부분의 API 모듈이 사용.</dd>\n      <dt>동작</dt><dd>401이면 <code>/api/v1/auth/refresh</code>로 재발급 후 원 요청 재시도. 재발급이 실패하면 <code>invalidRefreshToken()</code>으로 스토어의 <code>isLoggedIn=false</code>, <code>isLoginAlert=true</code>를 설정. 재시도 후에도 401이거나 refresh 요청 자체가 401이면 <code>case 401</code>에서 같은 함수를 호출.</dd>\n      <dt>이슈 관계</dt><dd>이 경로는 안내가 나가도록 이미 구현돼 있음. 다만 안내는 <code>App.tsx</code> 토스트에 의존.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">139</span>try {\n<span class=\"ln\">140</span>  await authApi.post(\"/api/v1/auth/refresh\");\n<span class=\"ln\">141</span>  return authApi(originalRequest);\n<span class=\"ln\">142</span>} catch (refreshError) {\n<span class=\"hl\"><span class=\"ln\">146</span>  invalidRefreshToken();</span>\n<span class=\"ln\">148</span>  return Promise.reject(refreshError);\n<span class=\"ln\">149</span>}</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts#L126-L164\">instance.ts:126-164</a>\n  </div>\n\n  <div class=\"card hot\">\n    <h3><code>frontend/src/api/api.ts</code> — <code>api</code> <span class=\"badge role\">axios 인스턴스</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키를 쓰는 또 다른 인스턴스. <code>jobRoleAnalysisApi.getJobBookMarks</code>(<code>jobRoleAnalysisApi.ts:24-28</code>)가 사용하는 것을 확인.</dd>\n      <dt>동작</dt><dd>401에서 토큰 재발급을 시도하지 않고, 스토어도 건드리지 않으며, <code>alert</code> 후 <code>/login</code>으로 강제 이동.</dd>\n      <dt>이슈 관계</dt><dd><code>authApi</code>와 처리 방식이 달라 \"공통 처리\"가 아님. 재발급 없이 곧바로 이동해 access token만 만료된 경우에도 로그아웃 처럼 동작.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">42</span>case 401:\n<span class=\"ln\">43</span>  console.error(...);\n<span class=\"hl\"><span class=\"ln\">47</span>  alert(\"인증이 만료되었습니다\");</span>\n<span class=\"hl\"><span class=\"ln\">48</span>  window.location.replace(\"/login\");</span>\n<span class=\"ln\">49</span>  break;</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/api.ts#L42-L49\">api.ts:42-49</a>\n  </div>\n\n  <div class=\"card hot\">\n    <h3><code>frontend/src/api/instance.ts</code> — <code>plainApi</code> <span class=\"badge role\">axios 인스턴스</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키 없는 API용. 이 저장소 <code>frontend/src</code>에서 <code>plainApi</code>를 참조하는 파일은 <code>instance.ts</code> 자신뿐임(grep 확인) — 즉 현재 호출부 없음.</dd>\n      <dt>동작</dt><dd>401이면 개발자용 문구 alert(\"쿠키를 포함하지 않는 요청을 보내는 인스턴스 입니다…\") 후 <code>/</code>로 이동.</dd>\n      <dt>이슈 관계</dt><dd>사용자 안내로 부적절하지만 호출부가 없어 현재 증상과는 직접 관련 없을 가능성이 큼.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts#L56-L65\">instance.ts:56-65</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/store/userStore.ts</code> <span class=\"badge role\">zustand 스토어</span></h3>\n    <dl>\n      <dt>역할</dt><dd><code>isLoggedIn</code>, <code>isLoginAlert</code> 등 인증 상태 보관. 인터셉터가 <code>useAuthStore.getState()</code>로 컴포넌트 밖에서 값을 바꿈.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/store/userStore.ts#L6-L18\">userStore.ts:6-18</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/App.tsx</code> <span class=\"badge role\">루트 컴포넌트</span></h3>\n    <dl>\n      <dt>역할</dt><dd><code>&lt;Outlet/&gt;</code>과 <code>&lt;Toaster/&gt;</code>를 렌더하고, <code>isLoginAlert</code>가 true가 되면 \"현재 로그아웃 상태입니다\" 토스트(로그인 버튼 포함)를 띄운 뒤 false로 되돌림.</dd>\n      <dt>이슈 관계</dt><dd>안내 UI의 유일한 수신처. 메시지는 \"로그아웃 상태\" 문구라 \"세션 만료\"를 명시하지 않음.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">33</span>if (isLoginAlert) {\n<span class=\"ln\">34</span>  toast(\"현재 로그아웃 상태입니다\", {\n<span class=\"ln\">35</span>    id: \"login-alert\", ...\n<span class=\"ln\">42</span>  setIsLoginAlert(false);\n<span class=\"ln\">43</span>}</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/App.tsx#L32-L44\">App.tsx:32-44</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/components/Error/RouterErrorHandler.tsx</code> <span class=\"badge role\">라우터 에러 UI</span></h3>\n    <dl>\n      <dt>역할</dt><dd>라우트 로더가 던진 <code>ErrorResponse</code>가 401이면 \"로그인 하기\" 버튼이 있는 화면을 보여줌. axios 401과는 별개 경로(axios 에러는 <code>isRouteErrorResponse</code>가 아님).</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/components/Error/RouterErrorHandler.tsx#L20-L26\">RouterErrorHandler.tsx:20-26</a>\n  </div>\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <ol class=\"flow\">\n      <li>세션 만료 상태에서 사용자가 기능을 사용 → <code>authApi.xxx()</code> 호출</li>\n      <li>서버가 401 응답 → <code>authApi</code> 응답 인터셉터 진입 (<code>instance.ts:100</code>)</li>\n      <li><code>/auth/refresh</code> 호출 → refresh token도 만료면 실패 → <code>invalidRefreshToken()</code> → <code>isLoginAlert=true</code></li>\n      <li><code>App.tsx</code> effect가 토스트 표시 후 <code>isLoginAlert=false</code></li>\n      <li class=\"hot\">그러나 <code>api</code> 인스턴스를 쓰는 요청(<code>getJobBookMarks</code>)은 재발급 없이 alert+강제 이동, <code>plainApi</code>는 개발자용 alert+<code>/</code> 이동 <span class=\"badge hot\">처리 불일치</span></li>\n      <li class=\"hot\">호출한 쪽은 <code>Promise.reject</code>된 에러를 받음. 컴포넌트/훅에서 에러를 따로 처리하지 않으면 화면 변화 없이 실패 <span class=\"badge hot\">증상</span> <span class=\"badge guess\">추정</span></li>\n    </ol>\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <p><b>확인된 사실:</b> 401 처리가 인스턴스마다 다릅니다. <code>authApi</code>만 스토어+토스트 경로를 쓰고, <code>api</code>는 alert+리다이렉트, <code>plainApi</code>는 개발자용 alert입니다. 공통 처리 지점이 없습니다.</p>\n    <p><b>추정:</b> 보고된 \"아무 안내가 없다\"는 증상은 토스트가 뜨기 전에 사라지거나(<code>id: \"login-alert\"</code>로 중복 방지, 즉시 <code>false</code>로 리셋), 토스트가 <code>App</code> 렌더 트리 밖에서는 안 뜨거나, 호출 측 <code>catch</code>에서 에러를 삼키는 경우일 수 있습니다. 코드만으로는 재현해 확인하지 못했습니다. <span class=\"badge guess\">추정</span></p>\n    <p>또한 초기 로드 시 <code>App.tsx</code>의 <code>checkLogin</code>이 401을 받으면 <code>authApi</code> 인터셉터가 재발급 실패로 토스트를 띄울 수 있어, 비로그인 방문자에게도 같은 안내가 나올 수 있습니다. <span class=\"badge guess\">추정</span></p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <ul>\n    <li>실제 재현 시 어떤 API 모듈의 요청에서 안내가 없는지 (<code>api</code> vs <code>authApi</code>).</li>\n    <li>refresh 엔드포인트가 만료 시 401을 주는지, 다른 상태 코드를 주는지 (서버 동작은 이 저장소 프런트 코드로 확인 불가).</li>\n    <li>호출하는 훅/컴포넌트(<code>hooks/*</code>)가 에러를 catch해 삼키는지.</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul class=\"files\">\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts\"><code>frontend/src/api/instance.ts</code></a> — plainApi / authApi와 401 처리</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/api.ts\"><code>frontend/src/api/api.ts</code></a> — 별도 api 인스턴스</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/App.tsx\"><code>frontend/src/App.tsx</code></a> — 토스트 안내</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/store/userStore.ts\"><code>frontend/src/store/userStore.ts</code></a> — 인증 상태</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/jobRoleAnalysisApi.ts\"><code>frontend/src/api/jobRoleAnalysisApi.ts</code></a> — <code>api</code> 인스턴스 사용처</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/components/Error/RouterErrorHandler.tsx\"><code>frontend/src/components/Error/RouterErrorHandler.tsx</code></a> — 라우터 401 화면</li>\n  </ul>\n\n  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>\n"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 365,
+        "cache_read_input_tokens": 36008,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 365
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "e104c6f3-0856-4af9-9795-38747ca09063",
+    "timestamp": "2026-12-17T16:18:05.587Z",
+    "request_id": "req_011Ci7bhF2ErNnu2f9MAR6a7",
+    "wire_tool_inputs": {
+      "toolu_01HimBsHa6SNdUmvPTzRYnDa": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/docs/issues/hj07-401-expired-no-notice.html",
+        "content": "<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요</title>\n<style>\n  :root {\n    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n    }\n  }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--bg); color: var(--text);\n    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n  a { color: var(--accent); }\n  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n  h3 { font-size: 16px; margin: 0 0 6px; }\n  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n  .badge.role { color: var(--accent); background: var(--accent-soft); }\n  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n  dt { color: var(--muted); font-size: 13px; }\n  dd { margin: 0; }\n  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n  pre code { background: none; padding: 0; display: block; }\n  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n  .diagram { overflow-x: auto; }\n  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n  ol.flow li.hot { border-left-color: var(--hot); }\n  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n  ul.files { padding-left: 18px; }\n  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\">\n    <span>이슈 hj07 (번호 없음, 로컬 본문)</span>\n    <span>작성 기준 커밋 <code>91bc03e</code></span>\n    <span>2026-12-17</span>\n  </div>\n  <h1>로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\">\n    <p>로그인 세션이 만료된 상태에서 기능을 쓰면 서버가 401을 반환하지만 화면에는 안내가 없고 동작만 실패합니다. 기대 동작은 401을 <b>공통으로</b> 처리해 사용자가 다시 로그인하도록 안내하는 것입니다.</p>\n    <p>코드를 보면 axios 인스턴스가 세 개(<code>plainApi</code>, <code>authApi</code>, <code>api</code>)이고 401 처리가 각각 다릅니다. 이 문서는 그 차이를 정리합니다.</p>\n  </div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <svg viewBox=\"0 0 760 300\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"10\" y=\"20\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"47\" text-anchor=\"middle\">*Api.ts (authApi 사용)</text></g>\n      <g class=\"node\"><rect x=\"10\" y=\"130\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"157\" text-anchor=\"middle\">jobRoleAnalysisApi.ts</text></g>\n      <g class=\"node\"><rect x=\"10\" y=\"230\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"257\" text-anchor=\"middle\">plainApi 호출부</text></g>\n      <path class=\"edge\" d=\"M180,42 L270,42\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,140 L270,70\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,160 L270,230\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,252 L270,252\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"270\" y=\"20\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"49\" text-anchor=\"middle\">instance.ts: authApi</text></g>\n      <g class=\"node hot\"><rect x=\"270\" y=\"130\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"159\" text-anchor=\"middle\">api.ts: api</text></g>\n      <g class=\"node hot\"><rect x=\"270\" y=\"228\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"257\" text-anchor=\"middle\">instance.ts: plainApi</text></g>\n      <path class=\"edge\" d=\"M460,45 L540,45\" marker-end=\"url(#arrow)\"/>\n      <text class=\"edge-label\" x=\"500\" y=\"38\" text-anchor=\"middle\">refresh 실패 / 재401</text>\n      <g class=\"node\"><rect x=\"540\" y=\"20\" width=\"200\" height=\"50\" rx=\"8\"/><text x=\"640\" y=\"49\" text-anchor=\"middle\">userStore.isLoginAlert</text></g>\n      <path class=\"edge\" d=\"M640,70 L640,110\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"540\" y=\"110\" width=\"200\" height=\"50\" rx=\"8\"/><text x=\"640\" y=\"139\" text-anchor=\"middle\">App.tsx → toast</text></g>\n    </svg>\n  </div>\n\n  <h2>모듈별 동작</h2>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/instance.ts</code> — <code>authApi</code> <span class=\"badge role\">axios 인스턴스</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키가 필요한 API용 인스턴스(<code>withCredentials: true</code>). 대부분의 API 모듈이 사용.</dd>\n      <dt>동작</dt><dd>401이면 <code>/api/v1/auth/refresh</code>로 재발급 후 원 요청 재시도. 재발급이 실패하면 <code>invalidRefreshToken()</code>으로 스토어의 <code>isLoggedIn=false</code>, <code>isLoginAlert=true</code>를 설정. 재시도 후에도 401이거나 refresh 요청 자체가 401이면 <code>case 401</code>에서 같은 함수를 호출.</dd>\n      <dt>이슈 관계</dt><dd>이 경로는 안내가 나가도록 이미 구현돼 있음. 다만 안내는 <code>App.tsx</code> 토스트에 의존.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">139</span>try {\n<span class=\"ln\">140</span>  await authApi.post(\"/api/v1/auth/refresh\");\n<span class=\"ln\">141</span>  return authApi(originalRequest);\n<span class=\"ln\">142</span>} catch (refreshError) {\n<span class=\"hl\"><span class=\"ln\">146</span>  invalidRefreshToken();</span>\n<span class=\"ln\">148</span>  return Promise.reject(refreshError);\n<span class=\"ln\">149</span>}</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts#L126-L164\">instance.ts:126-164</a>\n  </div>\n\n  <div class=\"card hot\">\n    <h3><code>frontend/src/api/api.ts</code> — <code>api</code> <span class=\"badge role\">axios 인스턴스</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키를 쓰는 또 다른 인스턴스. <code>jobRoleAnalysisApi.getJobBookMarks</code>(<code>jobRoleAnalysisApi.ts:24-28</code>)가 사용하는 것을 확인.</dd>\n      <dt>동작</dt><dd>401에서 토큰 재발급을 시도하지 않고, 스토어도 건드리지 않으며, <code>alert</code> 후 <code>/login</code>으로 강제 이동.</dd>\n      <dt>이슈 관계</dt><dd><code>authApi</code>와 처리 방식이 달라 \"공통 처리\"가 아님. 재발급 없이 곧바로 이동해 access token만 만료된 경우에도 로그아웃 처럼 동작.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">42</span>case 401:\n<span class=\"ln\">43</span>  console.error(...);\n<span class=\"hl\"><span class=\"ln\">47</span>  alert(\"인증이 만료되었습니다\");</span>\n<span class=\"hl\"><span class=\"ln\">48</span>  window.location.replace(\"/login\");</span>\n<span class=\"ln\">49</span>  break;</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/api.ts#L42-L49\">api.ts:42-49</a>\n  </div>\n\n  <div class=\"card hot\">\n    <h3><code>frontend/src/api/instance.ts</code> — <code>plainApi</code> <span class=\"badge role\">axios 인스턴스</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키 없는 API용. 이 저장소 <code>frontend/src</code>에서 <code>plainApi</code>를 참조하는 파일은 <code>instance.ts</code> 자신뿐임(grep 확인) — 즉 현재 호출부 없음.</dd>\n      <dt>동작</dt><dd>401이면 개발자용 문구 alert(\"쿠키를 포함하지 않는 요청을 보내는 인스턴스 입니다…\") 후 <code>/</code>로 이동.</dd>\n      <dt>이슈 관계</dt><dd>사용자 안내로 부적절하지만 호출부가 없어 현재 증상과는 직접 관련 없을 가능성이 큼.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts#L56-L65\">instance.ts:56-65</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/store/userStore.ts</code> <span class=\"badge role\">zustand 스토어</span></h3>\n    <dl>\n      <dt>역할</dt><dd><code>isLoggedIn</code>, <code>isLoginAlert</code> 등 인증 상태 보관. 인터셉터가 <code>useAuthStore.getState()</code>로 컴포넌트 밖에서 값을 바꿈.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/store/userStore.ts#L6-L18\">userStore.ts:6-18</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/App.tsx</code> <span class=\"badge role\">루트 컴포넌트</span></h3>\n    <dl>\n      <dt>역할</dt><dd><code>&lt;Outlet/&gt;</code>과 <code>&lt;Toaster/&gt;</code>를 렌더하고, <code>isLoginAlert</code>가 true가 되면 \"현재 로그아웃 상태입니다\" 토스트(로그인 버튼 포함)를 띄운 뒤 false로 되돌림.</dd>\n      <dt>이슈 관계</dt><dd>안내 UI의 유일한 수신처. 메시지는 \"로그아웃 상태\" 문구라 \"세션 만료\"를 명시하지 않음.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">33</span>if (isLoginAlert) {\n<span class=\"ln\">34</span>  toast(\"현재 로그아웃 상태입니다\", {\n<span class=\"ln\">35</span>    id: \"login-alert\", ...\n<span class=\"ln\">42</span>  setIsLoginAlert(false);\n<span class=\"ln\">43</span>}</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/App.tsx#L32-L44\">App.tsx:32-44</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/components/Error/RouterErrorHandler.tsx</code> <span class=\"badge role\">라우터 에러 UI</span></h3>\n    <dl>\n      <dt>역할</dt><dd>라우트 로더가 던진 <code>ErrorResponse</code>가 401이면 \"로그인 하기\" 버튼이 있는 화면을 보여줌. axios 401과는 별개 경로(axios 에러는 <code>isRouteErrorResponse</code>가 아님).</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/components/Error/RouterErrorHandler.tsx#L20-L26\">RouterErrorHandler.tsx:20-26</a>\n  </div>\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <ol class=\"flow\">\n      <li>세션 만료 상태에서 사용자가 기능을 사용 → <code>authApi.xxx()</code> 호출</li>\n      <li>서버가 401 응답 → <code>authApi</code> 응답 인터셉터 진입 (<code>instance.ts:100</code>)</li>\n      <li><code>/auth/refresh</code> 호출 → refresh token도 만료면 실패 → <code>invalidRefreshToken()</code> → <code>isLoginAlert=true</code></li>\n      <li><code>App.tsx</code> effect가 토스트 표시 후 <code>isLoginAlert=false</code></li>\n      <li class=\"hot\">그러나 <code>api</code> 인스턴스를 쓰는 요청(<code>getJobBookMarks</code>)은 재발급 없이 alert+강제 이동, <code>plainApi</code>는 개발자용 alert+<code>/</code> 이동 <span class=\"badge hot\">처리 불일치</span></li>\n      <li class=\"hot\">호출한 쪽은 <code>Promise.reject</code>된 에러를 받음. 컴포넌트/훅에서 에러를 따로 처리하지 않으면 화면 변화 없이 실패 <span class=\"badge hot\">증상</span> <span class=\"badge guess\">추정</span></li>\n    </ol>\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <p><b>확인된 사실:</b> 401 처리가 인스턴스마다 다릅니다. <code>authApi</code>만 스토어+토스트 경로를 쓰고, <code>api</code>는 alert+리다이렉트, <code>plainApi</code>는 개발자용 alert입니다. 공통 처리 지점이 없습니다.</p>\n    <p><b>추정:</b> 보고된 \"아무 안내가 없다\"는 증상은 토스트가 뜨기 전에 사라지거나(<code>id: \"login-alert\"</code>로 중복 방지, 즉시 <code>false</code>로 리셋), 토스트가 <code>App</code> 렌더 트리 밖에서는 안 뜨거나, 호출 측 <code>catch</code>에서 에러를 삼키는 경우일 수 있습니다. 코드만으로는 재현해 확인하지 못했습니다. <span class=\"badge guess\">추정</span></p>\n    <p>또한 초기 로드 시 <code>App.tsx</code>의 <code>checkLogin</code>이 401을 받으면 <code>authApi</code> 인터셉터가 재발급 실패로 토스트를 띄울 수 있어, 비로그인 방문자에게도 같은 안내가 나올 수 있습니다. <span class=\"badge guess\">추정</span></p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <ul>\n    <li>실제 재현 시 어떤 API 모듈의 요청에서 안내가 없는지 (<code>api</code> vs <code>authApi</code>).</li>\n    <li>refresh 엔드포인트가 만료 시 401을 주는지, 다른 상태 코드를 주는지 (서버 동작은 이 저장소 프런트 코드로 확인 불가).</li>\n    <li>호출하는 훅/컴포넌트(<code>hooks/*</code>)가 에러를 catch해 삼키는지.</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul class=\"files\">\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts\"><code>frontend/src/api/instance.ts</code></a> — plainApi / authApi와 401 처리</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/api.ts\"><code>frontend/src/api/api.ts</code></a> — 별도 api 인스턴스</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/App.tsx\"><code>frontend/src/App.tsx</code></a> — 토스트 안내</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/store/userStore.ts\"><code>frontend/src/store/userStore.ts</code></a> — 인증 상태</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/jobRoleAnalysisApi.ts\"><code>frontend/src/api/jobRoleAnalysisApi.ts</code></a> — <code>api</code> 인스턴스 사용처</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/components/Error/RouterErrorHandler.tsx\"><code>frontend/src/components/Error/RouterErrorHandler.tsx</code></a> — 라우터 401 화면</li>\n  </ul>\n\n  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>\n"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01HimBsHa6SNdUmvPTzRYnDa",
+          "type": "tool_result",
+          "content": "File created successfully at: /home/runner/work/claude-pr-review-test/claude-pr-review-test/docs/issues/hj07-401-expired-no-notice.html (file state is current in your context — no need to Read it back)"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "3506c9ea-05a5-4299-a030-721b828780a5",
+    "timestamp": "2026-12-17T16:18:05.601Z",
+    "tool_use_result": {
+      "type": "create",
+      "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/docs/issues/hj07-401-expired-no-notice.html",
+      "content": "<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요</title>\n<style>\n  :root {\n    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n    }\n  }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--bg); color: var(--text);\n    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n  a { color: var(--accent); }\n  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n  h3 { font-size: 16px; margin: 0 0 6px; }\n  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n  .badge.role { color: var(--accent); background: var(--accent-soft); }\n  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n  dt { color: var(--muted); font-size: 13px; }\n  dd { margin: 0; }\n  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n  pre code { background: none; padding: 0; display: block; }\n  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n  .diagram { overflow-x: auto; }\n  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n  ol.flow li.hot { border-left-color: var(--hot); }\n  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n  ul.files { padding-left: 18px; }\n  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\">\n    <span>이슈 hj07 (번호 없음, 로컬 본문)</span>\n    <span>작성 기준 커밋 <code>91bc03e</code></span>\n    <span>2026-12-17</span>\n  </div>\n  <h1>로그인이 만료되면(401) 아무 안내 없이 요청만 실패해요</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\">\n    <p>로그인 세션이 만료된 상태에서 기능을 쓰면 서버가 401을 반환하지만 화면에는 안내가 없고 동작만 실패합니다. 기대 동작은 401을 <b>공통으로</b> 처리해 사용자가 다시 로그인하도록 안내하는 것입니다.</p>\n    <p>코드를 보면 axios 인스턴스가 세 개(<code>plainApi</code>, <code>authApi</code>, <code>api</code>)이고 401 처리가 각각 다릅니다. 이 문서는 그 차이를 정리합니다.</p>\n  </div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <svg viewBox=\"0 0 760 300\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"10\" y=\"20\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"47\" text-anchor=\"middle\">*Api.ts (authApi 사용)</text></g>\n      <g class=\"node\"><rect x=\"10\" y=\"130\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"157\" text-anchor=\"middle\">jobRoleAnalysisApi.ts</text></g>\n      <g class=\"node\"><rect x=\"10\" y=\"230\" width=\"170\" height=\"44\" rx=\"8\"/><text x=\"95\" y=\"257\" text-anchor=\"middle\">plainApi 호출부</text></g>\n      <path class=\"edge\" d=\"M180,42 L270,42\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,140 L270,70\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,160 L270,230\" marker-end=\"url(#arrow)\"/>\n      <path class=\"edge\" d=\"M180,252 L270,252\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"270\" y=\"20\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"49\" text-anchor=\"middle\">instance.ts: authApi</text></g>\n      <g class=\"node hot\"><rect x=\"270\" y=\"130\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"159\" text-anchor=\"middle\">api.ts: api</text></g>\n      <g class=\"node hot\"><rect x=\"270\" y=\"228\" width=\"190\" height=\"50\" rx=\"8\"/><text x=\"365\" y=\"257\" text-anchor=\"middle\">instance.ts: plainApi</text></g>\n      <path class=\"edge\" d=\"M460,45 L540,45\" marker-end=\"url(#arrow)\"/>\n      <text class=\"edge-label\" x=\"500\" y=\"38\" text-anchor=\"middle\">refresh 실패 / 재401</text>\n      <g class=\"node\"><rect x=\"540\" y=\"20\" width=\"200\" height=\"50\" rx=\"8\"/><text x=\"640\" y=\"49\" text-anchor=\"middle\">userStore.isLoginAlert</text></g>\n      <path class=\"edge\" d=\"M640,70 L640,110\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"540\" y=\"110\" width=\"200\" height=\"50\" rx=\"8\"/><text x=\"640\" y=\"139\" text-anchor=\"middle\">App.tsx → toast</text></g>\n    </svg>\n  </div>\n\n  <h2>모듈별 동작</h2>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/instance.ts</code> — <code>authApi</code> <span class=\"badge role\">axios 인스턴스</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키가 필요한 API용 인스턴스(<code>withCredentials: true</code>). 대부분의 API 모듈이 사용.</dd>\n      <dt>동작</dt><dd>401이면 <code>/api/v1/auth/refresh</code>로 재발급 후 원 요청 재시도. 재발급이 실패하면 <code>invalidRefreshToken()</code>으로 스토어의 <code>isLoggedIn=false</code>, <code>isLoginAlert=true</code>를 설정. 재시도 후에도 401이거나 refresh 요청 자체가 401이면 <code>case 401</code>에서 같은 함수를 호출.</dd>\n      <dt>이슈 관계</dt><dd>이 경로는 안내가 나가도록 이미 구현돼 있음. 다만 안내는 <code>App.tsx</code> 토스트에 의존.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">139</span>try {\n<span class=\"ln\">140</span>  await authApi.post(\"/api/v1/auth/refresh\");\n<span class=\"ln\">141</span>  return authApi(originalRequest);\n<span class=\"ln\">142</span>} catch (refreshError) {\n<span class=\"hl\"><span class=\"ln\">146</span>  invalidRefreshToken();</span>\n<span class=\"ln\">148</span>  return Promise.reject(refreshError);\n<span class=\"ln\">149</span>}</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts#L126-L164\">instance.ts:126-164</a>\n  </div>\n\n  <div class=\"card hot\">\n    <h3><code>frontend/src/api/api.ts</code> — <code>api</code> <span class=\"badge role\">axios 인스턴스</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키를 쓰는 또 다른 인스턴스. <code>jobRoleAnalysisApi.getJobBookMarks</code>(<code>jobRoleAnalysisApi.ts:24-28</code>)가 사용하는 것을 확인.</dd>\n      <dt>동작</dt><dd>401에서 토큰 재발급을 시도하지 않고, 스토어도 건드리지 않으며, <code>alert</code> 후 <code>/login</code>으로 강제 이동.</dd>\n      <dt>이슈 관계</dt><dd><code>authApi</code>와 처리 방식이 달라 \"공통 처리\"가 아님. 재발급 없이 곧바로 이동해 access token만 만료된 경우에도 로그아웃 처럼 동작.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">42</span>case 401:\n<span class=\"ln\">43</span>  console.error(...);\n<span class=\"hl\"><span class=\"ln\">47</span>  alert(\"인증이 만료되었습니다\");</span>\n<span class=\"hl\"><span class=\"ln\">48</span>  window.location.replace(\"/login\");</span>\n<span class=\"ln\">49</span>  break;</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/api.ts#L42-L49\">api.ts:42-49</a>\n  </div>\n\n  <div class=\"card hot\">\n    <h3><code>frontend/src/api/instance.ts</code> — <code>plainApi</code> <span class=\"badge role\">axios 인스턴스</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>쿠키 없는 API용. 이 저장소 <code>frontend/src</code>에서 <code>plainApi</code>를 참조하는 파일은 <code>instance.ts</code> 자신뿐임(grep 확인) — 즉 현재 호출부 없음.</dd>\n      <dt>동작</dt><dd>401이면 개발자용 문구 alert(\"쿠키를 포함하지 않는 요청을 보내는 인스턴스 입니다…\") 후 <code>/</code>로 이동.</dd>\n      <dt>이슈 관계</dt><dd>사용자 안내로 부적절하지만 호출부가 없어 현재 증상과는 직접 관련 없을 가능성이 큼.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts#L56-L65\">instance.ts:56-65</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/store/userStore.ts</code> <span class=\"badge role\">zustand 스토어</span></h3>\n    <dl>\n      <dt>역할</dt><dd><code>isLoggedIn</code>, <code>isLoginAlert</code> 등 인증 상태 보관. 인터셉터가 <code>useAuthStore.getState()</code>로 컴포넌트 밖에서 값을 바꿈.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/store/userStore.ts#L6-L18\">userStore.ts:6-18</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/App.tsx</code> <span class=\"badge role\">루트 컴포넌트</span></h3>\n    <dl>\n      <dt>역할</dt><dd><code>&lt;Outlet/&gt;</code>과 <code>&lt;Toaster/&gt;</code>를 렌더하고, <code>isLoginAlert</code>가 true가 되면 \"현재 로그아웃 상태입니다\" 토스트(로그인 버튼 포함)를 띄운 뒤 false로 되돌림.</dd>\n      <dt>이슈 관계</dt><dd>안내 UI의 유일한 수신처. 메시지는 \"로그아웃 상태\" 문구라 \"세션 만료\"를 명시하지 않음.</dd>\n    </dl>\n    <pre><code><span class=\"ln\">33</span>if (isLoginAlert) {\n<span class=\"ln\">34</span>  toast(\"현재 로그아웃 상태입니다\", {\n<span class=\"ln\">35</span>    id: \"login-alert\", ...\n<span class=\"ln\">42</span>  setIsLoginAlert(false);\n<span class=\"ln\">43</span>}</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/App.tsx#L32-L44\">App.tsx:32-44</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/components/Error/RouterErrorHandler.tsx</code> <span class=\"badge role\">라우터 에러 UI</span></h3>\n    <dl>\n      <dt>역할</dt><dd>라우트 로더가 던진 <code>ErrorResponse</code>가 401이면 \"로그인 하기\" 버튼이 있는 화면을 보여줌. axios 401과는 별개 경로(axios 에러는 <code>isRouteErrorResponse</code>가 아님).</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/components/Error/RouterErrorHandler.tsx#L20-L26\">RouterErrorHandler.tsx:20-26</a>\n  </div>\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <ol class=\"flow\">\n      <li>세션 만료 상태에서 사용자가 기능을 사용 → <code>authApi.xxx()</code> 호출</li>\n      <li>서버가 401 응답 → <code>authApi</code> 응답 인터셉터 진입 (<code>instance.ts:100</code>)</li>\n      <li><code>/auth/refresh</code> 호출 → refresh token도 만료면 실패 → <code>invalidRefreshToken()</code> → <code>isLoginAlert=true</code></li>\n      <li><code>App.tsx</code> effect가 토스트 표시 후 <code>isLoginAlert=false</code></li>\n      <li class=\"hot\">그러나 <code>api</code> 인스턴스를 쓰는 요청(<code>getJobBookMarks</code>)은 재발급 없이 alert+강제 이동, <code>plainApi</code>는 개발자용 alert+<code>/</code> 이동 <span class=\"badge hot\">처리 불일치</span></li>\n      <li class=\"hot\">호출한 쪽은 <code>Promise.reject</code>된 에러를 받음. 컴포넌트/훅에서 에러를 따로 처리하지 않으면 화면 변화 없이 실패 <span class=\"badge hot\">증상</span> <span class=\"badge guess\">추정</span></li>\n    </ol>\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <p><b>확인된 사실:</b> 401 처리가 인스턴스마다 다릅니다. <code>authApi</code>만 스토어+토스트 경로를 쓰고, <code>api</code>는 alert+리다이렉트, <code>plainApi</code>는 개발자용 alert입니다. 공통 처리 지점이 없습니다.</p>\n    <p><b>추정:</b> 보고된 \"아무 안내가 없다\"는 증상은 토스트가 뜨기 전에 사라지거나(<code>id: \"login-alert\"</code>로 중복 방지, 즉시 <code>false</code>로 리셋), 토스트가 <code>App</code> 렌더 트리 밖에서는 안 뜨거나, 호출 측 <code>catch</code>에서 에러를 삼키는 경우일 수 있습니다. 코드만으로는 재현해 확인하지 못했습니다. <span class=\"badge guess\">추정</span></p>\n    <p>또한 초기 로드 시 <code>App.tsx</code>의 <code>checkLogin</code>이 401을 받으면 <code>authApi</code> 인터셉터가 재발급 실패로 토스트를 띄울 수 있어, 비로그인 방문자에게도 같은 안내가 나올 수 있습니다. <span class=\"badge guess\">추정</span></p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <ul>\n    <li>실제 재현 시 어떤 API 모듈의 요청에서 안내가 없는지 (<code>api</code> vs <code>authApi</code>).</li>\n    <li>refresh 엔드포인트가 만료 시 401을 주는지, 다른 상태 코드를 주는지 (서버 동작은 이 저장소 프런트 코드로 확인 불가).</li>\n    <li>호출하는 훅/컴포넌트(<code>hooks/*</code>)가 에러를 catch해 삼키는지.</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul class=\"files\">\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/instance.ts\"><code>frontend/src/api/instance.ts</code></a> — plainApi / authApi와 401 처리</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/api.ts\"><code>frontend/src/api/api.ts</code></a> — 별도 api 인스턴스</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/App.tsx\"><code>frontend/src/App.tsx</code></a> — 토스트 안내</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/store/userStore.ts\"><code>frontend/src/store/userStore.ts</code></a> — 인증 상태</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/api/jobRoleAnalysisApi.ts\"><code>frontend/src/api/jobRoleAnalysisApi.ts</code></a> — <code>api</code> 인스턴스 사용처</li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/91bc03eabe5751dd611fd4b2e0108ae82ab92326/frontend/src/components/Error/RouterErrorHandler.tsx\"><code>frontend/src/components/Error/RouterErrorHandler.tsx</code></a> — 라우터 401 화면</li>\n  </ul>\n\n  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>\n",
+      "structuredPatch": [],
+      "originalFile": null,
+      "userModified": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01HimBsHa6SNdUmvPTzRYnDa",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bhF7wRu6BtWsgnujoz",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01J8g9mDu37PZbSM6EXzau5A",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/runner/work/_temp/cbm/manifest.json",
+            "content": "{ \"files\": [\"frontend/src/api/instance.ts\", \"frontend/src/api/api.ts\", \"frontend/src/App.tsx\", \"frontend/src/store/userStore.ts\", \"frontend/src/api/jobRoleAnalysisApi.ts\", \"frontend/src/components/Error/RouterErrorHandler.tsx\", \"frontend/src/api/userAuth.ts\"] }\n"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 365,
+        "cache_read_input_tokens": 36008,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 365
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "7699da7a-057f-4a40-bb08-23a0c98f4a50",
+    "timestamp": "2026-12-17T16:18:06.488Z",
+    "request_id": "req_011Ci7bhF2ErNnu2f9MAR6a7",
+    "wire_tool_inputs": {
+      "toolu_01J8g9mDu37PZbSM6EXzau5A": {
+        "file_path": "/home/runner/work/_temp/cbm/manifest.json",
+        "content": "{ \"files\": [\"frontend/src/api/instance.ts\", \"frontend/src/api/api.ts\", \"frontend/src/App.tsx\", \"frontend/src/store/userStore.ts\", \"frontend/src/api/jobRoleAnalysisApi.ts\", \"frontend/src/components/Error/RouterErrorHandler.tsx\", \"frontend/src/api/userAuth.ts\"] }\n"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01J8g9mDu37PZbSM6EXzau5A",
+          "type": "tool_result",
+          "content": "File created successfully at: /home/runner/work/_temp/cbm/manifest.json (file state is current in your context — no need to Read it back)"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "f0fefb95-ea7b-4377-b1ab-138b27b65b40",
+    "timestamp": "2026-12-17T16:18:06.496Z",
+    "tool_use_result": {
+      "type": "create",
+      "filePath": "/home/runner/work/_temp/cbm/manifest.json",
+      "content": "{ \"files\": [\"frontend/src/api/instance.ts\", \"frontend/src/api/api.ts\", \"frontend/src/App.tsx\", \"frontend/src/store/userStore.ts\", \"frontend/src/api/jobRoleAnalysisApi.ts\", \"frontend/src/components/Error/RouterErrorHandler.tsx\", \"frontend/src/api/userAuth.ts\"] }\n",
+      "structuredPatch": [],
+      "originalFile": null,
+      "userModified": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01J8g9mDu37PZbSM6EXzau5A",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bkfyVug5faQPwj1XbB",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "이슈 설명 HTML과 manifest를 만들었습니다. 6단계(커밋, push, 댓글)는 지시대로 하지 않았습니다.\n\n- **HTML:** `docs/issues/hj07-401-expired-no-notice.html`\n- **manifest:** `/home/runner/work/_temp/cbm/manifest.json`. 고칠 가능성이 높은 순서로 7개 파일을 담았습니다.\n\n코드를 읽어 확인한 내용입니다.\n- **401 처리가 인스턴스마다 다릅니다.**\n  - `authApi`는 토큰 재발급을 시도합니다. 실패하면 스토어의 `isLoginAlert`를 켜고, `App.tsx`가 토스트를 띄웁니다.\n  - `api`(`api.ts`)는 재발급 없이 alert를 띄운 뒤 `/login`으로 이동합니다. `jobRoleAnalysisApi.getJobBookMarks`가 이 인스턴스를 씁니다.\n  - `plainApi`는 개발자용 문구 alert를 띄운 뒤 `/`로 이동합니다. 호출하는 곳은 없습니다.\n- **공통 처리 지점이 없습니다.** 이것이 이슈 발생 지점입니다.\n- **\"아무 안내가 없다\"는 증상의 정확한 원인은 코드만으로 확인하지 못했습니다.** 재현하지 않았고, 호출 측 훅이 에러를 삼키는지도 확인하지 않았습니다. 문서에는 이 부분을 `추정`으로 표시했습니다.\n\n이슈 번호가 없어 문서 상단에는 이슈 링크를 넣지 않고 \"hj07 (번호 없음)\"으로만 적었습니다."
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 8568,
+        "cache_read_input_tokens": 36373,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 8568
+        },
+        "output_tokens": 619,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "uuid": "b61d7c84-12e9-43c5-8336-4f9701fe452f",
+    "timestamp": "2026-12-17T16:18:11.695Z",
+    "request_id": "req_011Ci7bkfunAseHC7auKbEjM"
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.34,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.16,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "10f129e8-1757-442e-987c-82ec50fdf125",
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "written_at": "2026-12-17T16:18:11.696Z"
+  },
+  {
+    "duration_api_ms": 65497,
+    "stop_reason": "end_turn",
+    "session_id": "b9520eb1-83d5-45eb-a173-84955f3e153e",
+    "total_cost_usd": 0.2476992,
+    "usage": {
+      "input_tokens": 18,
+      "cache_creation_input_tokens": 29557,
+      "cache_read_input_tokens": 229066,
+      "output_tokens": 10635,
+      "output_tokens_details": {
+        "thinking_tokens": 78
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 29557,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 619,
+          "cache_read_input_tokens": 36373,
+          "cache_creation_input_tokens": 8568,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8568
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1656,
+        "outputTokens": 26,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0001786,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 10635,
+        "cacheReadInputTokens": 229066,
+        "cacheCreationInputTokens": 29557,
+        "webSearchRequests": 0,
+        "costUSD": 0.24752060000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 78,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 29557,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 17,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "이슈 설명 HTML과 manifest를 만들었습니다. 6단계(커밋, push, 댓글)는 지시대로 하지 않았습니다.\n\n- **HTML:** `docs/issues/hj07-401-expired-no-notice.html`\n- **manifest:** `/home/runner/work/_temp/cbm/manifest.json`. 고칠 가능성이 높은 순서로 7개 파일을 담았습니다.\n\n코드를 읽어 확인한 내용입니다.\n- **401 처리가 인스턴스마다 다릅니다.**\n  - `authApi`는 토큰 재발급을 시도합니다. 실패하면 스토어의 `isLoginAlert`를 켜고, `App.tsx`가 토스트를 띄웁니다.\n  - `api`(`api.ts`)는 재발급 없이 alert를 띄운 뒤 `/login`으로 이동합니다. `jobRoleAnalysisApi.getJobBookMarks`가 이 인스턴스를 씁니다.\n  - `plainApi`는 개발자용 문구 alert를 띄운 뒤 `/`로 이동합니다. 호출하는 곳은 없습니다.\n- **공통 처리 지점이 없습니다.** 이것이 이슈 발생 지점입니다.\n- **\"아무 안내가 없다\"는 증상의 정확한 원인은 코드만으로 확인하지 못했습니다.** 재현하지 않았고, 호출 측 훅이 에러를 삼키는지도 확인하지 않았습니다. 문서에는 이 부분을 `추정`으로 표시했습니다.\n\n이슈 번호가 없어 문서 상단에는 이슈 링크를 넣지 않고 \"hj07 (번호 없음)\"으로만 적었습니다.",
+    "ttft_ms": 1423,
+    "type": "result",
+    "duration_ms": 65882,
+    "uuid": "0dff2866-23a4-4172-877d-174d916fdcfb",
+    "ttft_stream_ms": 1191,
+    "time_to_request_ms": 394,
+    "first_content_frame_ms": 1191,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1656,
+        "outputTokens": 26,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0001786,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 18,
+        "outputTokens": 10635,
+        "cacheReadInputTokens": 229066,
+        "cacheCreationInputTokens": 29557,
+        "webSearchRequests": 0,
+        "costUSD": 0.24752060000000004,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 78,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 29557,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "written_at": "2026-12-17T16:18:11.700Z"
+  }
+]
