@@ -1,0 +1,11 @@
+{
+  "files": [
+    "frontend/src/pages/Interview/pages/PreparePage.tsx",
+    "frontend/src/pages/Interview/components/CategorySelectModal.tsx",
+    "frontend/src/hooks/interviewHooks.ts",
+    "frontend/src/pages/Interview/pages/CoverLetterQuestionPage.tsx",
+    "frontend/src/pages/Interview/components/CreateCoverLetterQuestionModal.tsx",
+    "frontend/src/api/interviewApi.ts",
+    "frontend/src/store/interviewStore.ts"
+  ]
+}
