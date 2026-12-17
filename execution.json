@@ -1,0 +1,1143 @@
+[
+  {
+    "type": "system",
+    "subtype": "init",
+    "cwd": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "tools": [
+      "Task",
+      "Bash",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "DesignSync",
+      "Edit",
+      "EnterWorktree",
+      "ExitWorktree",
+      "Glob",
+      "Grep",
+      "ListAgents",
+      "Monitor",
+      "NotebookEdit",
+      "PushNotification",
+      "Read",
+      "RemoteTrigger",
+      "ReportFindings",
+      "ScheduleWakeup",
+      "SendMessage",
+      "Skill",
+      "TaskStop",
+      "ToolSearch",
+      "WebFetch",
+      "WebSearch",
+      "Workflow",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "model": "claude-sonnet-5-5",
+    "permissionMode": "auto",
+    "slash_commands": [
+      "issue-explainer",
+      "deep-research",
+      "design",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring",
+      "advisor",
+      "agents",
+      "auto-mode-setup",
+      "autocompact",
+      "clear",
+      "color",
+      "compact",
+      "config",
+      "output-style",
+      "context",
+      "effort",
+      "fast",
+      "focus",
+      "heapdump",
+      "init",
+      "mcp",
+      "import",
+      "model",
+      "__remote-workflow",
+      "workflow-launch-exec",
+      "reload-plugins",
+      "reload-skills",
+      "rename",
+      "ultrareview",
+      "security-review",
+      "usage",
+      "insights",
+      "recap",
+      "skill-doctor",
+      "goal",
+      "design-consent",
+      "design-revoke",
+      "list-agents",
+      "team-onboarding"
+    ],
+    "terminal_slash_commands": [
+      "doctor",
+      "color",
+      "focus",
+      "reload-plugins"
+    ],
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.345",
+    "output_style": "default",
+    "agents": [
+      "claude",
+      "claude-code-guide",
+      "Explore",
+      "general-purpose",
+      "Plan",
+      "statusline-setup"
+    ],
+    "skills": [
+      "issue-explainer",
+      "deep-research",
+      "design",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "plugins": [
+      {
+        "name": "cc-plugin-agents-md",
+        "path": "builtin",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "path": "builtin",
+        "source": "cc-plugin-telemetry@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "path": "builtin",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "path": "builtin",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      },
+      {
+        "name": "cc-plugin-verbs",
+        "path": "builtin",
+        "source": "cc-plugin-verbs@builtin"
+      }
+    ],
+    "capabilities": [
+      "interrupt_receipt_v1",
+      "interrupt_cancel_queued_v1",
+      "interrupt_send_now_v1",
+      "interrupt_requeue_taken_v1",
+      "msg_lifecycle_v1",
+      "request_marker_lists_v1",
+      "ask_user_question_unanswered_v1",
+      "lifecycle_wakeup_source_v1",
+      "sdk_mcp_tools_list_changed",
+      "sdk_mcp_manifests",
+      "mcp_read_resource_v1",
+      "mcp_tool_ui_meta_v1",
+      "ui_surface_v1",
+      "mcp_call_result_not_for_model_v1",
+      "mcp_call_soft_error_result_v1",
+      "mcp_call_check_permissions_v1",
+      "voice_call_talk_line_v1",
+      "withdrawn_files_note_v2",
+      "withdrawn_tools_v1",
+      "file_attachments_keep_existing_v1",
+      "ui_pane_widget_v1",
+      "reload_plugins_refuse_if_busy_v1",
+      "get_usage_detached_v1",
+      "rewind_replaces_restart_v1",
+      "draft_activity_no_model_request_v1",
+      "lifecycle_idle_v1",
+      "comment_images_v1"
+    ],
+    "analytics_disabled": false,
+    "product_feedback_disabled": false,
+    "served_by_anthropic": true,
+    "uuid": "56bedca8-9f47-4154-a421-3af40b6e6d6d",
+    "sandbox_enabled": false,
+    "memory_paths": {
+      "auto": "/home/runner/.claude/projects/-home-runner-work-claude-pr-review-test-claude-pr-review-test/memory/"
+    },
+    "original_cwd": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+    "additional_directories": [
+      "/home/runner/work/_temp/cbm"
+    ],
+    "messaging_socket_path": "/run/user/1001/cc-socks/2617.sock",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "per_turn_effort_active": true,
+    "ultrathink_available": false,
+    "ultrathink_typed_raises": false,
+    "view_mode": "default",
+    "written_at": "2026-12-17T16:16:38.387Z"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7beCaodLkx4zhYtNTZ7",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01AsaB5Pr3ZA39E9h1bgSx5N",
+          "name": "Skill",
+          "input": {
+            "skill": "issue-explainer"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21056,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "a0047212-f192-4d0c-81eb-6e16c3231852",
+    "timestamp": "2026-12-17T16:16:40.778Z",
+    "request_id": "req_011Ci7beCXatCtC2kKNwtYX6",
+    "wire_tool_inputs": {
+      "toolu_01AsaB5Pr3ZA39E9h1bgSx5N": {
+        "skill": "issue-explainer"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01AsaB5Pr3ZA39E9h1bgSx5N",
+          "content": "Launching skill: issue-explainer"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "6c99af94-4a96-4a18-9cf5-dc9bb71b95ed",
+    "timestamp": "2026-12-17T16:16:40.789Z",
+    "tool_use_result": {
+      "success": true,
+      "commandName": "issue-explainer"
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01AsaB5Pr3ZA39E9h1bgSx5N",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config"
+        }
+      }
+    ]
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Base directory for this skill: /home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer\n\n# Issue Explainer\n\n이슈를 처음 보는 개발자가 이 문서 하나만 읽고 \"어떤 코드가 관련돼 있고, 지금 그 코드가 어떻게 동작하며, 이슈가 그 흐름의 어디에서 생기는지\"를 파악할 수 있게 만드는 것이 목표다. 수정 방법을 제안하는 문서가 아니라 **현재 동작을 설명하는 문서**다. 원인 추정은 해도 되지만 코드를 고치지는 않는다.\n\n## 1. 이슈 읽기\n\n- 이슈 번호가 주어지면: `gh issue view <번호> --json number,title,body,labels,comments,url`\n- 본문만 주어지면 그 텍스트를 쓰고, 번호가 없으면 파일명에 `local`을 쓴다.\n- 이슈에서 검색 단서를 뽑는다: 화면 문구, 컴포넌트·함수·변수 이름, 파일 경로, 에러 메시지, URL/라우트, 재현 단계에 나오는 사용자 동작.\n\n## 2. 연관 모듈 찾기\n\n단서로 코드베이스를 검색(Grep/Glob)하고, 찾은 지점에서 **양방향으로 추적**한다.\n\n- 위로: 이 코드를 누가 import/렌더/호출하는가 → 진입점(`index.html`, `main.tsx`, 라우터 등)까지\n- 아래로: 이 코드가 의존하는 훅, 유틸, API 호출, 스타일, 외부 라이브러리\n\n추측으로 관계를 그리지 않는다. 문서에 넣는 모든 관계는 실제로 파일을 읽어서 확인한 것이어야 한다 — 이 문서를 믿고 디버깅을 시작할 사람이 있기 때문이다. 확인하지 못한 연결은 \"추정\"으로 명시한다.\n\n범위는 이슈를 이해하는 데 필요한 만큼만. 보통 3~8개 모듈이면 충분하고, 관련 없는 파일까지 나열하면 오히려 읽는 사람이 핵심을 놓친다.\n\n## 3. 동작 이해하기\n\n모듈마다 다음을 파악한다.\n\n- **역할**: 한두 문장. 이 모듈이 없으면 무엇이 안 되는가.\n- **핵심 코드**: 이슈와 관련된 함수/컴포넌트/훅과 그 위치(`경로:라인`).\n- **동작 방식**: 입력(props, 인자, 이벤트) → 내부 처리(상태 변경, effect, 비동기 호출) → 출력(렌더 결과, 반환값, 부수효과). React라면 언제 렌더되고 어떤 상태가 언제 바뀌는지가 핵심이다.\n- **이슈와의 관계**: 이 모듈이 이슈의 증상에 어떻게 관여하는지.\n\n그 다음 모듈들을 엮어 **시나리오 하나를 시간 순서로** 따라간다. 이슈의 재현 단계가 있으면 그걸 그대로 쓴다 (예: 사용자가 입력 → onChange → setState → 리렌더 → effect는 실행되지 않음 → 목록 그대로). 증상이 발생하는 단계를 표시한다.\n\n## 4. HTML 작성\n\n`assets/template.html`을 읽고 그 구조와 스타일을 그대로 써서 채운다. 템플릿의 `{{...}}` 자리표시자와 주석 처리된 예시 블록을 실제 내용으로 바꾸고, 쓰지 않는 예시는 지운다.\n\n- 파일 하나로 완결되게 만든다: CSS는 인라인, 외부 스크립트·폰트·CDN 없음. 비공개 레포나 오프라인에서도 열려야 하기 때문이다.\n- 모듈 관계도는 인라인 SVG로 직접 그린다 (박스 + 화살표, 이슈 지점은 강조색). 모듈이 많지 않으니 좌→우 또는 위→아래 단순 배치면 된다.\n- 코드 인용은 핵심 몇 줄만(대략 15줄 이하), 원본 라인 번호와 함께. HTML 특수문자(`<`, `>`, `&`)는 반드시 이스케이프한다.\n- 코드 위치는 GitHub 링크로 건다: `https://github.com/<owner>/<repo>/blob/<commit-sha>/<path>#L<start>-L<end>`. 저장소는 `gh repo view --json nameWithOwner -q .nameWithOwner`, 커밋은 `git rev-parse HEAD`로 얻는다. 브랜치 이름 대신 SHA를 쓰는 이유는 코드가 바뀌어도 링크가 문서 작성 시점을 가리키게 하기 위해서다.\n- 문서는 한국어로 쓰고, 코드 식별자는 원문 그대로 둔다.\n- 확인한 사실과 추정을 구분한다. 추정에는 템플릿의 `추정` 배지를 붙인다.\n\n## 5. 저장\n\n- 경로: `docs/issues/<이슈번호>-<slug>.html` (slug는 이슈 제목을 영문 소문자-하이픈으로 요약, 40자 이내. 예: `docs/issues/12-search-list-not-updating.html`)\n- 같은 이슈의 파일이 이미 있으면 덮어써서 갱신한다.\n\n## 6. 이슈에 붙이기\n\n이슈 번호가 있으면 문서를 이슈에 연결해야 작업이 끝난다. 이슈를 보는 사람은 레포의 `docs/` 폴더를 뒤지지 않기 때문이다. GitHub API로는 이슈에 파일을 첨부할 수 없으므로, 레포에 올린 파일의 링크와 핵심 내용을 댓글로 남긴다.\n\n1. 문서를 커밋하고 현재 브랜치로 push한다. 링크가 열리려면 파일이 원격에 있어야 한다.\n   `git add docs/issues/<파일> && git commit -m \"docs: explain issue #<번호>\" && git push origin HEAD`\n   다른 사람의 커밋이 먼저 올라가 push가 거절되면 `git pull --rebase` 후 다시 push한다.\n2. `gh issue comment <번호> --body-file <임시파일>`로 아래 형식의 댓글을 남긴다. 링크만 있으면 클릭해야 내용을 알 수 있으니, 댓글만 읽어도 핵심이 보이도록 요약을 함께 넣는다.\n\n```markdown\n## 📄 이슈 설명 문서\n\n**[docs/issues/<파일명>](https://github.com/<owner>/<repo>/blob/<커밋 SHA>/docs/issues/<파일명>)**\n> 브라우저에서 렌더링된 화면으로 보려면 파일을 내려받아 열어 주세요 (Raw → 저장).\n\n### 이슈 발생 지점\n<한두 문장. 핵심 위치는 `경로:라인` 링크>\n\n### 연관 모듈\n| 모듈 | 역할 | 이슈 관계 |\n|---|---|---|\n| `src/App.tsx` | ... | ... |\n\n<details><summary>동작 흐름</summary>\n\n1. ...\n2. ... ⚠️ 증상 발생\n\n</details>\n```\n\n링크는 push한 커밋의 SHA로 건다. 브랜치 이름으로 걸면 나중에 파일이 바뀌거나 브랜치가 지워질 때 링크가 깨지기 때문이다.\n\n이슈 번호 없이 본문만 받았다면 이 단계는 건너뛴다. 마지막으로 사용자에게 파일 경로와 댓글 링크를 알려준다.\n"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "23574948-3180-4bf6-9ede-ceb2f1a6706e",
+    "timestamp": "2026-12-17T16:16:40.788Z",
+    "isSynthetic": true
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7beCaodLkx4zhYtNTZ7",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01KwiefyctyKAHa7bn4pSJDe",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/_temp/cbm/issue.md"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 21056,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "951ef0b8-b0ad-42c1-b0b3-84968a22d670",
+    "timestamp": "2026-12-17T16:16:40.980Z",
+    "request_id": "req_011Ci7beCXatCtC2kKNwtYX6",
+    "wire_tool_inputs": {
+      "toolu_01KwiefyctyKAHa7bn4pSJDe": {
+        "file_path": "/home/runner/work/_temp/cbm/issue.md"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01KwiefyctyKAHa7bn4pSJDe",
+          "type": "tool_result",
+          "content": "1\t제목: 면접 화면에 들어가면 페이지가 맨 위가 아니라 중간부터 보여요\n2\t\n3\t다른 페이지에서 스크롤을 내린 상태로 면접 화면에 들어가면, 면접 화면이 맨 위부터 보이지 않고 이전 페이지의 스크롤 위치에서 시작해요. 매번 위로 다시 올려야 해요.\n4\t\n5\t기대 동작: 면접 화면에 들어오면 항상 맨 위부터 보여야 해요.\n6\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "b0677b0c-9ae4-4ae2-ad4e-0c6ad987d776",
+    "timestamp": "2026-12-17T16:16:40.992Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/_temp/cbm/issue.md",
+        "content": "제목: 면접 화면에 들어가면 페이지가 맨 위가 아니라 중간부터 보여요\n\n다른 페이지에서 스크롤을 내린 상태로 면접 화면에 들어가면, 면접 화면이 맨 위부터 보이지 않고 이전 페이지의 스크롤 위치에서 시작해요. 매번 위로 다시 올려야 해요.\n\n기대 동작: 면접 화면에 들어오면 항상 맨 위부터 보여야 해요.\n",
+        "numLines": 6,
+        "startLine": 1,
+        "totalLines": 6
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01KwiefyctyKAHa7bn4pSJDe",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.27,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.15,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "0851767b-b507-4870-ba66-1fb9b790e951",
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "written_at": "2026-12-17T16:16:41.145Z"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7beP2rZFhKcJ7Di6E4o",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_012uW2cAVqP8feNyvqgnoXXC",
+          "name": "Bash",
+          "input": {
+            "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test; git ls-files | grep -v -E '\\.(png|svg|jpg|ico)$' | head -150; cat .claude/skills/issue-explainer/assets/template.html"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 24211,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 21,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "7dd8b58c-188c-482d-9f9b-e8a9e511ed14",
+    "timestamp": "2026-12-17T16:16:42.603Z",
+    "request_id": "req_011Ci7beNyt4mXNhFHWgpEuu",
+    "wire_tool_inputs": {
+      "toolu_012uW2cAVqP8feNyvqgnoXXC": {
+        "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test; git ls-files | grep -v -E '\\.(png|svg|jpg|ico)$' | head -150; cat .claude/skills/issue-explainer/assets/template.html"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_012uW2cAVqP8feNyvqgnoXXC",
+          "type": "tool_result",
+          "content": "README.md\nai/.env.sample\nai/.gitignore\nai/README.md\nai/app/__init__.py\nai/app/api/__init__.py\nai/app/core/__init__.py\nai/app/schemas/__init__.py\nai/app/services/__init__.py\nai/main.py\nai/requirements.txt\nbackend/.gitattributes\nbackend/.gitignore\nbackend/HELP.md\nbackend/build.gradle\nbackend/gradle/wrapper/gradle-wrapper.jar\nbackend/gradle/wrapper/gradle-wrapper.properties\nbackend/gradlew\nbackend/gradlew.bat\nbackend/settings.gradle\nbackend/src/main/java/com/ssafy/hellojob/HelloJobApplication.java\nbackend/src/main/resources/application-db.yml\nbackend/src/main/resources/application.yml\nbackend/src/test/java/com/ssafy/hellojob/HelloJobApplicationTests.java\nfrontend/.env.sample\nfrontend/.gitignore\nfrontend/README.md\nfrontend/components.json\nfrontend/docs/design-system.md\nfrontend/eslint.config.js\nfrontend/index.html\nfrontend/package-lock.json\nfrontend/package.json\nfrontend/public/fonts/LINESeedSansKR-Regular.woff2\nfrontend/public/fonts/NEXONLv1GothicLight.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-Bold.subset.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-ExtraBold.subset.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-Medium.subset.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-Regular.subset.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-SemiBold.subset.woff2\nfrontend/public/robots.txt\nfrontend/src/App.tsx\nfrontend/src/api/api.ts\nfrontend/src/api/companyApi.ts\nfrontend/src/api/corporateReport.ts\nfrontend/src/api/coverLetterApi.ts\nfrontend/src/api/experienceApi.ts\nfrontend/src/api/instance.ts\nfrontend/src/api/interviewApi.ts\nfrontend/src/api/jobRoleAnalysisApi.ts\nfrontend/src/api/mypageApi.ts\nfrontend/src/api/projectApi.ts\nfrontend/src/api/scheduleApi.ts\nfrontend/src/api/userAuth.ts\nfrontend/src/assets/interview/Interviewer.webp\nfrontend/src/components/Avatar.tsx\nfrontend/src/components/Button.tsx\nfrontend/src/components/Common/DetailModal.tsx\nfrontend/src/components/Common/FormInput.tsx\nfrontend/src/components/Common/Header.tsx\nfrontend/src/components/Common/Select.tsx\nfrontend/src/components/CompanyCard.tsx\nfrontend/src/components/Error/ErrorPage.tsx\nfrontend/src/components/Error/RenderErrorHandler.tsx\nfrontend/src/components/Error/RouterErrorHandler.tsx\nfrontend/src/components/GradientCard.tsx\nfrontend/src/components/Loading/Loading.tsx\nfrontend/src/components/Modal.tsx\nfrontend/src/components/WaveAnimation.tsx\nfrontend/src/components/layouts/BlankLayout.tsx\nfrontend/src/components/layouts/DefaultLayout.tsx\nfrontend/src/components/layouts/MainLayout.tsx\nfrontend/src/components/layouts/StandardLayout.tsx\nfrontend/src/components/ui/input.tsx\nfrontend/src/components/ui/sonner.tsx\nfrontend/src/hooks/companyAnalysis.ts\nfrontend/src/hooks/companyHooks.ts\nfrontend/src/hooks/coverLetterHooks.ts\nfrontend/src/hooks/experienceHooks.ts\nfrontend/src/hooks/interviewHooks.ts\nfrontend/src/hooks/interviewResultHook.ts\nfrontend/src/hooks/jobRoleAnalysisHook.ts\nfrontend/src/hooks/mypageHooks.ts\nfrontend/src/hooks/projectHooks.ts\nfrontend/src/hooks/researchParseHook.ts\nfrontend/src/hooks/scheduleHooks.ts\nfrontend/src/hooks/sse.ts\nfrontend/src/hooks/stepValidationHook.ts\nfrontend/src/hooks/timeParser.ts\nfrontend/src/hooks/tokenHook.ts\nfrontend/src/index.css\nfrontend/src/lib/utils.ts\nfrontend/src/main.tsx\nfrontend/src/pages/CorporateResearch/CorporateResearch.tsx\nfrontend/src/pages/CorporateResearch/components/AnalysisSummary.tsx\nfrontend/src/pages/CorporateResearch/components/CorporateReportCard.tsx\nfrontend/src/pages/CorporateResearch/components/CreateCorporate.tsx\nfrontend/src/pages/CorporateResearch/components/NewsInformation.tsx\nfrontend/src/pages/CorporateResearch/components/PublicInformation.tsx\nfrontend/src/pages/CorporateResearch/components/ReadCorporate.tsx\nfrontend/src/pages/CorporateResearch/components/SWOTAnalysis.tsx\nfrontend/src/pages/CorporateResearch/components/SWOTCard.tsx\nfrontend/src/pages/CorporateResearch/components/ToggleInput.tsx\nfrontend/src/pages/CorporateSearch/CorporateSearch.tsx\nfrontend/src/pages/CorporateSearch/components/SelectModal.tsx\nfrontend/src/pages/CoverLetter/CoverLetter.tsx\nfrontend/src/pages/CoverLetter/components/CoverLetterEditor.tsx\nfrontend/src/pages/CoverLetter/components/InputChat.tsx\nfrontend/src/pages/CoverLetter/components/QuestionStep.tsx\nfrontend/src/pages/CoverLetterAnalysis/AddModal/AddAnalysisModal.tsx\nfrontend/src/pages/CoverLetterAnalysis/CoverLetterAnalysis.tsx\nfrontend/src/pages/CoverLetterAnalysis/InputQuestion/InputQuestion.tsx\nfrontend/src/pages/CoverLetterAnalysis/InputQuestion/QuestionItem.tsx\nfrontend/src/pages/CoverLetterAnalysis/SearchInputModal/CompanySearch.tsx\nfrontend/src/pages/CoverLetterAnalysis/SearchInputModal/JobSearch.tsx\nfrontend/src/pages/CoverLetterAnalysis/SelectModal/SelectModal.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/CoverLetterAnalysisLayout.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/JobCompanyForm.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/LetterStep.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/NavigateButton.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/ReportList.tsx\nfrontend/src/pages/Home/Home.tsx\nfrontend/src/pages/Home/components/LocateBtn.tsx\nfrontend/src/pages/Interview/components/CategorySelectModal.tsx\nfrontend/src/pages/Interview/components/CategorySelectModalLayout.tsx\nfrontend/src/pages/Interview/components/CoverLetterSelectionPanel.tsx\nfrontend/src/pages/Interview/components/CreateCoverLetterQuestionModal.tsx\nfrontend/src/pages/Interview/components/InterviewCompleteModal.tsx\nfrontend/src/pages/Interview/components/InterviewPreparationModal.tsx\nfrontend/src/pages/Interview/components/QuestionItem.tsx\nfrontend/src/pages/Interview/components/Timer.tsx\nfrontend/src/pages/Interview/components/VideoDisplay.tsx\nfrontend/src/pages/Interview/hooks/cameraStream.ts\nfrontend/src/pages/Interview/hooks/useAudioStream.ts\nfrontend/src/pages/Interview/pages/CoverLetterQuestionPage.tsx\nfrontend/src/pages/Interview/pages/InterviewLayoutPage.tsx\nfrontend/src/pages/Interview/pages/PracticeInterviewPage.tsx\nfrontend/src/pages/Interview/pages/PreparePage.tsx\nfrontend/src/pages/Interview/pages/ResultList.tsx\nfrontend/src/pages/Interview/pages/ResultPage.tsx\nfrontend/src/pages/Interview/pages/SelectQuestionPage.tsx\nfrontend/src/pages/Interview/pages/TypeSelectPage.tsx\nfrontend/src/pages/Interview/util/validRouteCategory.ts\nfrontend/src/pages/JobResearch/JobResearch.tsx\nfrontend/src/pages/JobResearch/components/CreateJob.tsx\nfrontend/src/pages/JobResearch/components/JobEdit.tsx\nfrontend/src/pages/JobResearch/components/JobInfo.tsx\nfrontend/src/pages/JobResearch/components/JobResearchCard.tsx\nfrontend/src/pages/JobResearch/components/ReadJob.tsx\nfrontend/src/pages/Login/Login.tsx\n<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>#{{ISSUE_NUMBER}} {{ISSUE_TITLE}}</title>\n<style>\n  :root {\n    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n    }\n  }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--bg); color: var(--text);\n    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n  a { color: var(--accent); }\n  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n  h3 { font-size: 16px; margin: 0 0 6px; }\n  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n  .badge.role { color: var(--accent); background: var(--accent-soft); }\n  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n  dt { color: var(--muted); font-size: 13px; }\n  dd { margin: 0; }\n  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n  pre code { background: none; padding: 0; display: block; }\n  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n  .diagram { overflow-x: auto; }\n  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n  ol.flow li.hot { border-left-color: var(--hot); }\n  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n  ul.files { padding-left: 18px; }\n  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\">\n    <span><a href=\"{{ISSUE_URL}}\">이슈 #{{ISSUE_NUMBER}}</a></span>\n    <span>작성 기준 커밋 <code>{{COMMIT_SHORT}}</code></span>\n    <span>{{DATE}}</span>\n  </div>\n  <h1>{{ISSUE_TITLE}}</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\">\n    <!-- 무엇이 문제인지 2~4문장. 기대 동작 vs 실제 동작, 재현 조건. -->\n    <p>{{ISSUE_SUMMARY}}</p>\n  </div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <!-- 인라인 SVG로 모듈 관계도. 이슈 지점 노드에는 class=\"node hot\".\n    <svg viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"20\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"95\" y=\"100\" text-anchor=\"middle\">main.tsx</text></g>\n      <path class=\"edge\" d=\"M170,95 L270,95\" marker-end=\"url(#arrow)\"/>\n      <text class=\"edge-label\" x=\"220\" y=\"88\" text-anchor=\"middle\">render</text>\n      <g class=\"node hot\"><rect x=\"270\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"345\" y=\"100\" text-anchor=\"middle\">App.tsx</text></g>\n    </svg>\n    -->\n  </div>\n\n  <h2>모듈별 동작</h2>\n  <!-- 모듈마다 카드 하나. 이슈 핵심 모듈은 class=\"card hot\".\n  <div class=\"card hot\">\n    <h3><code>src/App.tsx</code> <span class=\"badge role\">컴포넌트</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>...</dd>\n      <dt>입력</dt><dd>props / 이벤트 / 인자</dd>\n      <dt>동작</dt><dd>상태 변경, effect, 비동기 호출 등 내부 처리</dd>\n      <dt>출력</dt><dd>렌더 결과 / 반환값 / 부수효과</dd>\n      <dt>이슈 관계</dt><dd>... <span class=\"badge guess\">추정</span></dd>\n    </dl>\n    <pre><code><span class=\"ln\">14</span>useEffect(() =&gt; {\n<span class=\"hl\"><span class=\"ln\">15</span>  fetch(url)</span>\n<span class=\"ln\">16</span>}, [])</code></pre>\n    <a href=\"https://github.com/OWNER/REPO/blob/SHA/src/App.tsx#L14-L16\">src/App.tsx:14-16</a>\n  </div>\n  -->\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <!-- 이슈 재현 시나리오를 시간 순서로. 증상이 발생하는 단계는 class=\"hot\".\n    <ol class=\"flow\">\n      <li>사용자가 입력창에 글자를 입력한다 → <code>onChange</code></li>\n      <li class=\"hot\">... 여기서 기대와 다르게 동작 <span class=\"badge hot\">증상 발생</span></li>\n    </ol>\n    -->\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <!-- 흐름 중 어디서, 왜 증상이 생기는지. 확인된 사실과 추정을 구분. 수정안은 쓰지 않는다. -->\n    <p>{{ROOT_CAUSE}}</p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <!-- 코드만으로 확인하지 못한 것, 재현 환경 의존 요소, 열린 질문. 없으면 섹션 삭제. -->\n  <ul>\n    <li>{{OPEN_QUESTION}}</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul class=\"files\">\n    <li><a href=\"{{FILE_URL}}\"><code>{{FILE_PATH}}</code></a> — {{FILE_NOTE}}</li>\n  </ul>\n\n  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>",
+          "is_error": false
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "95bab3bf-d944-480d-a1b8-ad485d99fa3c",
+    "timestamp": "2026-12-17T16:16:43.317Z",
+    "tool_use_result": {
+      "stdout": "README.md\nai/.env.sample\nai/.gitignore\nai/README.md\nai/app/__init__.py\nai/app/api/__init__.py\nai/app/core/__init__.py\nai/app/schemas/__init__.py\nai/app/services/__init__.py\nai/main.py\nai/requirements.txt\nbackend/.gitattributes\nbackend/.gitignore\nbackend/HELP.md\nbackend/build.gradle\nbackend/gradle/wrapper/gradle-wrapper.jar\nbackend/gradle/wrapper/gradle-wrapper.properties\nbackend/gradlew\nbackend/gradlew.bat\nbackend/settings.gradle\nbackend/src/main/java/com/ssafy/hellojob/HelloJobApplication.java\nbackend/src/main/resources/application-db.yml\nbackend/src/main/resources/application.yml\nbackend/src/test/java/com/ssafy/hellojob/HelloJobApplicationTests.java\nfrontend/.env.sample\nfrontend/.gitignore\nfrontend/README.md\nfrontend/components.json\nfrontend/docs/design-system.md\nfrontend/eslint.config.js\nfrontend/index.html\nfrontend/package-lock.json\nfrontend/package.json\nfrontend/public/fonts/LINESeedSansKR-Regular.woff2\nfrontend/public/fonts/NEXONLv1GothicLight.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-Bold.subset.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-ExtraBold.subset.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-Medium.subset.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-Regular.subset.woff2\nfrontend/public/fonts/woff2-subset/Pretendard-SemiBold.subset.woff2\nfrontend/public/robots.txt\nfrontend/src/App.tsx\nfrontend/src/api/api.ts\nfrontend/src/api/companyApi.ts\nfrontend/src/api/corporateReport.ts\nfrontend/src/api/coverLetterApi.ts\nfrontend/src/api/experienceApi.ts\nfrontend/src/api/instance.ts\nfrontend/src/api/interviewApi.ts\nfrontend/src/api/jobRoleAnalysisApi.ts\nfrontend/src/api/mypageApi.ts\nfrontend/src/api/projectApi.ts\nfrontend/src/api/scheduleApi.ts\nfrontend/src/api/userAuth.ts\nfrontend/src/assets/interview/Interviewer.webp\nfrontend/src/components/Avatar.tsx\nfrontend/src/components/Button.tsx\nfrontend/src/components/Common/DetailModal.tsx\nfrontend/src/components/Common/FormInput.tsx\nfrontend/src/components/Common/Header.tsx\nfrontend/src/components/Common/Select.tsx\nfrontend/src/components/CompanyCard.tsx\nfrontend/src/components/Error/ErrorPage.tsx\nfrontend/src/components/Error/RenderErrorHandler.tsx\nfrontend/src/components/Error/RouterErrorHandler.tsx\nfrontend/src/components/GradientCard.tsx\nfrontend/src/components/Loading/Loading.tsx\nfrontend/src/components/Modal.tsx\nfrontend/src/components/WaveAnimation.tsx\nfrontend/src/components/layouts/BlankLayout.tsx\nfrontend/src/components/layouts/DefaultLayout.tsx\nfrontend/src/components/layouts/MainLayout.tsx\nfrontend/src/components/layouts/StandardLayout.tsx\nfrontend/src/components/ui/input.tsx\nfrontend/src/components/ui/sonner.tsx\nfrontend/src/hooks/companyAnalysis.ts\nfrontend/src/hooks/companyHooks.ts\nfrontend/src/hooks/coverLetterHooks.ts\nfrontend/src/hooks/experienceHooks.ts\nfrontend/src/hooks/interviewHooks.ts\nfrontend/src/hooks/interviewResultHook.ts\nfrontend/src/hooks/jobRoleAnalysisHook.ts\nfrontend/src/hooks/mypageHooks.ts\nfrontend/src/hooks/projectHooks.ts\nfrontend/src/hooks/researchParseHook.ts\nfrontend/src/hooks/scheduleHooks.ts\nfrontend/src/hooks/sse.ts\nfrontend/src/hooks/stepValidationHook.ts\nfrontend/src/hooks/timeParser.ts\nfrontend/src/hooks/tokenHook.ts\nfrontend/src/index.css\nfrontend/src/lib/utils.ts\nfrontend/src/main.tsx\nfrontend/src/pages/CorporateResearch/CorporateResearch.tsx\nfrontend/src/pages/CorporateResearch/components/AnalysisSummary.tsx\nfrontend/src/pages/CorporateResearch/components/CorporateReportCard.tsx\nfrontend/src/pages/CorporateResearch/components/CreateCorporate.tsx\nfrontend/src/pages/CorporateResearch/components/NewsInformation.tsx\nfrontend/src/pages/CorporateResearch/components/PublicInformation.tsx\nfrontend/src/pages/CorporateResearch/components/ReadCorporate.tsx\nfrontend/src/pages/CorporateResearch/components/SWOTAnalysis.tsx\nfrontend/src/pages/CorporateResearch/components/SWOTCard.tsx\nfrontend/src/pages/CorporateResearch/components/ToggleInput.tsx\nfrontend/src/pages/CorporateSearch/CorporateSearch.tsx\nfrontend/src/pages/CorporateSearch/components/SelectModal.tsx\nfrontend/src/pages/CoverLetter/CoverLetter.tsx\nfrontend/src/pages/CoverLetter/components/CoverLetterEditor.tsx\nfrontend/src/pages/CoverLetter/components/InputChat.tsx\nfrontend/src/pages/CoverLetter/components/QuestionStep.tsx\nfrontend/src/pages/CoverLetterAnalysis/AddModal/AddAnalysisModal.tsx\nfrontend/src/pages/CoverLetterAnalysis/CoverLetterAnalysis.tsx\nfrontend/src/pages/CoverLetterAnalysis/InputQuestion/InputQuestion.tsx\nfrontend/src/pages/CoverLetterAnalysis/InputQuestion/QuestionItem.tsx\nfrontend/src/pages/CoverLetterAnalysis/SearchInputModal/CompanySearch.tsx\nfrontend/src/pages/CoverLetterAnalysis/SearchInputModal/JobSearch.tsx\nfrontend/src/pages/CoverLetterAnalysis/SelectModal/SelectModal.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/CoverLetterAnalysisLayout.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/JobCompanyForm.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/LetterStep.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/NavigateButton.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/ReportList.tsx\nfrontend/src/pages/Home/Home.tsx\nfrontend/src/pages/Home/components/LocateBtn.tsx\nfrontend/src/pages/Interview/components/CategorySelectModal.tsx\nfrontend/src/pages/Interview/components/CategorySelectModalLayout.tsx\nfrontend/src/pages/Interview/components/CoverLetterSelectionPanel.tsx\nfrontend/src/pages/Interview/components/CreateCoverLetterQuestionModal.tsx\nfrontend/src/pages/Interview/components/InterviewCompleteModal.tsx\nfrontend/src/pages/Interview/components/InterviewPreparationModal.tsx\nfrontend/src/pages/Interview/components/QuestionItem.tsx\nfrontend/src/pages/Interview/components/Timer.tsx\nfrontend/src/pages/Interview/components/VideoDisplay.tsx\nfrontend/src/pages/Interview/hooks/cameraStream.ts\nfrontend/src/pages/Interview/hooks/useAudioStream.ts\nfrontend/src/pages/Interview/pages/CoverLetterQuestionPage.tsx\nfrontend/src/pages/Interview/pages/InterviewLayoutPage.tsx\nfrontend/src/pages/Interview/pages/PracticeInterviewPage.tsx\nfrontend/src/pages/Interview/pages/PreparePage.tsx\nfrontend/src/pages/Interview/pages/ResultList.tsx\nfrontend/src/pages/Interview/pages/ResultPage.tsx\nfrontend/src/pages/Interview/pages/SelectQuestionPage.tsx\nfrontend/src/pages/Interview/pages/TypeSelectPage.tsx\nfrontend/src/pages/Interview/util/validRouteCategory.ts\nfrontend/src/pages/JobResearch/JobResearch.tsx\nfrontend/src/pages/JobResearch/components/CreateJob.tsx\nfrontend/src/pages/JobResearch/components/JobEdit.tsx\nfrontend/src/pages/JobResearch/components/JobInfo.tsx\nfrontend/src/pages/JobResearch/components/JobResearchCard.tsx\nfrontend/src/pages/JobResearch/components/ReadJob.tsx\nfrontend/src/pages/Login/Login.tsx\n<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>#{{ISSUE_NUMBER}} {{ISSUE_TITLE}}</title>\n<style>\n  :root {\n    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n    }\n  }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--bg); color: var(--text);\n    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n  a { color: var(--accent); }\n  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n  h3 { font-size: 16px; margin: 0 0 6px; }\n  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n  .badge.role { color: var(--accent); background: var(--accent-soft); }\n  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n  dt { color: var(--muted); font-size: 13px; }\n  dd { margin: 0; }\n  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n  pre code { background: none; padding: 0; display: block; }\n  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n  .diagram { overflow-x: auto; }\n  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n  ol.flow li.hot { border-left-color: var(--hot); }\n  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n  ul.files { padding-left: 18px; }\n  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\">\n    <span><a href=\"{{ISSUE_URL}}\">이슈 #{{ISSUE_NUMBER}}</a></span>\n    <span>작성 기준 커밋 <code>{{COMMIT_SHORT}}</code></span>\n    <span>{{DATE}}</span>\n  </div>\n  <h1>{{ISSUE_TITLE}}</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\">\n    <!-- 무엇이 문제인지 2~4문장. 기대 동작 vs 실제 동작, 재현 조건. -->\n    <p>{{ISSUE_SUMMARY}}</p>\n  </div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <!-- 인라인 SVG로 모듈 관계도. 이슈 지점 노드에는 class=\"node hot\".\n    <svg viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"20\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"95\" y=\"100\" text-anchor=\"middle\">main.tsx</text></g>\n      <path class=\"edge\" d=\"M170,95 L270,95\" marker-end=\"url(#arrow)\"/>\n      <text class=\"edge-label\" x=\"220\" y=\"88\" text-anchor=\"middle\">render</text>\n      <g class=\"node hot\"><rect x=\"270\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"345\" y=\"100\" text-anchor=\"middle\">App.tsx</text></g>\n    </svg>\n    -->\n  </div>\n\n  <h2>모듈별 동작</h2>\n  <!-- 모듈마다 카드 하나. 이슈 핵심 모듈은 class=\"card hot\".\n  <div class=\"card hot\">\n    <h3><code>src/App.tsx</code> <span class=\"badge role\">컴포넌트</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>...</dd>\n      <dt>입력</dt><dd>props / 이벤트 / 인자</dd>\n      <dt>동작</dt><dd>상태 변경, effect, 비동기 호출 등 내부 처리</dd>\n      <dt>출력</dt><dd>렌더 결과 / 반환값 / 부수효과</dd>\n      <dt>이슈 관계</dt><dd>... <span class=\"badge guess\">추정</span></dd>\n    </dl>\n    <pre><code><span class=\"ln\">14</span>useEffect(() =&gt; {\n<span class=\"hl\"><span class=\"ln\">15</span>  fetch(url)</span>\n<span class=\"ln\">16</span>}, [])</code></pre>\n    <a href=\"https://github.com/OWNER/REPO/blob/SHA/src/App.tsx#L14-L16\">src/App.tsx:14-16</a>\n  </div>\n  -->\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <!-- 이슈 재현 시나리오를 시간 순서로. 증상이 발생하는 단계는 class=\"hot\".\n    <ol class=\"flow\">\n      <li>사용자가 입력창에 글자를 입력한다 → <code>onChange</code></li>\n      <li class=\"hot\">... 여기서 기대와 다르게 동작 <span class=\"badge hot\">증상 발생</span></li>\n    </ol>\n    -->\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <!-- 흐름 중 어디서, 왜 증상이 생기는지. 확인된 사실과 추정을 구분. 수정안은 쓰지 않는다. -->\n    <p>{{ROOT_CAUSE}}</p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <!-- 코드만으로 확인하지 못한 것, 재현 환경 의존 요소, 열린 질문. 없으면 섹션 삭제. -->\n  <ul>\n    <li>{{OPEN_QUESTION}}</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul class=\"files\">\n    <li><a href=\"{{FILE_URL}}\"><code>{{FILE_PATH}}</code></a> — {{FILE_NOTE}}</li>\n  </ul>\n\n  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_012uW2cAVqP8feNyvqgnoXXC",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "classifier"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7beYZMCknue1CQmh1BF",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01MNnSYMLsfShUyRp8ZjQi2U",
+          "name": "Bash",
+          "input": {
+            "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src; cat -n App.tsx | head -150; cat -n pages/Interview/pages/InterviewLayoutPage.tsx components/layouts/*.tsx main.tsx; grep -rn \"scrollTo\\|ScrollRestoration\\|scrollTop\" . | head"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 7113,
+        "cache_read_input_tokens": 24211,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7113
+        },
+        "output_tokens": 20,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "0ccd0150-8a46-4e25-9b16-c5ad0909ef39",
+    "timestamp": "2026-12-17T16:16:44.925Z",
+    "request_id": "req_011Ci7beYEFp3zStB5pMmS9M",
+    "wire_tool_inputs": {
+      "toolu_01MNnSYMLsfShUyRp8ZjQi2U": {
+        "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src; cat -n App.tsx | head -150; cat -n pages/Interview/pages/InterviewLayoutPage.tsx components/layouts/*.tsx main.tsx; grep -rn \"scrollTo\\|ScrollRestoration\\|scrollTop\" . | head"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01MNnSYMLsfShUyRp8ZjQi2U",
+          "type": "tool_result",
+          "content": "     1\timport { useEffect } from \"react\";\n     2\timport { Outlet, useNavigate } from \"react-router\";\n     3\timport { Toaster } from \"@/components/ui/sonner\";\n     4\timport { toast } from \"sonner\";\n     5\timport { addCookies } from \"./utils/addCookies\";\n     6\timport { useAuthStore } from \"./store/userStore\";\n     7\timport { userAuthApi } from \"./api/userAuth\";\n     8\timport useSSE from \"./hooks/sse\";\n     9\t\n    10\tfunction App() {\n    11\t  addCookies();\n    12\t  const navigate = useNavigate();\n    13\t  //isLoginAlert는 로그인 페이지로 강제 이동하는 기능을 대체하는 역할이다.\n    14\t  const { isLoginAlert, setIsLoggedIn, setUserName, setIsLoginAlert, isLoggedIn } =\n    15\t    useAuthStore();\n    16\t\n    17\t  useEffect(() => {\n    18\t    const checkLogin = async () => {\n    19\t      try {\n    20\t        //error가 발생하지 않고 정보가 불러와지면 로그인 한 것.\n    21\t        const res = await userAuthApi.getLoginUserInfo();\n    22\t        setIsLoggedIn(true);\n    23\t        setUserName(res.data.nickname);\n    24\t        console.log(\"로그인 성공\");\n    25\t      } catch (error) {\n    26\t        setIsLoggedIn(false);\n    27\t      }\n    28\t    };\n    29\t\n    30\t    checkLogin();\n    31\t  }, [setIsLoggedIn, setUserName]);\n    32\t\n    33\t  useEffect(() => {\n    34\t    if (isLoginAlert) {\n    35\t      toast.info(\"현재 로그아웃 상태입니다.\");\n    36\t      navigate(\"/login\");\n    37\t      // toast(\"현재 로그아웃 상태입니다\", {\n    38\t      //   id: \"login-alert\",\n    39\t      //   description: \"다양한 기능 사용을 위해 로그인 해주세요.\",\n    40\t      //   action: {\n    41\t      //     label: \"로그인\",\n    42\t      //     onClick: () => navigate(\"/login\"),\n    43\t      //   },\n    44\t      // });\n    45\t      // setIsLoginAlert(false);\n    46\t    }\n    47\t  }, [isLoginAlert, setIsLoginAlert, navigate]);\n    48\t\n    49\t  // 로그인된 경우에만 SSE 연결\n    50\t  useSSE(isLoggedIn);\n    51\t\n    52\t  return (\n    53\t    <div id=\"wrap\" className=\"bg-background min-h-screen flex flex-col\">\n    54\t      <Outlet />\n    55\t      <Toaster />\n    56\t    </div>\n    57\t  );\n    58\t}\n    59\t\n    60\texport default App;\n     1\timport { Outlet } from \"react-router\";\n     2\t\n     3\tfunction InterviewLayoutPage() {\n     4\t  return (\n     5\t    <div className=\"w-full h-full my-5\">\n     6\t      <Outlet />\n     7\t    </div>\n     8\t  );\n     9\t}\n    10\t\n    11\texport default InterviewLayoutPage;\n    12\timport { Outlet } from \"react-router\";\n    13\t\n    14\tfunction BlankLayout() {\n    15\t  return <Outlet />;\n    16\t}\n    17\t\n    18\texport default BlankLayout;\n    19\timport { Outlet } from \"react-router\";\n    20\timport Header from \"../Common/Header\";\n    21\t\n    22\tfunction DefaultLayout() {\n    23\t  return (\n    24\t    <>\n    25\t      <Header />\n    26\t      <main className=\"grow max-w-screen-xl mx-auto w-full\">\n    27\t        <Outlet />\n    28\t      </main>\n    29\t    </>\n    30\t  );\n    31\t}\n    32\t\n    33\texport default DefaultLayout;\n    34\timport { Outlet } from \"react-router\";\n    35\t\n    36\tfunction MainLayout() {\n    37\t  return (\n    38\t    <main className=\"grow max-w-screen-xl mx-auto w-full\">\n    39\t      <Outlet />\n    40\t    </main>\n    41\t  );\n    42\t}\n    43\t\n    44\texport default MainLayout;\n    45\timport { Outlet } from \"react-router\";\n    46\timport Header from \"../Common/Header\";\n    47\t\n    48\tfunction StandardLayout() {\n    49\t  return (\n    50\t    <>\n    51\t      <Header />\n    52\t      <main className=\"grow mx-auto w-full\">\n    53\t        <Outlet />\n    54\t      </main>\n    55\t    </>\n    56\t  );\n    57\t}\n    58\t\n    59\texport default StandardLayout;\n    60\timport { Suspense } from \"react\";\n    61\timport { createRoot } from \"react-dom/client\";\n    62\timport \"./index.css\";\n    63\timport { RouterProvider } from \"react-router\";\n    64\timport router from \"./routes/routes.tsx\";\n    65\timport { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";\n    66\timport { ErrorBoundary } from \"react-error-boundary\";\n    67\timport Loading from \"./components/Loading/Loading.tsx\";\n    68\timport RouterErrorHandler from \"./components/Error/RouterErrorHandler.tsx\";\n    69\t// import { ReactQueryDevtools } from \"@tanstack/react-query-devtools\";\n    70\t\n    71\tconst queryClient = new QueryClient({\n    72\t  defaultOptions: {\n    73\t    queries: {\n    74\t      retry: 1,\n    75\t      throwOnError: true,\n    76\t    },\n    77\t  },\n    78\t});\n    79\t\n    80\tcreateRoot(document.getElementById(\"root\")!).render(\n    81\t  <ErrorBoundary FallbackComponent={RouterErrorHandler}>\n    82\t    <QueryClientProvider client={queryClient}>\n    83\t      <Suspense fallback={<Loading />}>\n    84\t        <RouterProvider router={router} />\n    85\t      </Suspense>\n    86\t      {/* <ReactQueryDevtools initialIsOpen={false} /> */}\n    87\t    </QueryClientProvider>\n    88\t  </ErrorBoundary>\n    89\t);\n./pages/CoverLetter/CoverLetter.tsx:97:        chatContainer.scrollTo({",
+          "is_error": false
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "9e917c7d-4cdc-40d4-bc70-cbe95f7306c0",
+    "timestamp": "2026-12-17T16:16:45.229Z",
+    "tool_use_result": {
+      "stdout": "     1\timport { useEffect } from \"react\";\n     2\timport { Outlet, useNavigate } from \"react-router\";\n     3\timport { Toaster } from \"@/components/ui/sonner\";\n     4\timport { toast } from \"sonner\";\n     5\timport { addCookies } from \"./utils/addCookies\";\n     6\timport { useAuthStore } from \"./store/userStore\";\n     7\timport { userAuthApi } from \"./api/userAuth\";\n     8\timport useSSE from \"./hooks/sse\";\n     9\t\n    10\tfunction App() {\n    11\t  addCookies();\n    12\t  const navigate = useNavigate();\n    13\t  //isLoginAlert는 로그인 페이지로 강제 이동하는 기능을 대체하는 역할이다.\n    14\t  const { isLoginAlert, setIsLoggedIn, setUserName, setIsLoginAlert, isLoggedIn } =\n    15\t    useAuthStore();\n    16\t\n    17\t  useEffect(() => {\n    18\t    const checkLogin = async () => {\n    19\t      try {\n    20\t        //error가 발생하지 않고 정보가 불러와지면 로그인 한 것.\n    21\t        const res = await userAuthApi.getLoginUserInfo();\n    22\t        setIsLoggedIn(true);\n    23\t        setUserName(res.data.nickname);\n    24\t        console.log(\"로그인 성공\");\n    25\t      } catch (error) {\n    26\t        setIsLoggedIn(false);\n    27\t      }\n    28\t    };\n    29\t\n    30\t    checkLogin();\n    31\t  }, [setIsLoggedIn, setUserName]);\n    32\t\n    33\t  useEffect(() => {\n    34\t    if (isLoginAlert) {\n    35\t      toast.info(\"현재 로그아웃 상태입니다.\");\n    36\t      navigate(\"/login\");\n    37\t      // toast(\"현재 로그아웃 상태입니다\", {\n    38\t      //   id: \"login-alert\",\n    39\t      //   description: \"다양한 기능 사용을 위해 로그인 해주세요.\",\n    40\t      //   action: {\n    41\t      //     label: \"로그인\",\n    42\t      //     onClick: () => navigate(\"/login\"),\n    43\t      //   },\n    44\t      // });\n    45\t      // setIsLoginAlert(false);\n    46\t    }\n    47\t  }, [isLoginAlert, setIsLoginAlert, navigate]);\n    48\t\n    49\t  // 로그인된 경우에만 SSE 연결\n    50\t  useSSE(isLoggedIn);\n    51\t\n    52\t  return (\n    53\t    <div id=\"wrap\" className=\"bg-background min-h-screen flex flex-col\">\n    54\t      <Outlet />\n    55\t      <Toaster />\n    56\t    </div>\n    57\t  );\n    58\t}\n    59\t\n    60\texport default App;\n     1\timport { Outlet } from \"react-router\";\n     2\t\n     3\tfunction InterviewLayoutPage() {\n     4\t  return (\n     5\t    <div className=\"w-full h-full my-5\">\n     6\t      <Outlet />\n     7\t    </div>\n     8\t  );\n     9\t}\n    10\t\n    11\texport default InterviewLayoutPage;\n    12\timport { Outlet } from \"react-router\";\n    13\t\n    14\tfunction BlankLayout() {\n    15\t  return <Outlet />;\n    16\t}\n    17\t\n    18\texport default BlankLayout;\n    19\timport { Outlet } from \"react-router\";\n    20\timport Header from \"../Common/Header\";\n    21\t\n    22\tfunction DefaultLayout() {\n    23\t  return (\n    24\t    <>\n    25\t      <Header />\n    26\t      <main className=\"grow max-w-screen-xl mx-auto w-full\">\n    27\t        <Outlet />\n    28\t      </main>\n    29\t    </>\n    30\t  );\n    31\t}\n    32\t\n    33\texport default DefaultLayout;\n    34\timport { Outlet } from \"react-router\";\n    35\t\n    36\tfunction MainLayout() {\n    37\t  return (\n    38\t    <main className=\"grow max-w-screen-xl mx-auto w-full\">\n    39\t      <Outlet />\n    40\t    </main>\n    41\t  );\n    42\t}\n    43\t\n    44\texport default MainLayout;\n    45\timport { Outlet } from \"react-router\";\n    46\timport Header from \"../Common/Header\";\n    47\t\n    48\tfunction StandardLayout() {\n    49\t  return (\n    50\t    <>\n    51\t      <Header />\n    52\t      <main className=\"grow mx-auto w-full\">\n    53\t        <Outlet />\n    54\t      </main>\n    55\t    </>\n    56\t  );\n    57\t}\n    58\t\n    59\texport default StandardLayout;\n    60\timport { Suspense } from \"react\";\n    61\timport { createRoot } from \"react-dom/client\";\n    62\timport \"./index.css\";\n    63\timport { RouterProvider } from \"react-router\";\n    64\timport router from \"./routes/routes.tsx\";\n    65\timport { QueryClient, QueryClientProvider } from \"@tanstack/react-query\";\n    66\timport { ErrorBoundary } from \"react-error-boundary\";\n    67\timport Loading from \"./components/Loading/Loading.tsx\";\n    68\timport RouterErrorHandler from \"./components/Error/RouterErrorHandler.tsx\";\n    69\t// import { ReactQueryDevtools } from \"@tanstack/react-query-devtools\";\n    70\t\n    71\tconst queryClient = new QueryClient({\n    72\t  defaultOptions: {\n    73\t    queries: {\n    74\t      retry: 1,\n    75\t      throwOnError: true,\n    76\t    },\n    77\t  },\n    78\t});\n    79\t\n    80\tcreateRoot(document.getElementById(\"root\")!).render(\n    81\t  <ErrorBoundary FallbackComponent={RouterErrorHandler}>\n    82\t    <QueryClientProvider client={queryClient}>\n    83\t      <Suspense fallback={<Loading />}>\n    84\t        <RouterProvider router={router} />\n    85\t      </Suspense>\n    86\t      {/* <ReactQueryDevtools initialIsOpen={false} /> */}\n    87\t    </QueryClientProvider>\n    88\t  </ErrorBoundary>\n    89\t);\n./pages/CoverLetter/CoverLetter.tsx:97:        chatContainer.scrollTo({",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01MNnSYMLsfShUyRp8ZjQi2U",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "classifier"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7begTMV1haHx5EqiFD9",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_013V21dzFRCjaP1yvjhtRxR8",
+          "name": "Bash",
+          "input": {
+            "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src; grep -n -i \"interview\" -B2 -A25 routes/routes.tsx | head -120; grep -n \"\" pages/Interview/pages/TypeSelectPage.tsx | head -40; cat ../../.git/HEAD | head -1"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2359,
+        "cache_read_input_tokens": 31324,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2359
+        },
+        "output_tokens": 20,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "0dbb23ab-b659-495b-a536-3379d8f89b24",
+    "timestamp": "2026-12-17T16:16:46.962Z",
+    "request_id": "req_011Ci7begMuHVD6BFJeDLM5R",
+    "wire_tool_inputs": {
+      "toolu_013V21dzFRCjaP1yvjhtRxR8": {
+        "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src; grep -n -i \"interview\" -B2 -A25 routes/routes.tsx | head -120; grep -n \"\" pages/Interview/pages/TypeSelectPage.tsx | head -40; cat ../../.git/HEAD | head -1"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_013V21dzFRCjaP1yvjhtRxR8",
+          "type": "tool_result",
+          "content": "25-);\n26-const Mypage = lazy(() => import(\"@/pages/Mypage/Mypage\"));\n27:const InterviewPage = lazy(\n28:  () => import(\"@/pages/Interview/pages/InterviewLayoutPage\")\n29-);\n30-\n31-const MyExperience = lazy(\n32-  () => import(\"@/pages/Mypage/components/MyExperience/MyExperience\")\n33-);\n34-const MyProject = lazy(\n35-  () => import(\"@/pages/Mypage/components/MyProject/MyProject\")\n36-);\n37-\n38-import Schedule from \"@/pages/Mypage/components/ScheduleManager\";\n39-import BookmarkedCompanies from \"@/pages/Mypage/components/BookmarkedCompanies\";\n40-import BookmarkedJobs from \"@/pages/Mypage/components/BookmarkedJobs\";\n41:import InterviewVideos from \"@/pages/Mypage/components/InterviewVideos\";\n42-import Account from \"@/pages/Mypage/components/Account\";\n43-import CoverLetterList from \"@/pages/Mypage/components/CoverLetterList\";\n44-import MyCompanies from \"@/pages/Mypage/components/MyCompanies\";\n45-import MyJobs from \"@/pages/Mypage/components/MyJobs\";\n46:import MyInterviewDetail from \"@/pages/Mypage/components/MyInterviewDetail\";\n47-\n48:import ResultPage from \"@/pages/Interview/pages/ResultPage\";\n49:import ResultList from \"@/pages/Interview/pages/ResultList\";\n50:import PreparePage from \"@/pages/Interview/pages/PreparePage\";\n51:import TypeSelectPage from \"@/pages/Interview/pages/TypeSelectPage\";\n52:import CoverLetterQuestionPage from \"@/pages/Interview/pages/CoverLetterQuestionPage\";\n53:import SelectQuestionPage from \"@/pages/Interview/pages/SelectQuestionPage\";\n54:import PracticeInterviewPage from \"@/pages/Interview/pages/PracticeInterviewPage\";\n55:import { categoryValidator } from \"@/pages/Interview/util/validRouteCategory\";\n56-\n57-interface LazyComponentProps {\n58-  component: ComponentType<any>;\n59-}\n60-function LazyComponent({ component: Component }: LazyComponentProps) {\n61-  return (\n62-    <Suspense fallback={<Loading />}>\n63-      <ErrorBoundary FallbackComponent={RenderErrorFallback}>\n64-        <Component />\n65-      </ErrorBoundary>\n66-    </Suspense>\n67-  );\n68-}\n69-\n70-const router = createBrowserRouter([\n71-  {\n72-    path: \"/\",\n73-    element: <App />,\n74-    errorElement: <RouterErrorHandler />,\n75-    children: [\n76-      {\n77-        element: <StandardLayout />,\n78-        children: [\n79-          {\n80-            path: \"cover-letter/:id\",\n--\n108-          },\n109-          {\n110:            path: \"interview\",\n111:            element: <LazyComponent component={InterviewPage} />,\n112-            children: [\n113-              {\n114-                path: \"result\",\n115-                element: <ResultPage />,\n116-              },\n117-              {\n118-                path: \"result-list\",\n119-                element: <ResultList />,\n120-              },\n121-              {\n122-                path: \"prepare\",\n123-                element: <PreparePage />,\n124-              },\n125-              {\n126-                path: \"select\",\n127-                element: <TypeSelectPage />,\n128-              },\n129-              {\n130-                path: \"cover-letter\",\n131-                element: <CoverLetterQuestionPage />,\n132-              },\n133-              {\n134-                path: \":category\",\n135-                element: <SelectQuestionPage />,\n136-                loader: categoryValidator,\n--\n138-              {\n139-                path: \"practice\",\n140:                element: <PracticeInterviewPage />,\n141-              },\n142-            ],\n143-          },\n144-        ],\n145-      },\n146-      {\n147-        // 헤더가 없는 레이아웃\n148-        element: <BlankLayout />,\n149-        children: [\n150-          {\n151-            path: \"\",\n152-            element: <LazyComponent component={Home} />,\n153-          },\n154-          {\n155-            path: \"login\",\n156-            element: <LazyComponent component={Login} />,\n157-          },\n158-          {\n159-            path: \"mypage\",\n160-            element: <LazyComponent component={Mypage} />,\n161-            children: [\n162-              {\n163-                path: \"\",\n164-                element: <Schedule />,\n165-              },\n--\n181-              },\n182-              {\n183:                path: \"interviews-videos\",\n184:                element: <InterviewVideos />,\n1:import { Button } from \"@/components/Button\";\n2:import { Mic, Users } from \"lucide-react\";\n3:import { useState } from \"react\";\n4:import TypeSelectModal from \"../components/CategorySelectModal\";\n5:import { interviewType } from \"@/types/interviewType\";\n6:import { useInterviewStore } from \"@/store/interviewStore\";\n7:\n8:function TypeSelectPage() {\n9:  const [isOpenSelectModal, setIsOpenSelectModal] = useState(false);\n10:  const { setSelectInterviewType } = useInterviewStore();\n11:\n12:  const handleOpenSelectQuestionModal = (type: interviewType) => {\n13:    if (type === \"question\") {\n14:      setSelectInterviewType(\"question\");\n15:      setIsOpenSelectModal(true);\n16:    } else if (type === \"practice\") {\n17:      setSelectInterviewType(\"practice\");\n18:      setIsOpenSelectModal(true);\n19:    }\n20:  };\n21:\n22:  const onCloseSelectQuestionModal = () => {\n23:    setIsOpenSelectModal(false);\n24:  };\n25:\n26:  return (\n27:    <>\n28:      {isOpenSelectModal && (\n29:        <TypeSelectModal onClose={onCloseSelectQuestionModal} />\n30:      )}\n31:\n32:      <div className=\"my-5 flex flex-col items-center \">\n33:        <div className=\"mb-12 text-center\">\n34:          <h2 className=\"mb-2 text-2xl font-bold\">면접 유형 선택</h2>\n35:          <p className=\"text-gray-600\">원하는 면접 유형을 선택해주세요</p>\n36:        </div>\n37:\n38:        <div className=\"grid gap-8 md:grid-cols-2\">\n39:          <div className=\"rounded-lg border flex flex-col justify-center w-130 h-110 border-gray-200 bg-white p-8 shadow-sm transition-all hover:shadow-md\">\n40:            <div className=\"mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-secondary-light\">\n9da03b70dc136509671869ae3d16ba275263e9c1",
+          "is_error": false
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "323796f8-48dd-4355-8eb8-45c2cc509734",
+    "timestamp": "2026-12-17T16:16:47.124Z",
+    "tool_use_result": {
+      "stdout": "25-);\n26-const Mypage = lazy(() => import(\"@/pages/Mypage/Mypage\"));\n27:const InterviewPage = lazy(\n28:  () => import(\"@/pages/Interview/pages/InterviewLayoutPage\")\n29-);\n30-\n31-const MyExperience = lazy(\n32-  () => import(\"@/pages/Mypage/components/MyExperience/MyExperience\")\n33-);\n34-const MyProject = lazy(\n35-  () => import(\"@/pages/Mypage/components/MyProject/MyProject\")\n36-);\n37-\n38-import Schedule from \"@/pages/Mypage/components/ScheduleManager\";\n39-import BookmarkedCompanies from \"@/pages/Mypage/components/BookmarkedCompanies\";\n40-import BookmarkedJobs from \"@/pages/Mypage/components/BookmarkedJobs\";\n41:import InterviewVideos from \"@/pages/Mypage/components/InterviewVideos\";\n42-import Account from \"@/pages/Mypage/components/Account\";\n43-import CoverLetterList from \"@/pages/Mypage/components/CoverLetterList\";\n44-import MyCompanies from \"@/pages/Mypage/components/MyCompanies\";\n45-import MyJobs from \"@/pages/Mypage/components/MyJobs\";\n46:import MyInterviewDetail from \"@/pages/Mypage/components/MyInterviewDetail\";\n47-\n48:import ResultPage from \"@/pages/Interview/pages/ResultPage\";\n49:import ResultList from \"@/pages/Interview/pages/ResultList\";\n50:import PreparePage from \"@/pages/Interview/pages/PreparePage\";\n51:import TypeSelectPage from \"@/pages/Interview/pages/TypeSelectPage\";\n52:import CoverLetterQuestionPage from \"@/pages/Interview/pages/CoverLetterQuestionPage\";\n53:import SelectQuestionPage from \"@/pages/Interview/pages/SelectQuestionPage\";\n54:import PracticeInterviewPage from \"@/pages/Interview/pages/PracticeInterviewPage\";\n55:import { categoryValidator } from \"@/pages/Interview/util/validRouteCategory\";\n56-\n57-interface LazyComponentProps {\n58-  component: ComponentType<any>;\n59-}\n60-function LazyComponent({ component: Component }: LazyComponentProps) {\n61-  return (\n62-    <Suspense fallback={<Loading />}>\n63-      <ErrorBoundary FallbackComponent={RenderErrorFallback}>\n64-        <Component />\n65-      </ErrorBoundary>\n66-    </Suspense>\n67-  );\n68-}\n69-\n70-const router = createBrowserRouter([\n71-  {\n72-    path: \"/\",\n73-    element: <App />,\n74-    errorElement: <RouterErrorHandler />,\n75-    children: [\n76-      {\n77-        element: <StandardLayout />,\n78-        children: [\n79-          {\n80-            path: \"cover-letter/:id\",\n--\n108-          },\n109-          {\n110:            path: \"interview\",\n111:            element: <LazyComponent component={InterviewPage} />,\n112-            children: [\n113-              {\n114-                path: \"result\",\n115-                element: <ResultPage />,\n116-              },\n117-              {\n118-                path: \"result-list\",\n119-                element: <ResultList />,\n120-              },\n121-              {\n122-                path: \"prepare\",\n123-                element: <PreparePage />,\n124-              },\n125-              {\n126-                path: \"select\",\n127-                element: <TypeSelectPage />,\n128-              },\n129-              {\n130-                path: \"cover-letter\",\n131-                element: <CoverLetterQuestionPage />,\n132-              },\n133-              {\n134-                path: \":category\",\n135-                element: <SelectQuestionPage />,\n136-                loader: categoryValidator,\n--\n138-              {\n139-                path: \"practice\",\n140:                element: <PracticeInterviewPage />,\n141-              },\n142-            ],\n143-          },\n144-        ],\n145-      },\n146-      {\n147-        // 헤더가 없는 레이아웃\n148-        element: <BlankLayout />,\n149-        children: [\n150-          {\n151-            path: \"\",\n152-            element: <LazyComponent component={Home} />,\n153-          },\n154-          {\n155-            path: \"login\",\n156-            element: <LazyComponent component={Login} />,\n157-          },\n158-          {\n159-            path: \"mypage\",\n160-            element: <LazyComponent component={Mypage} />,\n161-            children: [\n162-              {\n163-                path: \"\",\n164-                element: <Schedule />,\n165-              },\n--\n181-              },\n182-              {\n183:                path: \"interviews-videos\",\n184:                element: <InterviewVideos />,\n1:import { Button } from \"@/components/Button\";\n2:import { Mic, Users } from \"lucide-react\";\n3:import { useState } from \"react\";\n4:import TypeSelectModal from \"../components/CategorySelectModal\";\n5:import { interviewType } from \"@/types/interviewType\";\n6:import { useInterviewStore } from \"@/store/interviewStore\";\n7:\n8:function TypeSelectPage() {\n9:  const [isOpenSelectModal, setIsOpenSelectModal] = useState(false);\n10:  const { setSelectInterviewType } = useInterviewStore();\n11:\n12:  const handleOpenSelectQuestionModal = (type: interviewType) => {\n13:    if (type === \"question\") {\n14:      setSelectInterviewType(\"question\");\n15:      setIsOpenSelectModal(true);\n16:    } else if (type === \"practice\") {\n17:      setSelectInterviewType(\"practice\");\n18:      setIsOpenSelectModal(true);\n19:    }\n20:  };\n21:\n22:  const onCloseSelectQuestionModal = () => {\n23:    setIsOpenSelectModal(false);\n24:  };\n25:\n26:  return (\n27:    <>\n28:      {isOpenSelectModal && (\n29:        <TypeSelectModal onClose={onCloseSelectQuestionModal} />\n30:      )}\n31:\n32:      <div className=\"my-5 flex flex-col items-center \">\n33:        <div className=\"mb-12 text-center\">\n34:          <h2 className=\"mb-2 text-2xl font-bold\">면접 유형 선택</h2>\n35:          <p className=\"text-gray-600\">원하는 면접 유형을 선택해주세요</p>\n36:        </div>\n37:\n38:        <div className=\"grid gap-8 md:grid-cols-2\">\n39:          <div className=\"rounded-lg border flex flex-col justify-center w-130 h-110 border-gray-200 bg-white p-8 shadow-sm transition-all hover:shadow-md\">\n40:            <div className=\"mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-secondary-light\">\n9da03b70dc136509671869ae3d16ba275263e9c1",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_013V21dzFRCjaP1yvjhtRxR8",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "classifier"
+        }
+      }
+    ]
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 50,
+    "estimated_tokens_delta": 50,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "3019de38-1876-4be7-a3b6-60ae86d2e596"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 183,
+    "estimated_tokens_delta": 133,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "a429667f-72c9-4839-a373-e3a037f7aba2"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bepa1sCoPhT3rWxDb7",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS0gUKEAgkGAI4AUIIdGhpbmtpbmcSDOQYajblCRBdkZLucxoMVHHxok1cTFCmxV5CIjCnPLXaqJvvdpEjXJpR6bfG3hTcWZ6nWfiHphDN1yAn5eWaPtGqilHPMTAE8KmfPhwq7wQlWjYWwU9XKdwNbIrxDXF251dW81YogZTL99h07iALtTmgNEXTMUZp1PIc3r3Je8Rz+WrnJVTA9P1K7EiWgRd5Ipl+lPg8PHVxWJC8FWzRFC5QaDSCM4zt45NpT7jZf9AjR77L6iKPkYJZRyRbSmfZaw0NKrgYF2kp6PP9td1HaAsrPbLoGvdPd9W6PUPnLZHnjgoBPFoa91HJngSvWiFJk1/yhE+UycbPwj72yE1lrZ+xkZpjL3Y91+rJP792U/H3YaEjGFdzObWGBzFw5jUpO78PhYrltXBgFSmR6p01Av116poy722kfoPIpqW350TPU0MLFCfzSK969kGv/YaCPFMluSI4GvIVKam4i1UaNVkgQqnk/rLR7g7VwYbevz0hMY2ku9Ruo0x4np7SvewgLHpIRlNUSzTt/6/guA7Zrgd1qxQk73sa9l3DOIo3LSTn7pk0PKQlJaQDomCr/eHP+UneEOmxQnAXQfSebaoN24BH8L3dWcXF6aqLRVvV/1a1qbn+OEORKgUcPvh3AAQOwgQ2Bk8ex8Ks6AlQr6sS/NUn8zqMNUvHG6f6weFIU8g2EVeng7VgXhOQL/1tWbTZIJfwwavTRdhYMBuprzvXggUjwyebPHtU9oplsP5afvSzQGhRxy/SPYbK3NORr4+gbAUw8IfucJxz3fDUsWeHI/kBI8pcn+135aNCGeE1RJpr1lOqnKPXDF1QQ7PPm61mHH0YYmPYAvf+2GzkUNIORuZdpiihK3r/T6t3U6ip3hum6Fda8tj6gnUxC58o/fnSnwN7m6CWwV3l73anIabOoEHcs6EnEX/16ygtv1NfohgB"
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2535,
+        "cache_read_input_tokens": 33683,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2535
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "3c41964d-2e00-4c4d-8d8b-22859db1d29c",
+    "timestamp": "2026-12-17T16:16:48.302Z",
+    "request_id": "req_011Ci7bepUZ4iLs3Wf1w4QYv",
+    "thinking_duration_ms": 300,
+    "thinking_display": "updates"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bepa1sCoPhT3rWxDb7",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_019jxz2Pk8uZovZqzrMVSC62",
+          "name": "Bash",
+          "input": {
+            "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test; mkdir -p docs/issues; B=https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src\ncat > docs/issues/hj01-interview-scroll-not-reset.html <<EOF\n<!doctype html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>면접 화면 진입 시 스크롤이 맨 위로 리셋되지 않음</title>\n<style>\n:root{--bg:#fff;--surface:#f6f7f9;--border:#e2e5ea;--text:#1d2330;--muted:#5d6675;--accent:#2f6feb;--hot:#d1242f;--hot-soft:#fdecee;--guess:#9a6700;--guess-soft:#fff4d6;--code-bg:#f3f4f6}\n@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--surface:#171b23;--border:#2a303b;--text:#e6e9ef;--muted:#9aa3b2;--accent:#6ea8fe;--hot:#ff6b6b;--hot-soft:#3a1d22;--guess:#e3b341;--guess-soft:#3a2f12;--code-bg:#1d222b}}\nbody{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,\"Apple SD Gothic Neo\",sans-serif}\nmain{max-width:920px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}\nh1{font-size:26px}h2{font-size:19px;margin:40px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}h3{font-size:16px;margin:0 0 6px}\n.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:12px 0}.card.hot{border-color:var(--hot);background:var(--hot-soft)}\n.badge{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}.badge.hot{color:var(--hot);border:1px solid var(--hot)}.badge.guess{color:var(--guess);background:var(--guess-soft);border:1px solid var(--guess)}\ncode{font:13px ui-monospace,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}\npre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto}pre code{padding:0}\n.diagram svg{display:block;margin:0 auto;max-width:100%}.diagram text{fill:var(--text);font:13px sans-serif}.node rect{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.node.hot rect{fill:var(--hot-soft);stroke:var(--hot)}.edge{stroke:var(--muted);stroke-width:1.5;fill:none}\nol.flow li{margin:6px 0}ol.flow li.hot{color:var(--hot);font-weight:600}\nfooter{margin-top:48px;color:var(--muted);font-size:12px}\n</style></head><body><main>\n<div>이슈 번호 없음 · 작성 기준 커밋 <code>9da03b7</code></div>\n<h1>면접 화면에 들어가면 페이지가 맨 위가 아니라 중간부터 보여요</h1>\n<h2>이슈 요약</h2>\n<div class=\"card\"><p>다른 페이지에서 스크롤을 내린 상태로 <code>/interview/*</code> 화면에 진입하면 새 화면이 맨 위가 아니라 이전 스크롤 위치에서 시작한다. 기대 동작은 진입 시 항상 맨 위부터 보이는 것이다.</p></div>\n<h2>연관 모듈 지도</h2>\n<div class=\"card diagram\">\n<svg viewBox=\"0 0 760 130\" role=\"img\" aria-label=\"모듈 관계도\">\n<defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#888\"/></marker></defs>\n<g class=\"node\"><rect x=\"10\" y=\"40\" width=\"130\" height=\"50\" rx=\"8\"/><text x=\"75\" y=\"70\" text-anchor=\"middle\">main.tsx</text></g>\n<path class=\"edge\" d=\"M140,65L180,65\" marker-end=\"url(#a)\"/>\n<g class=\"node hot\"><rect x=\"180\" y=\"40\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"255\" y=\"70\" text-anchor=\"middle\">routes.tsx</text></g>\n<path class=\"edge\" d=\"M330,65L370,65\" marker-end=\"url(#a)\"/>\n<g class=\"node\"><rect x=\"370\" y=\"40\" width=\"130\" height=\"50\" rx=\"8\"/><text x=\"435\" y=\"70\" text-anchor=\"middle\">App.tsx</text></g>\n<path class=\"edge\" d=\"M500,65L540,65\" marker-end=\"url(#a)\"/>\n<g class=\"node\"><rect x=\"540\" y=\"10\" width=\"210\" height=\"50\" rx=\"8\"/><text x=\"645\" y=\"40\" text-anchor=\"middle\">StandardLayout</text></g>\n<path class=\"edge\" d=\"M645,60L645,80\" marker-end=\"url(#a)\"/>\n<g class=\"node\"><rect x=\"540\" y=\"80\" width=\"210\" height=\"44\" rx=\"8\"/><text x=\"645\" y=\"107\" text-anchor=\"middle\">InterviewLayoutPage → 하위 페이지</text></g>\n</svg></div>\n<h2>모듈별 동작</h2>\n<div class=\"card hot\"><h3><code>routes/routes.tsx</code> <span class=\"badge hot\">이슈 지점</span></h3>\n<p><code>createBrowserRouter</code>로 라우트를 정의한다. <code>interview</code> 경로는 <code>StandardLayout</code> 아래에서 <code>InterviewPage</code>(=InterviewLayoutPage)를 렌더하고, 자식으로 result, result-list, prepare, select, cover-letter, :category, practice가 있다. 스크롤 관련 처리는 이 파일에 없다.</p>\n<a href=\"$B/routes/routes.tsx#L110-L143\">routes.tsx:110-143</a></div>\n<div class=\"card\"><h3><code>App.tsx</code></h3>\n<p>루트 element. 로그인 확인과 SSE 연결 후 <code>&lt;Outlet/&gt;</code>과 <code>Toaster</code>만 렌더한다. <code>ScrollRestoration</code>이나 pathname 기반 scroll 로직이 없다.</p>\n<a href=\"$B/App.tsx#L52-L57\">App.tsx:52-57</a></div>\n<div class=\"card\"><h3><code>components/layouts/StandardLayout.tsx</code></h3>\n<p><code>Header</code>와 <code>&lt;main&gt;&lt;Outlet/&gt;&lt;/main&gt;</code>만 렌더. 스크롤 컨테이너가 아니므로 스크롤은 window(문서) 기준이다.</p>\n<a href=\"$B/components/layouts/StandardLayout.tsx#L5-L14\">StandardLayout.tsx:5-14</a></div>\n<div class=\"card\"><h3><code>pages/Interview/pages/InterviewLayoutPage.tsx</code></h3>\n<p><code>my-5</code> 래퍼 안에 <code>&lt;Outlet/&gt;</code>만 렌더한다. 마운트/라우트 변경 시 스크롤을 건드리지 않는다.</p>\n<a href=\"$B/pages/Interview/pages/InterviewLayoutPage.tsx#L3-L9\">InterviewLayoutPage.tsx:3-9</a></div>\n<div class=\"card\"><h3>검색 결과</h3>\n<p>frontend/src 전체에서 <code>ScrollRestoration</code>, <code>scrollTo</code>(창 대상), <code>scrollTop</code> 검색 결과: <code>pages/CoverLetter/CoverLetter.tsx:97</code>의 채팅 컨테이너 <code>scrollTo</code> 하나뿐이며 라우트 전환과 무관하다.</p></div>\n<h2>동작 흐름</h2>\n<div class=\"card\"><ol class=\"flow\">\n<li>사용자가 다른 페이지(예: 기업 분석)에서 아래로 스크롤한다. window scrollY &gt; 0.</li>\n<li>면접 메뉴로 이동 → react-router가 클라이언트 사이드로 라우트를 교체한다(페이지 새로고침 없음).</li>\n<li><code>StandardLayout</code> 아래 <code>InterviewLayoutPage</code>와 자식 페이지가 렌더된다.</li>\n<li class=\"hot\">라우트 전환 시 scroll을 0으로 되돌리는 코드가 없어 브라우저가 기존 scrollY를 유지한다 → 새 화면이 중간부터 보인다. <span class=\"badge hot\">증상 발생</span></li>\n</ol></div>\n<h2>이슈 발생 지점</h2>\n<div class=\"card hot\"><p>확인된 사실: 라우터 설정(<code>routes.tsx</code>), 루트(<code>App.tsx</code>), 레이아웃 어디에도 라우트 변경 시 스크롤을 리셋하는 로직(<code>ScrollRestoration</code> 또는 <code>useEffect</code>+<code>window.scrollTo</code>)이 없다. SPA 라우팅은 문서 스크롤을 자동 초기화하지 않으므로 증상과 일치한다.</p>\n<p>이슈는 \"면접 화면\"만 언급하지만, 같은 구조라 다른 페이지에도 동일할 가능성이 있다. <span class=\"badge guess\">추정</span> (다른 화면은 직접 재현 확인하지 않음)</p></div>\n<h2>추가로 확인할 점</h2>\n<ul><li>면접 화면만의 문제인지, 전체 라우트 공통인지.</li><li>면접 하위 페이지 간 이동(예: select → :category)에서도 리셋이 필요한지.</li><li>브라우저 뒤로 가기 시 스크롤 복원은 유지해야 하는지.</li></ul>\n<h2>참고 파일</h2>\n<ul>\n<li><a href=\"$B/routes/routes.tsx\"><code>routes/routes.tsx</code></a> — 라우터 정의</li>\n<li><a href=\"$B/App.tsx\"><code>App.tsx</code></a> — 루트 element</li>\n<li><a href=\"$B/components/layouts/StandardLayout.tsx\"><code>components/layouts/StandardLayout.tsx</code></a> — 면접 라우트의 레이아웃</li>\n<li><a href=\"$B/pages/Interview/pages/InterviewLayoutPage.tsx\"><code>InterviewLayoutPage.tsx</code></a> — 면접 레이아웃</li>\n</ul>\n<footer>issue-explainer 스킬로 생성됨 · 작성 시점 커밋 기준.</footer>\n</main></body></html>\nEOF\nls frontend/src/routes/routes.tsx"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2535,
+        "cache_read_input_tokens": 33683,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2535
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "89db3db8-a796-4ef1-b8cf-8e4cf4546e0d",
+    "timestamp": "2026-12-17T16:17:09.524Z",
+    "request_id": "req_011Ci7bepUZ4iLs3Wf1w4QYv",
+    "wire_tool_inputs": {
+      "toolu_019jxz2Pk8uZovZqzrMVSC62": {
+        "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test; mkdir -p docs/issues; B=https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src\ncat > docs/issues/hj01-interview-scroll-not-reset.html <<EOF\n<!doctype html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>면접 화면 진입 시 스크롤이 맨 위로 리셋되지 않음</title>\n<style>\n:root{--bg:#fff;--surface:#f6f7f9;--border:#e2e5ea;--text:#1d2330;--muted:#5d6675;--accent:#2f6feb;--hot:#d1242f;--hot-soft:#fdecee;--guess:#9a6700;--guess-soft:#fff4d6;--code-bg:#f3f4f6}\n@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--surface:#171b23;--border:#2a303b;--text:#e6e9ef;--muted:#9aa3b2;--accent:#6ea8fe;--hot:#ff6b6b;--hot-soft:#3a1d22;--guess:#e3b341;--guess-soft:#3a2f12;--code-bg:#1d222b}}\nbody{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,\"Apple SD Gothic Neo\",sans-serif}\nmain{max-width:920px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}\nh1{font-size:26px}h2{font-size:19px;margin:40px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}h3{font-size:16px;margin:0 0 6px}\n.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:12px 0}.card.hot{border-color:var(--hot);background:var(--hot-soft)}\n.badge{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}.badge.hot{color:var(--hot);border:1px solid var(--hot)}.badge.guess{color:var(--guess);background:var(--guess-soft);border:1px solid var(--guess)}\ncode{font:13px ui-monospace,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}\npre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto}pre code{padding:0}\n.diagram svg{display:block;margin:0 auto;max-width:100%}.diagram text{fill:var(--text);font:13px sans-serif}.node rect{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.node.hot rect{fill:var(--hot-soft);stroke:var(--hot)}.edge{stroke:var(--muted);stroke-width:1.5;fill:none}\nol.flow li{margin:6px 0}ol.flow li.hot{color:var(--hot);font-weight:600}\nfooter{margin-top:48px;color:var(--muted);font-size:12px}\n</style></head><body><main>\n<div>이슈 번호 없음 · 작성 기준 커밋 <code>9da03b7</code></div>\n<h1>면접 화면에 들어가면 페이지가 맨 위가 아니라 중간부터 보여요</h1>\n<h2>이슈 요약</h2>\n<div class=\"card\"><p>다른 페이지에서 스크롤을 내린 상태로 <code>/interview/*</code> 화면에 진입하면 새 화면이 맨 위가 아니라 이전 스크롤 위치에서 시작한다. 기대 동작은 진입 시 항상 맨 위부터 보이는 것이다.</p></div>\n<h2>연관 모듈 지도</h2>\n<div class=\"card diagram\">\n<svg viewBox=\"0 0 760 130\" role=\"img\" aria-label=\"모듈 관계도\">\n<defs><marker id=\"a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0L10,5L0,10z\" fill=\"#888\"/></marker></defs>\n<g class=\"node\"><rect x=\"10\" y=\"40\" width=\"130\" height=\"50\" rx=\"8\"/><text x=\"75\" y=\"70\" text-anchor=\"middle\">main.tsx</text></g>\n<path class=\"edge\" d=\"M140,65L180,65\" marker-end=\"url(#a)\"/>\n<g class=\"node hot\"><rect x=\"180\" y=\"40\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"255\" y=\"70\" text-anchor=\"middle\">routes.tsx</text></g>\n<path class=\"edge\" d=\"M330,65L370,65\" marker-end=\"url(#a)\"/>\n<g class=\"node\"><rect x=\"370\" y=\"40\" width=\"130\" height=\"50\" rx=\"8\"/><text x=\"435\" y=\"70\" text-anchor=\"middle\">App.tsx</text></g>\n<path class=\"edge\" d=\"M500,65L540,65\" marker-end=\"url(#a)\"/>\n<g class=\"node\"><rect x=\"540\" y=\"10\" width=\"210\" height=\"50\" rx=\"8\"/><text x=\"645\" y=\"40\" text-anchor=\"middle\">StandardLayout</text></g>\n<path class=\"edge\" d=\"M645,60L645,80\" marker-end=\"url(#a)\"/>\n<g class=\"node\"><rect x=\"540\" y=\"80\" width=\"210\" height=\"44\" rx=\"8\"/><text x=\"645\" y=\"107\" text-anchor=\"middle\">InterviewLayoutPage → 하위 페이지</text></g>\n</svg></div>\n<h2>모듈별 동작</h2>\n<div class=\"card hot\"><h3><code>routes/routes.tsx</code> <span class=\"badge hot\">이슈 지점</span></h3>\n<p><code>createBrowserRouter</code>로 라우트를 정의한다. <code>interview</code> 경로는 <code>StandardLayout</code> 아래에서 <code>InterviewPage</code>(=InterviewLayoutPage)를 렌더하고, 자식으로 result, result-list, prepare, select, cover-letter, :category, practice가 있다. 스크롤 관련 처리는 이 파일에 없다.</p>\n<a href=\"$B/routes/routes.tsx#L110-L143\">routes.tsx:110-143</a></div>\n<div class=\"card\"><h3><code>App.tsx</code></h3>\n<p>루트 element. 로그인 확인과 SSE 연결 후 <code>&lt;Outlet/&gt;</code>과 <code>Toaster</code>만 렌더한다. <code>ScrollRestoration</code>이나 pathname 기반 scroll 로직이 없다.</p>\n<a href=\"$B/App.tsx#L52-L57\">App.tsx:52-57</a></div>\n<div class=\"card\"><h3><code>components/layouts/StandardLayout.tsx</code></h3>\n<p><code>Header</code>와 <code>&lt;main&gt;&lt;Outlet/&gt;&lt;/main&gt;</code>만 렌더. 스크롤 컨테이너가 아니므로 스크롤은 window(문서) 기준이다.</p>\n<a href=\"$B/components/layouts/StandardLayout.tsx#L5-L14\">StandardLayout.tsx:5-14</a></div>\n<div class=\"card\"><h3><code>pages/Interview/pages/InterviewLayoutPage.tsx</code></h3>\n<p><code>my-5</code> 래퍼 안에 <code>&lt;Outlet/&gt;</code>만 렌더한다. 마운트/라우트 변경 시 스크롤을 건드리지 않는다.</p>\n<a href=\"$B/pages/Interview/pages/InterviewLayoutPage.tsx#L3-L9\">InterviewLayoutPage.tsx:3-9</a></div>\n<div class=\"card\"><h3>검색 결과</h3>\n<p>frontend/src 전체에서 <code>ScrollRestoration</code>, <code>scrollTo</code>(창 대상), <code>scrollTop</code> 검색 결과: <code>pages/CoverLetter/CoverLetter.tsx:97</code>의 채팅 컨테이너 <code>scrollTo</code> 하나뿐이며 라우트 전환과 무관하다.</p></div>\n<h2>동작 흐름</h2>\n<div class=\"card\"><ol class=\"flow\">\n<li>사용자가 다른 페이지(예: 기업 분석)에서 아래로 스크롤한다. window scrollY &gt; 0.</li>\n<li>면접 메뉴로 이동 → react-router가 클라이언트 사이드로 라우트를 교체한다(페이지 새로고침 없음).</li>\n<li><code>StandardLayout</code> 아래 <code>InterviewLayoutPage</code>와 자식 페이지가 렌더된다.</li>\n<li class=\"hot\">라우트 전환 시 scroll을 0으로 되돌리는 코드가 없어 브라우저가 기존 scrollY를 유지한다 → 새 화면이 중간부터 보인다. <span class=\"badge hot\">증상 발생</span></li>\n</ol></div>\n<h2>이슈 발생 지점</h2>\n<div class=\"card hot\"><p>확인된 사실: 라우터 설정(<code>routes.tsx</code>), 루트(<code>App.tsx</code>), 레이아웃 어디에도 라우트 변경 시 스크롤을 리셋하는 로직(<code>ScrollRestoration</code> 또는 <code>useEffect</code>+<code>window.scrollTo</code>)이 없다. SPA 라우팅은 문서 스크롤을 자동 초기화하지 않으므로 증상과 일치한다.</p>\n<p>이슈는 \"면접 화면\"만 언급하지만, 같은 구조라 다른 페이지에도 동일할 가능성이 있다. <span class=\"badge guess\">추정</span> (다른 화면은 직접 재현 확인하지 않음)</p></div>\n<h2>추가로 확인할 점</h2>\n<ul><li>면접 화면만의 문제인지, 전체 라우트 공통인지.</li><li>면접 하위 페이지 간 이동(예: select → :category)에서도 리셋이 필요한지.</li><li>브라우저 뒤로 가기 시 스크롤 복원은 유지해야 하는지.</li></ul>\n<h2>참고 파일</h2>\n<ul>\n<li><a href=\"$B/routes/routes.tsx\"><code>routes/routes.tsx</code></a> — 라우터 정의</li>\n<li><a href=\"$B/App.tsx\"><code>App.tsx</code></a> — 루트 element</li>\n<li><a href=\"$B/components/layouts/StandardLayout.tsx\"><code>components/layouts/StandardLayout.tsx</code></a> — 면접 라우트의 레이아웃</li>\n<li><a href=\"$B/pages/Interview/pages/InterviewLayoutPage.tsx\"><code>InterviewLayoutPage.tsx</code></a> — 면접 레이아웃</li>\n</ul>\n<footer>issue-explainer 스킬로 생성됨 · 작성 시점 커밋 기준.</footer>\n</main></body></html>\nEOF\nls frontend/src/routes/routes.tsx"
+      }
+    }
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bepa1sCoPhT3rWxDb7",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_018yVmUA8QBEiaxMA7FHWUo1",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/runner/work/_temp/cbm/manifest.json",
+            "content": "{ \"files\": [\"frontend/src/App.tsx\", \"frontend/src/pages/Interview/pages/InterviewLayoutPage.tsx\", \"frontend/src/routes/routes.tsx\", \"frontend/src/components/layouts/StandardLayout.tsx\"] }\n"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2535,
+        "cache_read_input_tokens": 33683,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2535
+        },
+        "output_tokens": 8,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "920f5732-4f32-403c-ab57-a9213395d80d",
+    "timestamp": "2026-12-17T16:17:10.259Z",
+    "request_id": "req_011Ci7bepUZ4iLs3Wf1w4QYv",
+    "wire_tool_inputs": {
+      "toolu_018yVmUA8QBEiaxMA7FHWUo1": {
+        "file_path": "/home/runner/work/_temp/cbm/manifest.json",
+        "content": "{ \"files\": [\"frontend/src/App.tsx\", \"frontend/src/pages/Interview/pages/InterviewLayoutPage.tsx\", \"frontend/src/routes/routes.tsx\", \"frontend/src/components/layouts/StandardLayout.tsx\"] }\n"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_019jxz2Pk8uZovZqzrMVSC62",
+          "type": "tool_result",
+          "content": "frontend/src/routes/routes.tsx",
+          "is_error": false
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "b72d7963-f864-4776-9a9f-3f67fdcbc1ae",
+    "timestamp": "2026-12-17T16:17:10.570Z",
+    "tool_use_result": {
+      "stdout": "frontend/src/routes/routes.tsx",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_019jxz2Pk8uZovZqzrMVSC62",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "classifier"
+        }
+      }
+    ]
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_018yVmUA8QBEiaxMA7FHWUo1",
+          "type": "tool_result",
+          "content": "File created successfully at: /home/runner/work/_temp/cbm/manifest.json (file state is current in your context — no need to Read it back)"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "a75aaaf8-e1eb-4e02-a831-7495e57b5a1b",
+    "timestamp": "2026-12-17T16:17:10.580Z",
+    "tool_use_result": {
+      "type": "create",
+      "filePath": "/home/runner/work/_temp/cbm/manifest.json",
+      "content": "{ \"files\": [\"frontend/src/App.tsx\", \"frontend/src/pages/Interview/pages/InterviewLayoutPage.tsx\", \"frontend/src/routes/routes.tsx\", \"frontend/src/components/layouts/StandardLayout.tsx\"] }\n",
+      "structuredPatch": [],
+      "originalFile": null,
+      "userModified": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_018yVmUA8QBEiaxMA7FHWUo1",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgYuErb1eCfphhQCRW",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "설명 HTML과 `manifest.json`을 만들었습니다. 커밋, push, 이슈 댓글은 요청대로 하지 않았습니다.\n\n- **HTML:** `docs/issues/hj01-interview-scroll-not-reset.html`\n- **manifest:** `/home/runner/work/_temp/cbm/manifest.json`에 파일 4개를 관련도 순으로 넣었습니다.\n  - `frontend/src/App.tsx`\n  - `frontend/src/pages/Interview/pages/InterviewLayoutPage.tsx`\n  - `frontend/src/routes/routes.tsx`\n  - `frontend/src/components/layouts/StandardLayout.tsx`\n\n**원인:** `frontend/src` 전체를 검색했는데 라우트가 바뀔 때 창 스크롤을 맨 위로 되돌리는 코드가 없었습니다. `ScrollRestoration`도 없고, 창을 대상으로 한 `scrollTo`도 없습니다. `scrollTo`가 쓰인 곳은 `CoverLetter.tsx:97`의 채팅 컨테이너 하나뿐이고, 라우트 전환과는 무관합니다. 그래서 SPA에서 면접 화면으로 이동해도 이전 페이지의 스크롤 위치가 그대로 남습니다.\n\n**확인하지 못한 것:** 다른 화면에서도 같은 증상이 나는지는 직접 확인하지 못했습니다. 문서에는 `추정` 배지를 달았습니다. 앱을 실행해 재현한 것도 아니고, 코드를 읽어서 내린 결론입니다.\n\nmanifest의 파일 순서는 `App.tsx`가 가장 앞이고 `routes.tsx`는 세 번째입니다. 스크롤 처리를 루트에 둘지 라우터에 둘지는 정하지 않은 상태에서 정한 순서입니다."
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4505,
+        "cache_read_input_tokens": 36218,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4505
+        },
+        "output_tokens": 673,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "uuid": "3ff4b61d-59a7-4ec7-a9c3-2dc85151422c",
+    "timestamp": "2026-12-17T16:17:15.633Z",
+    "request_id": "req_011Ci7bgYoY3TWPeT8L1ZyND"
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.3,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.15,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "54c7a773-ea69-4f6f-b8a8-f4e66a4784f4",
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "written_at": "2026-12-17T16:17:15.635Z"
+  },
+  {
+    "duration_api_ms": 38347,
+    "stop_reason": "end_turn",
+    "session_id": "99fa0f5c-c856-42ad-ad0e-d4f5972b1f5e",
+    "total_cost_usd": 0.1388706,
+    "usage": {
+      "input_tokens": 14,
+      "cache_creation_input_tokens": 16512,
+      "cache_read_input_tokens": 170703,
+      "output_tokens": 5539,
+      "output_tokens_details": {
+        "thinking_tokens": 52
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 16512,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 673,
+          "cache_read_input_tokens": 36218,
+          "cache_creation_input_tokens": 4505,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4505
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1653,
+        "outputTokens": 338,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0003343,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 311,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 5539,
+        "cacheReadInputTokens": 170703,
+        "cacheCreationInputTokens": 16512,
+        "webSearchRequests": 0,
+        "costUSD": 0.1385363,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 52,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 16512,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 9,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "설명 HTML과 `manifest.json`을 만들었습니다. 커밋, push, 이슈 댓글은 요청대로 하지 않았습니다.\n\n- **HTML:** `docs/issues/hj01-interview-scroll-not-reset.html`\n- **manifest:** `/home/runner/work/_temp/cbm/manifest.json`에 파일 4개를 관련도 순으로 넣었습니다.\n  - `frontend/src/App.tsx`\n  - `frontend/src/pages/Interview/pages/InterviewLayoutPage.tsx`\n  - `frontend/src/routes/routes.tsx`\n  - `frontend/src/components/layouts/StandardLayout.tsx`\n\n**원인:** `frontend/src` 전체를 검색했는데 라우트가 바뀔 때 창 스크롤을 맨 위로 되돌리는 코드가 없었습니다. `ScrollRestoration`도 없고, 창을 대상으로 한 `scrollTo`도 없습니다. `scrollTo`가 쓰인 곳은 `CoverLetter.tsx:97`의 채팅 컨테이너 하나뿐이고, 라우트 전환과는 무관합니다. 그래서 SPA에서 면접 화면으로 이동해도 이전 페이지의 스크롤 위치가 그대로 남습니다.\n\n**확인하지 못한 것:** 다른 화면에서도 같은 증상이 나는지는 직접 확인하지 못했습니다. 문서에는 `추정` 배지를 달았습니다. 앱을 실행해 재현한 것도 아니고, 코드를 읽어서 내린 결론입니다.\n\nmanifest의 파일 순서는 `App.tsx`가 가장 앞이고 `routes.tsx`는 세 번째입니다. 스크롤 처리를 루트에 둘지 라우터에 둘지는 정하지 않은 상태에서 정한 순서입니다.",
+    "ttft_ms": 2426,
+    "type": "result",
+    "duration_ms": 37284,
+    "uuid": "1e6e8352-028a-49f7-a526-974f22a88783",
+    "ttft_stream_ms": 2195,
+    "time_to_request_ms": 361,
+    "first_content_frame_ms": 2195,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1653,
+        "outputTokens": 338,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0003343,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 311,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 14,
+        "outputTokens": 5539,
+        "cacheReadInputTokens": 170703,
+        "cacheCreationInputTokens": 16512,
+        "webSearchRequests": 0,
+        "costUSD": 0.1385363,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 52,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 16512,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "written_at": "2026-12-17T16:17:15.638Z"
+  }
+]

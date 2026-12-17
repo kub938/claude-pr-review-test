@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>면접 화면 진입 시 스크롤이 맨 위로 리셋되지 않음</title>
+<style>
+:root{--bg:#fff;--surface:#f6f7f9;--border:#e2e5ea;--text:#1d2330;--muted:#5d6675;--accent:#2f6feb;--hot:#d1242f;--hot-soft:#fdecee;--guess:#9a6700;--guess-soft:#fff4d6;--code-bg:#f3f4f6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--surface:#171b23;--border:#2a303b;--text:#e6e9ef;--muted:#9aa3b2;--accent:#6ea8fe;--hot:#ff6b6b;--hot-soft:#3a1d22;--guess:#e3b341;--guess-soft:#3a2f12;--code-bg:#1d222b}}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,"Apple SD Gothic Neo",sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 16px 64px}a{color:var(--accent)}
+h1{font-size:26px}h2{font-size:19px;margin:40px 0 12px;border-bottom:1px solid var(--border);padding-bottom:6px}h3{font-size:16px;margin:0 0 6px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:12px 0}.card.hot{border-color:var(--hot);background:var(--hot-soft)}
+.badge{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}.badge.hot{color:var(--hot);border:1px solid var(--hot)}.badge.guess{color:var(--guess);background:var(--guess-soft);border:1px solid var(--guess)}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto}pre code{padding:0}
+.diagram svg{display:block;margin:0 auto;max-width:100%}.diagram text{fill:var(--text);font:13px sans-serif}.node rect{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.node.hot rect{fill:var(--hot-soft);stroke:var(--hot)}.edge{stroke:var(--muted);stroke-width:1.5;fill:none}
+ol.flow li{margin:6px 0}ol.flow li.hot{color:var(--hot);font-weight:600}
+footer{margin-top:48px;color:var(--muted);font-size:12px}
+</style></head><body><main>
+<div>이슈 번호 없음 · 작성 기준 커밋 <code>9da03b7</code></div>
+<h1>면접 화면에 들어가면 페이지가 맨 위가 아니라 중간부터 보여요</h1>
+<h2>이슈 요약</h2>
+<div class="card"><p>다른 페이지에서 스크롤을 내린 상태로 <code>/interview/*</code> 화면에 진입하면 새 화면이 맨 위가 아니라 이전 스크롤 위치에서 시작한다. 기대 동작은 진입 시 항상 맨 위부터 보이는 것이다.</p></div>
+<h2>연관 모듈 지도</h2>
+<div class="card diagram">
+<svg viewBox="0 0 760 130" role="img" aria-label="모듈 관계도">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#888"/></marker></defs>
+<g class="node"><rect x="10" y="40" width="130" height="50" rx="8"/><text x="75" y="70" text-anchor="middle">main.tsx</text></g>
+<path class="edge" d="M140,65L180,65" marker-end="url(#a)"/>
+<g class="node hot"><rect x="180" y="40" width="150" height="50" rx="8"/><text x="255" y="70" text-anchor="middle">routes.tsx</text></g>
+<path class="edge" d="M330,65L370,65" marker-end="url(#a)"/>
+<g class="node"><rect x="370" y="40" width="130" height="50" rx="8"/><text x="435" y="70" text-anchor="middle">App.tsx</text></g>
+<path class="edge" d="M500,65L540,65" marker-end="url(#a)"/>
+<g class="node"><rect x="540" y="10" width="210" height="50" rx="8"/><text x="645" y="40" text-anchor="middle">StandardLayout</text></g>
+<path class="edge" d="M645,60L645,80" marker-end="url(#a)"/>
+<g class="node"><rect x="540" y="80" width="210" height="44" rx="8"/><text x="645" y="107" text-anchor="middle">InterviewLayoutPage → 하위 페이지</text></g>
+</svg></div>
+<h2>모듈별 동작</h2>
+<div class="card hot"><h3><code>routes/routes.tsx</code> <span class="badge hot">이슈 지점</span></h3>
+<p><code>createBrowserRouter</code>로 라우트를 정의한다. <code>interview</code> 경로는 <code>StandardLayout</code> 아래에서 <code>InterviewPage</code>(=InterviewLayoutPage)를 렌더하고, 자식으로 result, result-list, prepare, select, cover-letter, :category, practice가 있다. 스크롤 관련 처리는 이 파일에 없다.</p>
+<a href="https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src/routes/routes.tsx#L110-L143">routes.tsx:110-143</a></div>
+<div class="card"><h3><code>App.tsx</code></h3>
+<p>루트 element. 로그인 확인과 SSE 연결 후 <code>&lt;Outlet/&gt;</code>과 <code>Toaster</code>만 렌더한다. <code>ScrollRestoration</code>이나 pathname 기반 scroll 로직이 없다.</p>
+<a href="https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src/App.tsx#L52-L57">App.tsx:52-57</a></div>
+<div class="card"><h3><code>components/layouts/StandardLayout.tsx</code></h3>
+<p><code>Header</code>와 <code>&lt;main&gt;&lt;Outlet/&gt;&lt;/main&gt;</code>만 렌더. 스크롤 컨테이너가 아니므로 스크롤은 window(문서) 기준이다.</p>
+<a href="https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src/components/layouts/StandardLayout.tsx#L5-L14">StandardLayout.tsx:5-14</a></div>
+<div class="card"><h3><code>pages/Interview/pages/InterviewLayoutPage.tsx</code></h3>
+<p><code>my-5</code> 래퍼 안에 <code>&lt;Outlet/&gt;</code>만 렌더한다. 마운트/라우트 변경 시 스크롤을 건드리지 않는다.</p>
+<a href="https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src/pages/Interview/pages/InterviewLayoutPage.tsx#L3-L9">InterviewLayoutPage.tsx:3-9</a></div>
+<div class="card"><h3>검색 결과</h3>
+<p>frontend/src 전체에서 <code>ScrollRestoration</code>, <code>scrollTo</code>(창 대상), <code>scrollTop</code> 검색 결과: <code>pages/CoverLetter/CoverLetter.tsx:97</code>의 채팅 컨테이너 <code>scrollTo</code> 하나뿐이며 라우트 전환과 무관하다.</p></div>
+<h2>동작 흐름</h2>
+<div class="card"><ol class="flow">
+<li>사용자가 다른 페이지(예: 기업 분석)에서 아래로 스크롤한다. window scrollY &gt; 0.</li>
+<li>면접 메뉴로 이동 → react-router가 클라이언트 사이드로 라우트를 교체한다(페이지 새로고침 없음).</li>
+<li><code>StandardLayout</code> 아래 <code>InterviewLayoutPage</code>와 자식 페이지가 렌더된다.</li>
+<li class="hot">라우트 전환 시 scroll을 0으로 되돌리는 코드가 없어 브라우저가 기존 scrollY를 유지한다 → 새 화면이 중간부터 보인다. <span class="badge hot">증상 발생</span></li>
+</ol></div>
+<h2>이슈 발생 지점</h2>
+<div class="card hot"><p>확인된 사실: 라우터 설정(<code>routes.tsx</code>), 루트(<code>App.tsx</code>), 레이아웃 어디에도 라우트 변경 시 스크롤을 리셋하는 로직(<code>ScrollRestoration</code> 또는 <code>useEffect</code>+<code>window.scrollTo</code>)이 없다. SPA 라우팅은 문서 스크롤을 자동 초기화하지 않으므로 증상과 일치한다.</p>
+<p>이슈는 "면접 화면"만 언급하지만, 같은 구조라 다른 페이지에도 동일할 가능성이 있다. <span class="badge guess">추정</span> (다른 화면은 직접 재현 확인하지 않음)</p></div>
+<h2>추가로 확인할 점</h2>
+<ul><li>면접 화면만의 문제인지, 전체 라우트 공통인지.</li><li>면접 하위 페이지 간 이동(예: select → :category)에서도 리셋이 필요한지.</li><li>브라우저 뒤로 가기 시 스크롤 복원은 유지해야 하는지.</li></ul>
+<h2>참고 파일</h2>
+<ul>
+<li><a href="https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src/routes/routes.tsx"><code>routes/routes.tsx</code></a> — 라우터 정의</li>
+<li><a href="https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src/App.tsx"><code>App.tsx</code></a> — 루트 element</li>
+<li><a href="https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src/components/layouts/StandardLayout.tsx"><code>components/layouts/StandardLayout.tsx</code></a> — 면접 라우트의 레이아웃</li>
+<li><a href="https://github.com/kub938/hello-job/blob/9da03b70dc136509671869ae3d16ba275263e9c1/frontend/src/pages/Interview/pages/InterviewLayoutPage.tsx"><code>InterviewLayoutPage.tsx</code></a> — 면접 레이아웃</li>
+</ul>
+<footer>issue-explainer 스킬로 생성됨 · 작성 시점 커밋 기준.</footer>
+</main></body></html>
