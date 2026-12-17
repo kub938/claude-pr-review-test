@@ -1,0 +1,2070 @@
+[
+  {
+    "type": "system",
+    "subtype": "init",
+    "cwd": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "tools": [
+      "Task",
+      "Bash",
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "DesignSync",
+      "Edit",
+      "EnterWorktree",
+      "ExitWorktree",
+      "Glob",
+      "Grep",
+      "ListAgents",
+      "Monitor",
+      "NotebookEdit",
+      "PushNotification",
+      "Read",
+      "RemoteTrigger",
+      "ReportFindings",
+      "ScheduleWakeup",
+      "SendMessage",
+      "Skill",
+      "TaskStop",
+      "ToolSearch",
+      "WebFetch",
+      "WebSearch",
+      "Workflow",
+      "Write"
+    ],
+    "mcp_servers": [],
+    "model": "claude-sonnet-5-5",
+    "permissionMode": "auto",
+    "slash_commands": [
+      "issue-explainer",
+      "deep-research",
+      "design",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring",
+      "advisor",
+      "agents",
+      "auto-mode-setup",
+      "autocompact",
+      "clear",
+      "color",
+      "compact",
+      "config",
+      "output-style",
+      "context",
+      "effort",
+      "fast",
+      "focus",
+      "heapdump",
+      "init",
+      "mcp",
+      "import",
+      "model",
+      "__remote-workflow",
+      "workflow-launch-exec",
+      "reload-plugins",
+      "reload-skills",
+      "rename",
+      "ultrareview",
+      "security-review",
+      "usage",
+      "insights",
+      "recap",
+      "skill-doctor",
+      "goal",
+      "design-consent",
+      "design-revoke",
+      "list-agents",
+      "team-onboarding"
+    ],
+    "terminal_slash_commands": [
+      "doctor",
+      "color",
+      "focus",
+      "reload-plugins"
+    ],
+    "apiKeySource": "none",
+    "claude_code_version": "2.1.345",
+    "output_style": "default",
+    "agents": [
+      "claude",
+      "claude-code-guide",
+      "Explore",
+      "general-purpose",
+      "Plan",
+      "statusline-setup"
+    ],
+    "skills": [
+      "issue-explainer",
+      "deep-research",
+      "design",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "plugins": [
+      {
+        "name": "cc-plugin-agents-md",
+        "path": "builtin",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "path": "builtin",
+        "source": "cc-plugin-telemetry@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "path": "builtin",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "path": "builtin",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      },
+      {
+        "name": "cc-plugin-verbs",
+        "path": "builtin",
+        "source": "cc-plugin-verbs@builtin"
+      }
+    ],
+    "capabilities": [
+      "interrupt_receipt_v1",
+      "interrupt_cancel_queued_v1",
+      "interrupt_send_now_v1",
+      "interrupt_requeue_taken_v1",
+      "msg_lifecycle_v1",
+      "request_marker_lists_v1",
+      "ask_user_question_unanswered_v1",
+      "lifecycle_wakeup_source_v1",
+      "sdk_mcp_tools_list_changed",
+      "sdk_mcp_manifests",
+      "mcp_read_resource_v1",
+      "mcp_tool_ui_meta_v1",
+      "ui_surface_v1",
+      "mcp_call_result_not_for_model_v1",
+      "mcp_call_soft_error_result_v1",
+      "mcp_call_check_permissions_v1",
+      "voice_call_talk_line_v1",
+      "withdrawn_files_note_v2",
+      "withdrawn_tools_v1",
+      "file_attachments_keep_existing_v1",
+      "ui_pane_widget_v1",
+      "reload_plugins_refuse_if_busy_v1",
+      "get_usage_detached_v1",
+      "rewind_replaces_restart_v1",
+      "draft_activity_no_model_request_v1",
+      "lifecycle_idle_v1",
+      "comment_images_v1"
+    ],
+    "analytics_disabled": false,
+    "product_feedback_disabled": false,
+    "served_by_anthropic": true,
+    "uuid": "fa52dcd2-7e7d-41d6-b46b-b736d0efa1e9",
+    "sandbox_enabled": false,
+    "memory_paths": {
+      "auto": "/home/runner/.claude/projects/-home-runner-work-claude-pr-review-test-claude-pr-review-test/memory/"
+    },
+    "original_cwd": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+    "additional_directories": [
+      "/home/runner/work/_temp/cbm"
+    ],
+    "messaging_socket_path": "/run/user/1001/cc-socks/2385.sock",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "per_turn_effort_active": true,
+    "ultrathink_available": false,
+    "ultrathink_typed_raises": false,
+    "view_mode": "default",
+    "written_at": "2026-12-17T16:16:58.179Z"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bffJBMtwGLBACWvDNa",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01CVTXgprPSAx8H6CSJKtkuL",
+          "name": "Skill",
+          "input": {
+            "skill": "issue-explainer"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5684,
+        "cache_read_input_tokens": 15384,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5684
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "21c60a3e-49e8-456a-92ec-405fcd750ec8",
+    "timestamp": "2026-12-17T16:17:00.765Z",
+    "request_id": "req_011Ci7bffEDLm9knBVvUpLE3",
+    "wire_tool_inputs": {
+      "toolu_01CVTXgprPSAx8H6CSJKtkuL": {
+        "skill": "issue-explainer"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01CVTXgprPSAx8H6CSJKtkuL",
+          "content": "Launching skill: issue-explainer"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "2c522b53-0c0c-4291-bd2f-30acc3c34ecf",
+    "timestamp": "2026-12-17T16:17:00.773Z",
+    "tool_use_result": {
+      "success": true,
+      "commandName": "issue-explainer"
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01CVTXgprPSAx8H6CSJKtkuL",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config"
+        }
+      }
+    ]
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Base directory for this skill: /home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer\n\n# Issue Explainer\n\n이슈를 처음 보는 개발자가 이 문서 하나만 읽고 \"어떤 코드가 관련돼 있고, 지금 그 코드가 어떻게 동작하며, 이슈가 그 흐름의 어디에서 생기는지\"를 파악할 수 있게 만드는 것이 목표다. 수정 방법을 제안하는 문서가 아니라 **현재 동작을 설명하는 문서**다. 원인 추정은 해도 되지만 코드를 고치지는 않는다.\n\n## 1. 이슈 읽기\n\n- 이슈 번호가 주어지면: `gh issue view <번호> --json number,title,body,labels,comments,url`\n- 본문만 주어지면 그 텍스트를 쓰고, 번호가 없으면 파일명에 `local`을 쓴다.\n- 이슈에서 검색 단서를 뽑는다: 화면 문구, 컴포넌트·함수·변수 이름, 파일 경로, 에러 메시지, URL/라우트, 재현 단계에 나오는 사용자 동작.\n\n## 2. 연관 모듈 찾기\n\n단서로 코드베이스를 검색(Grep/Glob)하고, 찾은 지점에서 **양방향으로 추적**한다.\n\n- 위로: 이 코드를 누가 import/렌더/호출하는가 → 진입점(`index.html`, `main.tsx`, 라우터 등)까지\n- 아래로: 이 코드가 의존하는 훅, 유틸, API 호출, 스타일, 외부 라이브러리\n\n추측으로 관계를 그리지 않는다. 문서에 넣는 모든 관계는 실제로 파일을 읽어서 확인한 것이어야 한다 — 이 문서를 믿고 디버깅을 시작할 사람이 있기 때문이다. 확인하지 못한 연결은 \"추정\"으로 명시한다.\n\n범위는 이슈를 이해하는 데 필요한 만큼만. 보통 3~8개 모듈이면 충분하고, 관련 없는 파일까지 나열하면 오히려 읽는 사람이 핵심을 놓친다.\n\n## 3. 동작 이해하기\n\n모듈마다 다음을 파악한다.\n\n- **역할**: 한두 문장. 이 모듈이 없으면 무엇이 안 되는가.\n- **핵심 코드**: 이슈와 관련된 함수/컴포넌트/훅과 그 위치(`경로:라인`).\n- **동작 방식**: 입력(props, 인자, 이벤트) → 내부 처리(상태 변경, effect, 비동기 호출) → 출력(렌더 결과, 반환값, 부수효과). React라면 언제 렌더되고 어떤 상태가 언제 바뀌는지가 핵심이다.\n- **이슈와의 관계**: 이 모듈이 이슈의 증상에 어떻게 관여하는지.\n\n그 다음 모듈들을 엮어 **시나리오 하나를 시간 순서로** 따라간다. 이슈의 재현 단계가 있으면 그걸 그대로 쓴다 (예: 사용자가 입력 → onChange → setState → 리렌더 → effect는 실행되지 않음 → 목록 그대로). 증상이 발생하는 단계를 표시한다.\n\n## 4. HTML 작성\n\n`assets/template.html`을 읽고 그 구조와 스타일을 그대로 써서 채운다. 템플릿의 `{{...}}` 자리표시자와 주석 처리된 예시 블록을 실제 내용으로 바꾸고, 쓰지 않는 예시는 지운다.\n\n- 파일 하나로 완결되게 만든다: CSS는 인라인, 외부 스크립트·폰트·CDN 없음. 비공개 레포나 오프라인에서도 열려야 하기 때문이다.\n- 모듈 관계도는 인라인 SVG로 직접 그린다 (박스 + 화살표, 이슈 지점은 강조색). 모듈이 많지 않으니 좌→우 또는 위→아래 단순 배치면 된다.\n- 코드 인용은 핵심 몇 줄만(대략 15줄 이하), 원본 라인 번호와 함께. HTML 특수문자(`<`, `>`, `&`)는 반드시 이스케이프한다.\n- 코드 위치는 GitHub 링크로 건다: `https://github.com/<owner>/<repo>/blob/<commit-sha>/<path>#L<start>-L<end>`. 저장소는 `gh repo view --json nameWithOwner -q .nameWithOwner`, 커밋은 `git rev-parse HEAD`로 얻는다. 브랜치 이름 대신 SHA를 쓰는 이유는 코드가 바뀌어도 링크가 문서 작성 시점을 가리키게 하기 위해서다.\n- 문서는 한국어로 쓰고, 코드 식별자는 원문 그대로 둔다.\n- 확인한 사실과 추정을 구분한다. 추정에는 템플릿의 `추정` 배지를 붙인다.\n\n## 5. 저장\n\n- 경로: `docs/issues/<이슈번호>-<slug>.html` (slug는 이슈 제목을 영문 소문자-하이픈으로 요약, 40자 이내. 예: `docs/issues/12-search-list-not-updating.html`)\n- 같은 이슈의 파일이 이미 있으면 덮어써서 갱신한다.\n\n## 6. 이슈에 붙이기\n\n이슈 번호가 있으면 문서를 이슈에 연결해야 작업이 끝난다. 이슈를 보는 사람은 레포의 `docs/` 폴더를 뒤지지 않기 때문이다. GitHub API로는 이슈에 파일을 첨부할 수 없으므로, 레포에 올린 파일의 링크와 핵심 내용을 댓글로 남긴다.\n\n1. 문서를 커밋하고 현재 브랜치로 push한다. 링크가 열리려면 파일이 원격에 있어야 한다.\n   `git add docs/issues/<파일> && git commit -m \"docs: explain issue #<번호>\" && git push origin HEAD`\n   다른 사람의 커밋이 먼저 올라가 push가 거절되면 `git pull --rebase` 후 다시 push한다.\n2. `gh issue comment <번호> --body-file <임시파일>`로 아래 형식의 댓글을 남긴다. 링크만 있으면 클릭해야 내용을 알 수 있으니, 댓글만 읽어도 핵심이 보이도록 요약을 함께 넣는다.\n\n```markdown\n## 📄 이슈 설명 문서\n\n**[docs/issues/<파일명>](https://github.com/<owner>/<repo>/blob/<커밋 SHA>/docs/issues/<파일명>)**\n> 브라우저에서 렌더링된 화면으로 보려면 파일을 내려받아 열어 주세요 (Raw → 저장).\n\n### 이슈 발생 지점\n<한두 문장. 핵심 위치는 `경로:라인` 링크>\n\n### 연관 모듈\n| 모듈 | 역할 | 이슈 관계 |\n|---|---|---|\n| `src/App.tsx` | ... | ... |\n\n<details><summary>동작 흐름</summary>\n\n1. ...\n2. ... ⚠️ 증상 발생\n\n</details>\n```\n\n링크는 push한 커밋의 SHA로 건다. 브랜치 이름으로 걸면 나중에 파일이 바뀌거나 브랜치가 지워질 때 링크가 깨지기 때문이다.\n\n이슈 번호 없이 본문만 받았다면 이 단계는 건너뛴다. 마지막으로 사용자에게 파일 경로와 댓글 링크를 알려준다.\n"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "5fe6fc72-9229-444e-83c3-16a3902c2f60",
+    "timestamp": "2026-12-17T16:17:00.772Z",
+    "isSynthetic": true
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bffJBMtwGLBACWvDNa",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01KTMoVSQwA1e9nuHaERBz94",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/_temp/cbm/issue.md"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5684,
+        "cache_read_input_tokens": 15384,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5684
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "27d3b083-0d05-4831-a0d6-35d96ced00c5",
+    "timestamp": "2026-12-17T16:17:00.960Z",
+    "request_id": "req_011Ci7bffEDLm9knBVvUpLE3",
+    "wire_tool_inputs": {
+      "toolu_01KTMoVSQwA1e9nuHaERBz94": {
+        "file_path": "/home/runner/work/_temp/cbm/issue.md"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01KTMoVSQwA1e9nuHaERBz94",
+          "type": "tool_result",
+          "content": "1\t제목: API가 204(내용 없음)로 응답하면 화면에서 에러가 나요\n2\t\n3\t백엔드가 성공이지만 본문 없이 204 No Content로 응답하는 경우가 있어요. 이때 프론트에서 정상 처리가 안 되고 에러로 처리되거나 화면이 깨져요.\n4\t\n5\t기대 동작: 204도 정상 응답으로 처리돼야 해요.\n6\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "7686adfb-be5a-47af-a7ef-3eb594a80fd2",
+    "timestamp": "2026-12-17T16:17:00.968Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/_temp/cbm/issue.md",
+        "content": "제목: API가 204(내용 없음)로 응답하면 화면에서 에러가 나요\n\n백엔드가 성공이지만 본문 없이 204 No Content로 응답하는 경우가 있어요. 이때 프론트에서 정상 처리가 안 되고 에러로 처리되거나 화면이 깨져요.\n\n기대 동작: 204도 정상 응답으로 처리돼야 해요.\n",
+        "numLines": 6,
+        "startLine": 1,
+        "totalLines": 6
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01KTMoVSQwA1e9nuHaERBz94",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.28,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.15,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "3b3a25e2-ff31-493c-8d4b-2a69de409908",
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "written_at": "2026-12-17T16:17:01.120Z"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bfrSQff6fbhUfjMs26",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Ph5VD3dAk1PwFXPmGUwHh8",
+          "name": "Grep",
+          "input": {
+            "pattern": "axios|fetch\\(|response\\.json|\\.json\\(\\)|status",
+            "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+            "glob": "frontend/src/**/*.{ts,tsx}",
+            "output_mode": "files_with_matches",
+            "head_limit": 40
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 3122,
+        "cache_read_input_tokens": 21068,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3122
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "45646d2b-7f51-4f9e-8a92-fec81580ff3b",
+    "timestamp": "2026-12-17T16:17:03.181Z",
+    "request_id": "req_011Ci7bfrNSXCrKpsS2TskxD",
+    "wire_tool_inputs": {
+      "toolu_01Ph5VD3dAk1PwFXPmGUwHh8": {
+        "pattern": "axios|fetch\\(|response\\.json|\\.json\\(\\)|status",
+        "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test",
+        "glob": "frontend/src/**/*.{ts,tsx}",
+        "output_mode": "files_with_matches",
+        "head_limit": 40
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01Ph5VD3dAk1PwFXPmGUwHh8",
+          "type": "tool_result",
+          "content": "Found 23 files\nfrontend/src/types/errorTypes.ts\nfrontend/src/types/scheduleTypes.ts\nfrontend/src/store/scheduleStore.ts\nfrontend/src/store/userStore.ts\nfrontend/src/pages/Mypage/components/Schedule/ScheduleCard.tsx\nfrontend/src/pages/Mypage/components/Schedule/ScheduleModal.tsx\nfrontend/src/pages/Mypage/components/Schedule/ScheduleStepCard.tsx\nfrontend/src/pages/Mypage/components/ScheduleManager.tsx\nfrontend/src/pages/Mypage/components/Schedule/Calendar.tsx\nfrontend/src/pages/Interview/pages/CoverLetterQuestionPage.tsx\nfrontend/src/pages/Interview/components/CoverLetterSelectionPanel.tsx\nfrontend/src/pages/CoverLetterAnalysis/components/ReportList.tsx\nfrontend/src/pages/CoverLetter/components/QuestionStep.tsx\nfrontend/src/pages/CoverLetter/CoverLetter.tsx\nfrontend/src/pages/CorporateResearch/components/CreateCorporate.tsx\nfrontend/src/hooks/scheduleHooks.ts\nfrontend/src/hooks/coverLetterHooks.ts\nfrontend/src/components/Error/RouterErrorHandler.tsx\nfrontend/src/components/Error/ErrorPage.tsx\nfrontend/src/api/coverLetterApi.ts\nfrontend/src/api/instance.ts\nfrontend/src/api/scheduleApi.ts\nfrontend/src/api/api.ts"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "835190e1-2a24-4ac7-b9a8-935256d28f78",
+    "timestamp": "2026-12-17T16:17:03.197Z",
+    "tool_use_result": {
+      "mode": "files_with_matches",
+      "filenames": [
+        "frontend/src/types/errorTypes.ts",
+        "frontend/src/types/scheduleTypes.ts",
+        "frontend/src/store/scheduleStore.ts",
+        "frontend/src/store/userStore.ts",
+        "frontend/src/pages/Mypage/components/Schedule/ScheduleCard.tsx",
+        "frontend/src/pages/Mypage/components/Schedule/ScheduleModal.tsx",
+        "frontend/src/pages/Mypage/components/Schedule/ScheduleStepCard.tsx",
+        "frontend/src/pages/Mypage/components/ScheduleManager.tsx",
+        "frontend/src/pages/Mypage/components/Schedule/Calendar.tsx",
+        "frontend/src/pages/Interview/pages/CoverLetterQuestionPage.tsx",
+        "frontend/src/pages/Interview/components/CoverLetterSelectionPanel.tsx",
+        "frontend/src/pages/CoverLetterAnalysis/components/ReportList.tsx",
+        "frontend/src/pages/CoverLetter/components/QuestionStep.tsx",
+        "frontend/src/pages/CoverLetter/CoverLetter.tsx",
+        "frontend/src/pages/CorporateResearch/components/CreateCorporate.tsx",
+        "frontend/src/hooks/scheduleHooks.ts",
+        "frontend/src/hooks/coverLetterHooks.ts",
+        "frontend/src/components/Error/RouterErrorHandler.tsx",
+        "frontend/src/components/Error/ErrorPage.tsx",
+        "frontend/src/api/coverLetterApi.ts",
+        "frontend/src/api/instance.ts",
+        "frontend/src/api/scheduleApi.ts",
+        "frontend/src/api/api.ts"
+      ],
+      "numFiles": 23,
+      "totalFiles": 23
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01Ph5VD3dAk1PwFXPmGUwHh8",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bfrSQff6fbhUfjMs26",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01WydbJGyiLFDGB7kCXJkxdG",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer/assets/template.html"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 3122,
+        "cache_read_input_tokens": 21068,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3122
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "ca30a025-df98-4b48-8dad-6c050f4b4746",
+    "timestamp": "2026-12-17T16:17:03.515Z",
+    "request_id": "req_011Ci7bfrNSXCrKpsS2TskxD",
+    "wire_tool_inputs": {
+      "toolu_01WydbJGyiLFDGB7kCXJkxdG": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer/assets/template.html"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01WydbJGyiLFDGB7kCXJkxdG",
+          "type": "tool_result",
+          "content": "1\t<!doctype html>\n2\t<html lang=\"ko\">\n3\t<head>\n4\t<meta charset=\"utf-8\">\n5\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n6\t<title>#{{ISSUE_NUMBER}} {{ISSUE_TITLE}}</title>\n7\t<style>\n8\t  :root {\n9\t    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n10\t    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n11\t    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n12\t  }\n13\t  @media (prefers-color-scheme: dark) {\n14\t    :root {\n15\t      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n16\t      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n17\t      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n18\t    }\n19\t  }\n20\t  * { box-sizing: border-box; }\n21\t  body { margin: 0; background: var(--bg); color: var(--text);\n22\t    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n23\t  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n24\t  a { color: var(--accent); }\n25\t  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n26\t  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n27\t  h3 { font-size: 16px; margin: 0 0 6px; }\n28\t  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n29\t  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n30\t  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n31\t  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n32\t  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n33\t  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n34\t  .badge.role { color: var(--accent); background: var(--accent-soft); }\n35\t  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n36\t  dt { color: var(--muted); font-size: 13px; }\n37\t  dd { margin: 0; }\n38\t  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n39\t  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n40\t  pre code { background: none; padding: 0; display: block; }\n41\t  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n42\t  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n43\t  .diagram { overflow-x: auto; }\n44\t  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n45\t  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n46\t  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n47\t  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n48\t  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n49\t  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n50\t  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n51\t  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n52\t  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n53\t    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n54\t  ol.flow li.hot { border-left-color: var(--hot); }\n55\t  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n56\t  ul.files { padding-left: 18px; }\n57\t  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n58\t  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n59\t</style>\n60\t</head>\n61\t<body>\n62\t<main>\n63\t  <div class=\"meta\">\n64\t    <span><a href=\"{{ISSUE_URL}}\">이슈 #{{ISSUE_NUMBER}}</a></span>\n65\t    <span>작성 기준 커밋 <code>{{COMMIT_SHORT}}</code></span>\n66\t    <span>{{DATE}}</span>\n67\t  </div>\n68\t  <h1>{{ISSUE_TITLE}}</h1>\n69\t\n70\t  <h2>이슈 요약</h2>\n71\t  <div class=\"card\">\n72\t    <!-- 무엇이 문제인지 2~4문장. 기대 동작 vs 실제 동작, 재현 조건. -->\n73\t    <p>{{ISSUE_SUMMARY}}</p>\n74\t  </div>\n75\t\n76\t  <h2>연관 모듈 지도</h2>\n77\t  <div class=\"card diagram\">\n78\t    <!-- 인라인 SVG로 모듈 관계도. 이슈 지점 노드에는 class=\"node hot\".\n79\t    <svg viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"모듈 관계도\">\n80\t      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n81\t        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n82\t      <g class=\"node\"><rect x=\"20\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"95\" y=\"100\" text-anchor=\"middle\">main.tsx</text></g>\n83\t      <path class=\"edge\" d=\"M170,95 L270,95\" marker-end=\"url(#arrow)\"/>\n84\t      <text class=\"edge-label\" x=\"220\" y=\"88\" text-anchor=\"middle\">render</text>\n85\t      <g class=\"node hot\"><rect x=\"270\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"345\" y=\"100\" text-anchor=\"middle\">App.tsx</text></g>\n86\t    </svg>\n87\t    -->\n88\t  </div>\n89\t\n90\t  <h2>모듈별 동작</h2>\n91\t  <!-- 모듈마다 카드 하나. 이슈 핵심 모듈은 class=\"card hot\".\n92\t  <div class=\"card hot\">\n93\t    <h3><code>src/App.tsx</code> <span class=\"badge role\">컴포넌트</span> <span class=\"badge hot\">이슈 지점</span></h3>\n94\t    <dl>\n95\t      <dt>역할</dt><dd>...</dd>\n96\t      <dt>입력</dt><dd>props / 이벤트 / 인자</dd>\n97\t      <dt>동작</dt><dd>상태 변경, effect, 비동기 호출 등 내부 처리</dd>\n98\t      <dt>출력</dt><dd>렌더 결과 / 반환값 / 부수효과</dd>\n99\t      <dt>이슈 관계</dt><dd>... <span class=\"badge guess\">추정</span></dd>\n100\t    </dl>\n101\t    <pre><code><span class=\"ln\">14</span>useEffect(() =&gt; {\n102\t<span class=\"hl\"><span class=\"ln\">15</span>  fetch(url)</span>\n103\t<span class=\"ln\">16</span>}, [])</code></pre>\n104\t    <a href=\"https://github.com/OWNER/REPO/blob/SHA/src/App.tsx#L14-L16\">src/App.tsx:14-16</a>\n105\t  </div>\n106\t  -->\n107\t\n108\t  <h2>동작 흐름</h2>\n109\t  <div class=\"card\">\n110\t    <!-- 이슈 재현 시나리오를 시간 순서로. 증상이 발생하는 단계는 class=\"hot\".\n111\t    <ol class=\"flow\">\n112\t      <li>사용자가 입력창에 글자를 입력한다 → <code>onChange</code></li>\n113\t      <li class=\"hot\">... 여기서 기대와 다르게 동작 <span class=\"badge hot\">증상 발생</span></li>\n114\t    </ol>\n115\t    -->\n116\t  </div>\n117\t\n118\t  <h2>이슈 발생 지점</h2>\n119\t  <div class=\"card hot\">\n120\t    <!-- 흐름 중 어디서, 왜 증상이 생기는지. 확인된 사실과 추정을 구분. 수정안은 쓰지 않는다. -->\n121\t    <p>{{ROOT_CAUSE}}</p>\n122\t  </div>\n123\t\n124\t  <h2>추가로 확인할 점</h2>\n125\t  <!-- 코드만으로 확인하지 못한 것, 재현 환경 의존 요소, 열린 질문. 없으면 섹션 삭제. -->\n126\t  <ul>\n127\t    <li>{{OPEN_QUESTION}}</li>\n128\t  </ul>\n129\t\n130\t  <h2>참고 파일</h2>\n131\t  <ul class=\"files\">\n132\t    <li><a href=\"{{FILE_URL}}\"><code>{{FILE_PATH}}</code></a> — {{FILE_NOTE}}</li>\n133\t  </ul>\n134\t\n135\t  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n136\t</main>\n137\t</body>\n138\t</html>\n139\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "7236e360-5383-4db2-bc4b-482c729d9611",
+    "timestamp": "2026-12-17T16:17:03.523Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/.claude/skills/issue-explainer/assets/template.html",
+        "content": "<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>#{{ISSUE_NUMBER}} {{ISSUE_TITLE}}</title>\n<style>\n  :root {\n    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;\n    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;\n    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;\n      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;\n      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;\n    }\n  }\n  * { box-sizing: border-box; }\n  body { margin: 0; background: var(--bg); color: var(--text);\n    font: 15px/1.65 -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Pretendard\", \"Segoe UI\", sans-serif; }\n  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }\n  a { color: var(--accent); }\n  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }\n  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }\n  h3 { font-size: 16px; margin: 0 0 6px; }\n  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }\n  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }\n  .card.hot { border-color: var(--hot); background: var(--hot-soft); }\n  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }\n  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }\n  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }\n  .badge.role { color: var(--accent); background: var(--accent-soft); }\n  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }\n  dt { color: var(--muted); font-size: 13px; }\n  dd { margin: 0; }\n  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }\n  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }\n  pre code { background: none; padding: 0; display: block; }\n  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }\n  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }\n  .diagram { overflow-x: auto; }\n  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }\n  .diagram svg text { fill: var(--text); font: 13px -apple-system, \"Apple SD Gothic Neo\", sans-serif; }\n  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }\n  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }\n  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }\n  .diagram .edge-label { fill: var(--muted); font-size: 11px; }\n  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }\n  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }\n  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;\n    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }\n  ol.flow li.hot { border-left-color: var(--hot); }\n  ol.flow li.hot::before { background: var(--hot); color: #fff; }\n  ul.files { padding-left: 18px; }\n  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }\n  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\">\n    <span><a href=\"{{ISSUE_URL}}\">이슈 #{{ISSUE_NUMBER}}</a></span>\n    <span>작성 기준 커밋 <code>{{COMMIT_SHORT}}</code></span>\n    <span>{{DATE}}</span>\n  </div>\n  <h1>{{ISSUE_TITLE}}</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\">\n    <!-- 무엇이 문제인지 2~4문장. 기대 동작 vs 실제 동작, 재현 조건. -->\n    <p>{{ISSUE_SUMMARY}}</p>\n  </div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <!-- 인라인 SVG로 모듈 관계도. 이슈 지점 노드에는 class=\"node hot\".\n    <svg viewBox=\"0 0 720 200\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\">\n        <path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"20\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"95\" y=\"100\" text-anchor=\"middle\">main.tsx</text></g>\n      <path class=\"edge\" d=\"M170,95 L270,95\" marker-end=\"url(#arrow)\"/>\n      <text class=\"edge-label\" x=\"220\" y=\"88\" text-anchor=\"middle\">render</text>\n      <g class=\"node hot\"><rect x=\"270\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"345\" y=\"100\" text-anchor=\"middle\">App.tsx</text></g>\n    </svg>\n    -->\n  </div>\n\n  <h2>모듈별 동작</h2>\n  <!-- 모듈마다 카드 하나. 이슈 핵심 모듈은 class=\"card hot\".\n  <div class=\"card hot\">\n    <h3><code>src/App.tsx</code> <span class=\"badge role\">컴포넌트</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>...</dd>\n      <dt>입력</dt><dd>props / 이벤트 / 인자</dd>\n      <dt>동작</dt><dd>상태 변경, effect, 비동기 호출 등 내부 처리</dd>\n      <dt>출력</dt><dd>렌더 결과 / 반환값 / 부수효과</dd>\n      <dt>이슈 관계</dt><dd>... <span class=\"badge guess\">추정</span></dd>\n    </dl>\n    <pre><code><span class=\"ln\">14</span>useEffect(() =&gt; {\n<span class=\"hl\"><span class=\"ln\">15</span>  fetch(url)</span>\n<span class=\"ln\">16</span>}, [])</code></pre>\n    <a href=\"https://github.com/OWNER/REPO/blob/SHA/src/App.tsx#L14-L16\">src/App.tsx:14-16</a>\n  </div>\n  -->\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <!-- 이슈 재현 시나리오를 시간 순서로. 증상이 발생하는 단계는 class=\"hot\".\n    <ol class=\"flow\">\n      <li>사용자가 입력창에 글자를 입력한다 → <code>onChange</code></li>\n      <li class=\"hot\">... 여기서 기대와 다르게 동작 <span class=\"badge hot\">증상 발생</span></li>\n    </ol>\n    -->\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <!-- 흐름 중 어디서, 왜 증상이 생기는지. 확인된 사실과 추정을 구분. 수정안은 쓰지 않는다. -->\n    <p>{{ROOT_CAUSE}}</p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <!-- 코드만으로 확인하지 못한 것, 재현 환경 의존 요소, 열린 질문. 없으면 섹션 삭제. -->\n  <ul>\n    <li>{{OPEN_QUESTION}}</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul class=\"files\">\n    <li><a href=\"{{FILE_URL}}\"><code>{{FILE_PATH}}</code></a> — {{FILE_NOTE}}</li>\n  </ul>\n\n  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>\n",
+        "numLines": 139,
+        "startLine": 1,
+        "totalLines": 139
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01WydbJGyiLFDGB7kCXJkxdG",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bg2fZf93YswDkCDxqf",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01VtCcHAzbJLz8LnqpJbUW8b",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/instance.ts"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4832,
+        "cache_read_input_tokens": 24190,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4832
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "c1815c05-2db2-4f69-8552-2bff98c37c5b",
+    "timestamp": "2026-12-17T16:17:04.818Z",
+    "request_id": "req_011Ci7bg2c5xkrDuJ6BiW7b8",
+    "wire_tool_inputs": {
+      "toolu_01VtCcHAzbJLz8LnqpJbUW8b": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/instance.ts"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01VtCcHAzbJLz8LnqpJbUW8b",
+          "type": "tool_result",
+          "content": "1\timport axios from \"axios\";\n2\timport { useAuthStore } from \"../store/userStore\";\n3\t\n4\t// 인증 없이 사용하는 API (즉, 쿠키 없이 사용하는 API)\n5\texport const plainApi = axios.create({\n6\t  baseURL: import.meta.env.BASE_URL,\n7\t  headers: {\n8\t    \"Content-Type\": \"application/json\",\n9\t  },\n10\t});\n11\t\n12\t// 인증이 필요한 API (즉, 쿠키가 필요한 API)\n13\texport const authApi = axios.create({\n14\t  baseURL: import.meta.env.BASE_URL,\n15\t  headers: {\n16\t    \"Content-Type\": \"application/json\",\n17\t  },\n18\t  withCredentials: true,\n19\t});\n20\t\n21\tconst invalidRefreshToken = () => {\n22\t  const { setIsLoggedIn, setIsLoginAlert } = useAuthStore.getState();\n23\t  setIsLoggedIn(false);\n24\t  setIsLoginAlert(true);\n25\t};\n26\t\n27\tplainApi.interceptors.response.use(\n28\t  (response) => response,\n29\t  (error) => {\n30\t    const requestInfo = {\n31\t      url: error.config?.url,\n32\t      method: error.config?.method,\n33\t      headers: error.config?.headers,\n34\t      data: error.config?.data,\n35\t      params: error.config?.params,\n36\t    };\n37\t\n38\t    if (error.response) {\n39\t      const errorStatus = error.response.status;\n40\t      const errorData = error.response.data;\n41\t      const requestUrl = error.config.url;\n42\t\n43\t      // 응답 정보\n44\t      const errorResponse = {\n45\t        requestUrl: requestUrl,\n46\t        status: errorStatus,\n47\t        statusText: error.response.statusText,\n48\t        data: errorData,\n49\t        headers: error.response.headers,\n50\t      };\n51\t\n52\t      switch (errorStatus) {\n53\t        case 400:\n54\t          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n55\t          break;\n56\t        case 401:\n57\t          console.error(\n58\t            `${errorStatus} Unauthorized: 인증 오류 - 인증 과정이 필요한 API를 사용하면 안되는 인스턴스입니다.`,\n59\t            errorResponse\n60\t          );\n61\t          alert(\n62\t            \"쿠키를 포함하지 않는 요청을 보내는 인스턴스 입니다. 로직을 확인하세요.\"\n63\t          );\n64\t          window.location.replace(\"/\");\n65\t          break;\n66\t        case 403:\n67\t          console.error(\n68\t            `${errorStatus} Forbidden: 권한 오류 - 인증 과정이 필요한 API를 사용하면 안되는 인스턴스입니다.`,\n69\t            errorResponse\n70\t          );\n71\t          break;\n72\t        case 404:\n73\t          console.error(\n74\t            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n75\t            errorResponse\n76\t          );\n77\t          break;\n78\t        case 413:\n79\t          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n80\t          break;\n81\t        case 422:\n82\t          console.error(\n83\t            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n84\t            errorResponse\n85\t          );\n86\t          break;\n87\t      }\n88\t    } else if (error.request) {\n89\t      console.error(\"네트워크 에러:\", error.request);\n90\t      console.error(\"요청 정보:\", requestInfo);\n91\t    } else {\n92\t      console.error(\"클라이언트 에러\", error.message);\n93\t      console.error(\"요청 정보:\", requestInfo);\n94\t    }\n95\t\n96\t    return Promise.reject(error);\n97\t  }\n98\t);\n99\t\n100\tauthApi.interceptors.response.use(\n101\t  (response) => response,\n102\t  //에러 핸들링 콜백 함수임임\n103\t  async (error) => {\n104\t    const requestInfo = {\n105\t      url: error.config?.url,\n106\t      method: error.config?.method,\n107\t      headers: error.config?.headers,\n108\t      data: error.config?.data,\n109\t      params: error.config?.params,\n110\t    };\n111\t\n112\t    if (error.response) {\n113\t      const errorStatus = error.response.status;\n114\t      const errorData = error.response.data;\n115\t      const requestUrl = error.config.url;\n116\t\n117\t      // 응답 정보\n118\t      const errorResponse = {\n119\t        requestUrl: requestUrl,\n120\t        status: errorStatus,\n121\t        statusText: error.response.statusText,\n122\t        data: errorData,\n123\t        headers: error.response.headers,\n124\t      };\n125\t\n126\t      // 401 응답 처리 (access token 만료 - 재발급 요청)\n127\t      const originalRequest = error.config;\n128\t      if (\n129\t        errorStatus === 401 &&\n130\t        !originalRequest._retry &&\n131\t        !originalRequest.url.includes(\"/api/v1/auth/refresh\")\n132\t      ) {\n133\t        originalRequest._retry = true;\n134\t        console.error(\n135\t          `${errorStatus} Unauthorized: 인증 오류 - access token 만료 - 재발급 요청`,\n136\t          errorResponse\n137\t        );\n138\t\n139\t        try {\n140\t          await authApi.post(\"/api/v1/auth/refresh\");\n141\t          return authApi(originalRequest);\n142\t        } catch (refreshError) {\n143\t          console.error(\"토큰 재발급 실패, 로그인 상태 변화\");\n144\t\n145\t          // 로그인 페이지 리다이렉트 대신 알림 표시\n146\t          invalidRefreshToken();\n147\t\n148\t          return Promise.reject(refreshError);\n149\t        }\n150\t      }\n151\t\n152\t      switch (errorStatus) {\n153\t        case 400:\n154\t          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n155\t          break;\n156\t        case 401:\n157\t          console.error(\n158\t            `${errorStatus} Unauthorized: 인증 오류`,\n159\t            errorResponse\n160\t          );\n161\t\n162\t          // 로그인 페이지 리다이렉트 대신 알림 표시\n163\t          invalidRefreshToken();\n164\t          break;\n165\t        case 403:\n166\t          console.error(\n167\t            `${errorStatus} Forbidden: 권한 오류. 인증 되었지만 권한 없음.`,\n168\t            errorResponse\n169\t          );\n170\t          break;\n171\t        case 404:\n172\t          console.error(\n173\t            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n174\t            errorResponse\n175\t          );\n176\t          break;\n177\t        case 413:\n178\t          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n179\t          break;\n180\t        case 422:\n181\t          console.error(\n182\t            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n183\t            errorResponse\n184\t          );\n185\t          break;\n186\t      }\n187\t    } else if (error.request) {\n188\t      console.error(\"네트워크 에러:\", error.request);\n189\t      console.error(\"요청 정보:\", requestInfo);\n190\t    } else {\n191\t      console.error(\"클라이언트 에러\", error.message);\n192\t      console.error(\"요청 정보:\", requestInfo);\n193\t    }\n194\t\n195\t    return Promise.reject(error);\n196\t  }\n197\t);\n198\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "82e761b2-2a59-46b4-b03c-518ed5d23e64",
+    "timestamp": "2026-12-17T16:17:04.825Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/instance.ts",
+        "content": "import axios from \"axios\";\nimport { useAuthStore } from \"../store/userStore\";\n\n// 인증 없이 사용하는 API (즉, 쿠키 없이 사용하는 API)\nexport const plainApi = axios.create({\n  baseURL: import.meta.env.BASE_URL,\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n});\n\n// 인증이 필요한 API (즉, 쿠키가 필요한 API)\nexport const authApi = axios.create({\n  baseURL: import.meta.env.BASE_URL,\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  withCredentials: true,\n});\n\nconst invalidRefreshToken = () => {\n  const { setIsLoggedIn, setIsLoginAlert } = useAuthStore.getState();\n  setIsLoggedIn(false);\n  setIsLoginAlert(true);\n};\n\nplainApi.interceptors.response.use(\n  (response) => response,\n  (error) => {\n    const requestInfo = {\n      url: error.config?.url,\n      method: error.config?.method,\n      headers: error.config?.headers,\n      data: error.config?.data,\n      params: error.config?.params,\n    };\n\n    if (error.response) {\n      const errorStatus = error.response.status;\n      const errorData = error.response.data;\n      const requestUrl = error.config.url;\n\n      // 응답 정보\n      const errorResponse = {\n        requestUrl: requestUrl,\n        status: errorStatus,\n        statusText: error.response.statusText,\n        data: errorData,\n        headers: error.response.headers,\n      };\n\n      switch (errorStatus) {\n        case 400:\n          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n          break;\n        case 401:\n          console.error(\n            `${errorStatus} Unauthorized: 인증 오류 - 인증 과정이 필요한 API를 사용하면 안되는 인스턴스입니다.`,\n            errorResponse\n          );\n          alert(\n            \"쿠키를 포함하지 않는 요청을 보내는 인스턴스 입니다. 로직을 확인하세요.\"\n          );\n          window.location.replace(\"/\");\n          break;\n        case 403:\n          console.error(\n            `${errorStatus} Forbidden: 권한 오류 - 인증 과정이 필요한 API를 사용하면 안되는 인스턴스입니다.`,\n            errorResponse\n          );\n          break;\n        case 404:\n          console.error(\n            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n            errorResponse\n          );\n          break;\n        case 413:\n          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n          break;\n        case 422:\n          console.error(\n            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n            errorResponse\n          );\n          break;\n      }\n    } else if (error.request) {\n      console.error(\"네트워크 에러:\", error.request);\n      console.error(\"요청 정보:\", requestInfo);\n    } else {\n      console.error(\"클라이언트 에러\", error.message);\n      console.error(\"요청 정보:\", requestInfo);\n    }\n\n    return Promise.reject(error);\n  }\n);\n\nauthApi.interceptors.response.use(\n  (response) => response,\n  //에러 핸들링 콜백 함수임임\n  async (error) => {\n    const requestInfo = {\n      url: error.config?.url,\n      method: error.config?.method,\n      headers: error.config?.headers,\n      data: error.config?.data,\n      params: error.config?.params,\n    };\n\n    if (error.response) {\n      const errorStatus = error.response.status;\n      const errorData = error.response.data;\n      const requestUrl = error.config.url;\n\n      // 응답 정보\n      const errorResponse = {\n        requestUrl: requestUrl,\n        status: errorStatus,\n        statusText: error.response.statusText,\n        data: errorData,\n        headers: error.response.headers,\n      };\n\n      // 401 응답 처리 (access token 만료 - 재발급 요청)\n      const originalRequest = error.config;\n      if (\n        errorStatus === 401 &&\n        !originalRequest._retry &&\n        !originalRequest.url.includes(\"/api/v1/auth/refresh\")\n      ) {\n        originalRequest._retry = true;\n        console.error(\n          `${errorStatus} Unauthorized: 인증 오류 - access token 만료 - 재발급 요청`,\n          errorResponse\n        );\n\n        try {\n          await authApi.post(\"/api/v1/auth/refresh\");\n          return authApi(originalRequest);\n        } catch (refreshError) {\n          console.error(\"토큰 재발급 실패, 로그인 상태 변화\");\n\n          // 로그인 페이지 리다이렉트 대신 알림 표시\n          invalidRefreshToken();\n\n          return Promise.reject(refreshError);\n        }\n      }\n\n      switch (errorStatus) {\n        case 400:\n          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n          break;\n        case 401:\n          console.error(\n            `${errorStatus} Unauthorized: 인증 오류`,\n            errorResponse\n          );\n\n          // 로그인 페이지 리다이렉트 대신 알림 표시\n          invalidRefreshToken();\n          break;\n        case 403:\n          console.error(\n            `${errorStatus} Forbidden: 권한 오류. 인증 되었지만 권한 없음.`,\n            errorResponse\n          );\n          break;\n        case 404:\n          console.error(\n            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n            errorResponse\n          );\n          break;\n        case 413:\n          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n          break;\n        case 422:\n          console.error(\n            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n            errorResponse\n          );\n          break;\n      }\n    } else if (error.request) {\n      console.error(\"네트워크 에러:\", error.request);\n      console.error(\"요청 정보:\", requestInfo);\n    } else {\n      console.error(\"클라이언트 에러\", error.message);\n      console.error(\"요청 정보:\", requestInfo);\n    }\n\n    return Promise.reject(error);\n  }\n);\n",
+        "numLines": 198,
+        "startLine": 1,
+        "totalLines": 198
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01VtCcHAzbJLz8LnqpJbUW8b",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bg2fZf93YswDkCDxqf",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01BR6iuPiCESjmXFeWYN7ZQG",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/api.ts"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4832,
+        "cache_read_input_tokens": 24190,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4832
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "d35ed3a5-fff6-4b9e-80a6-be524b4a8dc3",
+    "timestamp": "2026-12-17T16:17:05.136Z",
+    "request_id": "req_011Ci7bg2c5xkrDuJ6BiW7b8",
+    "wire_tool_inputs": {
+      "toolu_01BR6iuPiCESjmXFeWYN7ZQG": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/api.ts"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01BR6iuPiCESjmXFeWYN7ZQG",
+          "type": "tool_result",
+          "content": "1\timport axios from \"axios\";\n2\t\n3\tconst baseURL = import.meta.env.DEV ? \"\" : \"https://k12b105.p.ssafy.io\";\n4\t\n5\texport const api = axios.create({\n6\t  baseURL,\n7\t  headers: {\n8\t    \"Content-Type\": \"application/json\",\n9\t  },\n10\t  withCredentials: true,\n11\t});\n12\t\n13\tapi.interceptors.response.use(\n14\t  (response) => response,\n15\t  (error) => {\n16\t    const requestInfo = {\n17\t      url: error.config?.url,\n18\t      method: error.config?.method,\n19\t      headers: error.config?.headers,\n20\t      data: error.config?.data,\n21\t      params: error.config?.params,\n22\t    };\n23\t\n24\t    if (error.response) {\n25\t      const errorStatus = error.response.status;\n26\t      const errorData = error.response.data;\n27\t      const requestUrl = error.config.url;\n28\t\n29\t      // 응답 정보\n30\t      const errorResponse = {\n31\t        requestUrl: requestUrl,\n32\t        status: errorStatus,\n33\t        statusText: error.response.statusText,\n34\t        data: errorData,\n35\t        headers: error.response.headers,\n36\t      };\n37\t\n38\t      switch (errorStatus) {\n39\t        case 400:\n40\t          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n41\t          break;\n42\t        case 401:\n43\t          console.error(\n44\t            `${errorStatus} Unauthorized: 인증 오류`,\n45\t            errorResponse\n46\t          );\n47\t          alert(\"인증이 만료되었습니다\");\n48\t          window.location.replace(\"/login\");\n49\t          break;\n50\t        case 403:\n51\t          console.error(`${errorStatus} Forbidden: 권한 오류`, errorResponse);\n52\t          break;\n53\t        case 404:\n54\t          console.error(\n55\t            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n56\t            errorResponse\n57\t          );\n58\t          break;\n59\t        case 413:\n60\t          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n61\t          break;\n62\t        case 422:\n63\t          console.error(\n64\t            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n65\t            errorResponse\n66\t          );\n67\t          break;\n68\t      }\n69\t    } else if (error.request) {\n70\t      console.error(\"네트워크 에러:\", error.request);\n71\t      console.error(\"요청 정보:\", requestInfo);\n72\t    } else {\n73\t      console.error(\"클라이언트 에러\", error.message);\n74\t      console.error(\"요청 정보:\", requestInfo);\n75\t    }\n76\t\n77\t    return Promise.reject(error);\n78\t  }\n79\t);\n80\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "afb19647-0070-4d12-973f-b222ab4c4631",
+    "timestamp": "2026-12-17T16:17:05.141Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/api.ts",
+        "content": "import axios from \"axios\";\n\nconst baseURL = import.meta.env.DEV ? \"\" : \"https://k12b105.p.ssafy.io\";\n\nexport const api = axios.create({\n  baseURL,\n  headers: {\n    \"Content-Type\": \"application/json\",\n  },\n  withCredentials: true,\n});\n\napi.interceptors.response.use(\n  (response) => response,\n  (error) => {\n    const requestInfo = {\n      url: error.config?.url,\n      method: error.config?.method,\n      headers: error.config?.headers,\n      data: error.config?.data,\n      params: error.config?.params,\n    };\n\n    if (error.response) {\n      const errorStatus = error.response.status;\n      const errorData = error.response.data;\n      const requestUrl = error.config.url;\n\n      // 응답 정보\n      const errorResponse = {\n        requestUrl: requestUrl,\n        status: errorStatus,\n        statusText: error.response.statusText,\n        data: errorData,\n        headers: error.response.headers,\n      };\n\n      switch (errorStatus) {\n        case 400:\n          console.error(`${errorStatus} 오류 입니다`, errorResponse);\n          break;\n        case 401:\n          console.error(\n            `${errorStatus} Unauthorized: 인증 오류`,\n            errorResponse\n          );\n          alert(\"인증이 만료되었습니다\");\n          window.location.replace(\"/login\");\n          break;\n        case 403:\n          console.error(`${errorStatus} Forbidden: 권한 오류`, errorResponse);\n          break;\n        case 404:\n          console.error(\n            `${errorStatus} Not Found: 요청한 리소스가 서버에 없음`,\n            errorResponse\n          );\n          break;\n        case 413:\n          console.error(`${errorStatus} 파일크기가 너무 커요`, errorResponse);\n          break;\n        case 422:\n          console.error(\n            `${errorStatus} Unprocessable Entity: 요청은 유효하나 처리 실패`,\n            errorResponse\n          );\n          break;\n      }\n    } else if (error.request) {\n      console.error(\"네트워크 에러:\", error.request);\n      console.error(\"요청 정보:\", requestInfo);\n    } else {\n      console.error(\"클라이언트 에러\", error.message);\n      console.error(\"요청 정보:\", requestInfo);\n    }\n\n    return Promise.reject(error);\n  }\n);\n",
+        "numLines": 80,
+        "startLine": 1,
+        "totalLines": 80
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01BR6iuPiCESjmXFeWYN7ZQG",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bg2fZf93YswDkCDxqf",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01DNFPMP4pcfjdb4VigbdDwN",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/scheduleApi.ts"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4832,
+        "cache_read_input_tokens": 24190,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4832
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "a0d9adf8-c1b7-44dd-a94a-af34c3718c64",
+    "timestamp": "2026-12-17T16:17:05.469Z",
+    "request_id": "req_011Ci7bg2c5xkrDuJ6BiW7b8",
+    "wire_tool_inputs": {
+      "toolu_01DNFPMP4pcfjdb4VigbdDwN": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/scheduleApi.ts"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01DNFPMP4pcfjdb4VigbdDwN",
+          "type": "tool_result",
+          "content": "1\timport { authApi } from \"./instance\";\n2\timport {\n3\t  postScheduleRequest,\n4\t  postScheduleResponse,\n5\t  getScheduleResponse,\n6\t  getSchedulesResponse,\n7\t  getScheduleCoverLettersResponse,\n8\t} from \"@/types/scheduleApiTypes\";\n9\t\n10\texport const scheduleApi = {\n11\t  postSchedule: (scheduleFormData: postScheduleRequest) => {\n12\t    return authApi.post<postScheduleResponse>(\n13\t      \"/api/v1/schedule\",\n14\t      scheduleFormData\n15\t    );\n16\t  },\n17\t  getSchedule: (scheduleId: number) => {\n18\t    return authApi.get<getScheduleResponse>(`/api/v1/schedule/${scheduleId}`);\n19\t  },\n20\t  getSchedules: () => {\n21\t    return authApi.get<getSchedulesResponse[]>(`/api/v1/schedule`);\n22\t  },\n23\t  putSchedule: (scheduleFormData: postScheduleRequest, scheduleId: number) => {\n24\t    return authApi.put<postScheduleResponse>(\n25\t      `/api/v1/schedule/${scheduleId}`,\n26\t      scheduleFormData\n27\t    );\n28\t  },\n29\t  deleteSchedule: (scheduleId: number) => {\n30\t    return authApi.delete(`/api/v1/schedule/${scheduleId}`);\n31\t  },\n32\t  patchScheduleStatus: (scheduleId: number, scheduleStatusName: string) => {\n33\t    return authApi.patch(`/api/v1/schedule/${scheduleId}/status`, {\n34\t      scheduleStatusName,\n35\t    });\n36\t  },\n37\t  getScheduleCoverLetters: () => {\n38\t    return authApi.get<getScheduleCoverLettersResponse[]>(\n39\t      `/api/v1/schedule/cover-letter`\n40\t    );\n41\t  },\n42\t};\n43\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "f4d44517-f5fe-47a2-a4ab-560f88426d7c",
+    "timestamp": "2026-12-17T16:17:05.475Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/api/scheduleApi.ts",
+        "content": "import { authApi } from \"./instance\";\nimport {\n  postScheduleRequest,\n  postScheduleResponse,\n  getScheduleResponse,\n  getSchedulesResponse,\n  getScheduleCoverLettersResponse,\n} from \"@/types/scheduleApiTypes\";\n\nexport const scheduleApi = {\n  postSchedule: (scheduleFormData: postScheduleRequest) => {\n    return authApi.post<postScheduleResponse>(\n      \"/api/v1/schedule\",\n      scheduleFormData\n    );\n  },\n  getSchedule: (scheduleId: number) => {\n    return authApi.get<getScheduleResponse>(`/api/v1/schedule/${scheduleId}`);\n  },\n  getSchedules: () => {\n    return authApi.get<getSchedulesResponse[]>(`/api/v1/schedule`);\n  },\n  putSchedule: (scheduleFormData: postScheduleRequest, scheduleId: number) => {\n    return authApi.put<postScheduleResponse>(\n      `/api/v1/schedule/${scheduleId}`,\n      scheduleFormData\n    );\n  },\n  deleteSchedule: (scheduleId: number) => {\n    return authApi.delete(`/api/v1/schedule/${scheduleId}`);\n  },\n  patchScheduleStatus: (scheduleId: number, scheduleStatusName: string) => {\n    return authApi.patch(`/api/v1/schedule/${scheduleId}/status`, {\n      scheduleStatusName,\n    });\n  },\n  getScheduleCoverLetters: () => {\n    return authApi.get<getScheduleCoverLettersResponse[]>(\n      `/api/v1/schedule/cover-letter`\n    );\n  },\n};\n",
+        "numLines": 43,
+        "startLine": 1,
+        "totalLines": 43
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01DNFPMP4pcfjdb4VigbdDwN",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 50,
+    "estimated_tokens_delta": 50,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "21b5d524-2576-4d9f-81f1-3c601ad6dd49"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 191,
+    "estimated_tokens_delta": 141,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "592cc7c1-5d58-43f4-908e-0739275fdb48"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgB2MbDoxALx5SwQZz",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS8gUKEAgkGAI4AUIIdGhpbmtpbmcSDOvjtUjXUDM5euk7IxoMBkGUSMSWz0cRUXaLIjAIeTubG14TnlIHa+xZ/wNIGZHaF+HglWy3ua9V1mOiBdgBtMSdkQmIB/lAfsKOHBkqjwXL8mLv1M3AIjFrXpF+Ry3Qr/CuV1xQgeFkpnYajiXbOFXXqqg/yZCAJzf01UkY/V1LxylxOf+aZlpXRfrDs72JdHe5e+ffokRDxCQglafZMq6moVQmamrvTzELtba+ZddeoLolxH1LtsySFqt4+VIyMH4VfaigYYuyQ9QV+aosME5O1mlNgJrSCaTJ+5dpy2FckiReKwLp5Q5jhZ7nyuD6VxHd+Zxrut4uCV9MsBDW2QuL6+R9CPhpEqcFOo5MgoBX2bA+XCl8ZDtjioADrjFR221+PnSLdjZ9WfXCODrBdP7AXzv6XJAxBVEC9dJX8R3dt4scCQRf14Hhlau7ydt5j5Q2rBps8Lg+v15UUQZtUKurP8i6YCZDVe/Bxl1MPkCt668yozYnAvp8E3cURc+TXhemWrokA/b0pL8yIcoCl7LFfq2eKvC5jv2rEeOuCv6mWM7snw67ir42wnGCYwtDCXsiq4UbBMa/cuHJMOWaYtB6KjzIM7P/Pe87HNW9pd53zgOErHqFw8YjP1I989GK8uyUmRTRqVkIptsxY9A0WVXtPXazakWHdINthIkE04f/xaH9DJDHdke0LDjN9exhc9434pgS07EEEZGfyoaQSUXcWRZo/exYQX5R2c2KkWmkacSf29Ijz3klR/pzhv2MRaTfPd0If1/gfe78DHwEca84oOmwXA0cRTYNijzRuHilqiSzLUli5AeW4/89/aEq5EaS6Rxup/4PB8BQ07lRoMv/TvoJs/swBKZZRtKubEMAhToVRpxj6RWwMvumAgxGLNt6QM6GsZ1Ly68iqa5CHk5f2/du1S+DwGVqD4/lxHkD7iclh+7cEYK3zXv9MH8MRay8RYVlhYceVufMJ3C3GAE="
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4534,
+        "cache_read_input_tokens": 29022,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4534
+        },
+        "output_tokens": 9,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "e19edee8-58d6-4d55-8079-c1c3d6df8e59",
+    "timestamp": "2026-12-17T16:17:06.780Z",
+    "request_id": "req_011Ci7bgAx8y4uza7uNwEAgT",
+    "thinking_duration_ms": 280,
+    "thinking_display": "updates"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgB2MbDoxALx5SwQZz",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01EU2YJLhd1MDoqp4A94FRUk",
+          "name": "Grep",
+          "input": {
+            "pattern": "\\.data\\b|status ===|status !==|response\\.status",
+            "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src",
+            "output_mode": "content",
+            "glob": "{hooks,store,api,pages/Mypage}/**/*.{ts,tsx}",
+            "head_limit": 60
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 4534,
+        "cache_read_input_tokens": 29022,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4534
+        },
+        "output_tokens": 9,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "4b99c868-4a90-4f21-aa10-64263cf56aaf",
+    "timestamp": "2026-12-17T16:17:07.726Z",
+    "request_id": "req_011Ci7bgAx8y4uza7uNwEAgT",
+    "wire_tool_inputs": {
+      "toolu_01EU2YJLhd1MDoqp4A94FRUk": {
+        "pattern": "\\.data\\b|status ===|status !==|response\\.status",
+        "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src",
+        "output_mode": "content",
+        "glob": "{hooks,store,api,pages/Mypage}/**/*.{ts,tsx}",
+        "head_limit": 60
+      }
+    }
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.29,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.15,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "019fb5a0-1880-4ccc-8771-2e21e712dd82",
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "written_at": "2026-12-17T16:17:07.731Z"
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01EU2YJLhd1MDoqp4A94FRUk",
+          "type": "tool_result",
+          "content": "frontend/src/api/api.ts:20:      data: error.config?.data,\nfrontend/src/api/api.ts:25:      const errorStatus = error.response.status;\nfrontend/src/api/api.ts:26:      const errorData = error.response.data;\nfrontend/src/api/api.ts:33:        statusText: error.response.statusText,\nfrontend/src/api/instance.ts:34:      data: error.config?.data,\nfrontend/src/api/instance.ts:39:      const errorStatus = error.response.status;\nfrontend/src/api/instance.ts:40:      const errorData = error.response.data;\nfrontend/src/api/instance.ts:47:        statusText: error.response.statusText,\nfrontend/src/api/instance.ts:108:      data: error.config?.data,\nfrontend/src/api/instance.ts:113:      const errorStatus = error.response.status;\nfrontend/src/api/instance.ts:114:      const errorData = error.response.data;\nfrontend/src/api/instance.ts:121:        statusText: error.response.statusText,\nfrontend/src/hooks/companyAnalysis.ts:11:      return response.data;\nfrontend/src/hooks/companyHooks.ts:19:      return response.data;\nfrontend/src/hooks/companyHooks.ts:30:      console.log(response.data);\nfrontend/src/hooks/companyHooks.ts:31:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:19:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:33:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:50:    contentIdsQuery.data?.contentIds?.[selectContentNumber];\nfrontend/src/hooks/coverLetterHooks.ts:54:  console.log(coverLetterQuery.data);\nfrontend/src/hooks/coverLetterHooks.ts:62:    data: coverLetterQuery.data,\nfrontend/src/hooks/coverLetterHooks.ts:71:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:85:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:88:      if (error.response?.status === 503) {\nfrontend/src/hooks/coverLetterHooks.ts:112:      console.log(response.data);\nfrontend/src/hooks/coverLetterHooks.ts:113:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:125:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:140:      return response.data;\nfrontend/src/hooks/experienceHooks.ts:13:      return response.data;\nfrontend/src/hooks/experienceHooks.ts:25:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:15:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:25:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:38:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:60:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:70:      console.log(response.data);\nfrontend/src/hooks/interviewHooks.ts:71:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:90:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:109:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:127:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:149:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:174:      return response.data;\nfrontend/src/hooks/interviewResultHook.ts:9:      return response.data;\nfrontend/src/hooks/interviewResultHook.ts:21:      return response.data;\nfrontend/src/hooks/interviewResultHook.ts:33:      return response.data;\nfrontend/src/hooks/jobRoleAnalysisHook.ts:10:      return response.data;\nfrontend/src/hooks/mypageHooks.ts:9:      return response.data;\nfrontend/src/hooks/mypageHooks.ts:19:      return response.data;\nfrontend/src/hooks/projectHooks.ts:17:      return response.data;\nfrontend/src/hooks/projectHooks.ts:29:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:20:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:33:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:44:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:64:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:88:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:143:      return response.status;\nfrontend/src/hooks/scheduleHooks.ts:154:      return response.data;\nfrontend/src/hooks/sse.ts:18:      // console.debug(\"📨 핑 이벤트:\", e.data);\nfrontend/src/hooks/sse.ts:25:        const data = JSON.parse(e.data);\nfrontend/src/hooks/sse.ts:46:        const companyId = JSON.parse(e.data);\nfrontend/src/hooks/sse.ts:62:        // const interviewResultId = JSON.parse(e.data);\n\n[Showing results with pagination = limit: 60]"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "e7d099c1-cfd7-4c13-ad68-858e591376ab",
+    "timestamp": "2026-12-17T16:17:07.741Z",
+    "tool_use_result": {
+      "mode": "content",
+      "numFiles": 0,
+      "filenames": [],
+      "content": "frontend/src/api/api.ts:20:      data: error.config?.data,\nfrontend/src/api/api.ts:25:      const errorStatus = error.response.status;\nfrontend/src/api/api.ts:26:      const errorData = error.response.data;\nfrontend/src/api/api.ts:33:        statusText: error.response.statusText,\nfrontend/src/api/instance.ts:34:      data: error.config?.data,\nfrontend/src/api/instance.ts:39:      const errorStatus = error.response.status;\nfrontend/src/api/instance.ts:40:      const errorData = error.response.data;\nfrontend/src/api/instance.ts:47:        statusText: error.response.statusText,\nfrontend/src/api/instance.ts:108:      data: error.config?.data,\nfrontend/src/api/instance.ts:113:      const errorStatus = error.response.status;\nfrontend/src/api/instance.ts:114:      const errorData = error.response.data;\nfrontend/src/api/instance.ts:121:        statusText: error.response.statusText,\nfrontend/src/hooks/companyAnalysis.ts:11:      return response.data;\nfrontend/src/hooks/companyHooks.ts:19:      return response.data;\nfrontend/src/hooks/companyHooks.ts:30:      console.log(response.data);\nfrontend/src/hooks/companyHooks.ts:31:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:19:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:33:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:50:    contentIdsQuery.data?.contentIds?.[selectContentNumber];\nfrontend/src/hooks/coverLetterHooks.ts:54:  console.log(coverLetterQuery.data);\nfrontend/src/hooks/coverLetterHooks.ts:62:    data: coverLetterQuery.data,\nfrontend/src/hooks/coverLetterHooks.ts:71:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:85:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:88:      if (error.response?.status === 503) {\nfrontend/src/hooks/coverLetterHooks.ts:112:      console.log(response.data);\nfrontend/src/hooks/coverLetterHooks.ts:113:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:125:      return response.data;\nfrontend/src/hooks/coverLetterHooks.ts:140:      return response.data;\nfrontend/src/hooks/experienceHooks.ts:13:      return response.data;\nfrontend/src/hooks/experienceHooks.ts:25:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:15:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:25:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:38:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:60:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:70:      console.log(response.data);\nfrontend/src/hooks/interviewHooks.ts:71:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:90:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:109:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:127:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:149:      return response.data;\nfrontend/src/hooks/interviewHooks.ts:174:      return response.data;\nfrontend/src/hooks/interviewResultHook.ts:9:      return response.data;\nfrontend/src/hooks/interviewResultHook.ts:21:      return response.data;\nfrontend/src/hooks/interviewResultHook.ts:33:      return response.data;\nfrontend/src/hooks/jobRoleAnalysisHook.ts:10:      return response.data;\nfrontend/src/hooks/mypageHooks.ts:9:      return response.data;\nfrontend/src/hooks/mypageHooks.ts:19:      return response.data;\nfrontend/src/hooks/projectHooks.ts:17:      return response.data;\nfrontend/src/hooks/projectHooks.ts:29:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:20:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:33:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:44:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:64:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:88:      return response.data;\nfrontend/src/hooks/scheduleHooks.ts:143:      return response.status;\nfrontend/src/hooks/scheduleHooks.ts:154:      return response.data;\nfrontend/src/hooks/sse.ts:18:      // console.debug(\"📨 핑 이벤트:\", e.data);\nfrontend/src/hooks/sse.ts:25:        const data = JSON.parse(e.data);\nfrontend/src/hooks/sse.ts:46:        const companyId = JSON.parse(e.data);\nfrontend/src/hooks/sse.ts:62:        // const interviewResultId = JSON.parse(e.data);",
+      "numLines": 60,
+      "totalLines": 76,
+      "appliedLimit": 60
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01EU2YJLhd1MDoqp4A94FRUk",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgLkVaTfNzMGC7L5rF",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_011YripQnRpyiGWA276XZLbb",
+          "name": "Read",
+          "input": {
+            "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/hooks/scheduleHooks.ts"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2179,
+        "cache_read_input_tokens": 33556,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2179
+        },
+        "output_tokens": 16,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "0abe2f41-65c2-4db1-829c-ce590b0385b8",
+    "timestamp": "2026-12-17T16:17:08.829Z",
+    "request_id": "req_011Ci7bgLeJ9y1mHVNpqgnLg",
+    "wire_tool_inputs": {
+      "toolu_011YripQnRpyiGWA276XZLbb": {
+        "file_path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/hooks/scheduleHooks.ts"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_011YripQnRpyiGWA276XZLbb",
+          "type": "tool_result",
+          "content": "1\timport { scheduleApi } from \"@/api/scheduleApi\";\n2\timport {\n3\t  postScheduleRequest,\n4\t  getScheduleResponse,\n5\t  getSchedulesResponse,\n6\t  getScheduleCoverLettersResponse,\n7\t} from \"@/types/scheduleApiTypes\";\n8\timport { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";\n9\timport { toast } from \"sonner\";\n10\t\n11\t// 특정 schedule을 가져오는 쿼리 훅\n12\texport const useGetSchedule = (scheduleId: number | undefined) => {\n13\t  return useQuery<getScheduleResponse>({\n14\t    queryKey: [\"schedule\", scheduleId],\n15\t    queryFn: async () => {\n16\t      if (scheduleId === undefined) {\n17\t        throw new Error(\"Schedule Id is undefined\");\n18\t      }\n19\t      const response = await scheduleApi.getSchedule(scheduleId);\n20\t      return response.data;\n21\t    },\n22\t    // scheduleId가 유효한 값인 경우에만 쿼리 실행\n23\t    enabled: scheduleId !== undefined,\n24\t  });\n25\t};\n26\t\n27\t// 모든 schedule을 가져오는 쿼리 훅\n28\texport const useGetSchedules = () => {\n29\t  return useQuery<getSchedulesResponse[]>({\n30\t    queryKey: [\"schedules\"],\n31\t    queryFn: async () => {\n32\t      const response = await scheduleApi.getSchedules();\n33\t      return response.data;\n34\t    },\n35\t  });\n36\t};\n37\t\n38\t// 일정 등록 훅\n39\texport const useCreateSchedule = () => {\n40\t  return useMutation({\n41\t    mutationKey: [\"create-schedule\"],\n42\t    mutationFn: async (inputData: postScheduleRequest) => {\n43\t      const response = await scheduleApi.postSchedule(inputData);\n44\t      return response.data;\n45\t    },\n46\t  });\n47\t};\n48\t\n49\t// 일정 수정(전체 내용) 훅\n50\texport const useUpdateSchedule = () => {\n51\t  return useMutation({\n52\t    mutationKey: [\"update-schedule\"],\n53\t    mutationFn: async ({\n54\t      scheduleId,\n55\t      inputData,\n56\t    }: {\n57\t      scheduleId: number;\n58\t      inputData: postScheduleRequest;\n59\t    }) => {\n60\t      if (scheduleId === undefined) {\n61\t        throw new Error(\"Schedule Id is undefined\");\n62\t      }\n63\t      const response = await scheduleApi.putSchedule(inputData, scheduleId);\n64\t      return response.data;\n65\t    },\n66\t  });\n67\t};\n68\t\n69\t// 일정 상태 수정 훅\n70\texport const useUpdateScheduleStatus = () => {\n71\t  const queryClient = useQueryClient();\n72\t  return useMutation({\n73\t    mutationKey: [\"update-schedule-status\"],\n74\t    mutationFn: async ({\n75\t      scheduleId,\n76\t      scheduleStatusName,\n77\t    }: {\n78\t      scheduleId: number;\n79\t      scheduleStatusName: string;\n80\t    }) => {\n81\t      if (scheduleId === undefined) {\n82\t        throw new Error(\"Schedule Id is undefined\");\n83\t      }\n84\t      const response = await scheduleApi.patchScheduleStatus(\n85\t        scheduleId,\n86\t        scheduleStatusName\n87\t      );\n88\t      return response.data;\n89\t    },\n90\t\n91\t    onMutate: async ({ scheduleId, scheduleStatusName }) => {\n92\t      await queryClient.cancelQueries({\n93\t        queryKey: [\"schedules\"],\n94\t      });\n95\t      const previousSchedules = queryClient.getQueryData<\n96\t        getSchedulesResponse[]\n97\t      >([\"schedules\"]);\n98\t\n99\t      // 업데이트값 계산\n100\t      const updatedSchedule = previousSchedules?.map((schedule) =>\n101\t        schedule.scheduleId === scheduleId\n102\t          ? {\n103\t              ...schedule,\n104\t              scheduleStatusStep:\n105\t                scheduleStatusName === \"미제출\"\n106\t                  ? \"PENDING\"\n107\t                  : scheduleStatusName === \"진행중\"\n108\t                  ? \"IN_PROGRESS\"\n109\t                  : \"DONE\",\n110\t              scheduleStatusName: scheduleStatusName,\n111\t            }\n112\t          : schedule\n113\t      );\n114\t\n115\t      queryClient.setQueryData([\"schedules\"], updatedSchedule);\n116\t      return { previousSchedules };\n117\t    },\n118\t\n119\t    onError: (_error, _variables, context) => {\n120\t      toast.error(\"일정 상태 수정에 실패했습니다.\");\n121\t      if (context?.previousSchedules) {\n122\t        queryClient.setQueryData([\"schedules\"], context.previousSchedules);\n123\t      }\n124\t    },\n125\t\n126\t    onSettled: () => {\n127\t      queryClient.invalidateQueries({\n128\t        queryKey: [\"schedules\"],\n129\t      });\n130\t    },\n131\t  });\n132\t};\n133\t\n134\t// 일정 삭제 훅\n135\texport const useDeleteSchedule = () => {\n136\t  return useMutation({\n137\t    mutationKey: [\"delete-schedule\"],\n138\t    mutationFn: async (scheduleId: number) => {\n139\t      if (scheduleId === undefined) {\n140\t        throw new Error(\"Schedule Id is undefined\");\n141\t      }\n142\t      const response = await scheduleApi.deleteSchedule(scheduleId);\n143\t      return response.status;\n144\t    },\n145\t  });\n146\t};\n147\t\n148\t// 자기소개서 목록 조회\n149\texport const useGetScheduleCoverLetters = () => {\n150\t  return useQuery<getScheduleCoverLettersResponse[]>({\n151\t    queryKey: [\"schedule-cover-letters\"],\n152\t    queryFn: async () => {\n153\t      const response = await scheduleApi.getScheduleCoverLetters();\n154\t      return response.data;\n155\t    },\n156\t  });\n157\t};\n158\t"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "a334d33c-c963-4cf6-ab19-6f7712dbe113",
+    "timestamp": "2026-12-17T16:17:08.835Z",
+    "tool_use_result": {
+      "type": "text",
+      "file": {
+        "filePath": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/hooks/scheduleHooks.ts",
+        "content": "import { scheduleApi } from \"@/api/scheduleApi\";\nimport {\n  postScheduleRequest,\n  getScheduleResponse,\n  getSchedulesResponse,\n  getScheduleCoverLettersResponse,\n} from \"@/types/scheduleApiTypes\";\nimport { useMutation, useQuery, useQueryClient } from \"@tanstack/react-query\";\nimport { toast } from \"sonner\";\n\n// 특정 schedule을 가져오는 쿼리 훅\nexport const useGetSchedule = (scheduleId: number | undefined) => {\n  return useQuery<getScheduleResponse>({\n    queryKey: [\"schedule\", scheduleId],\n    queryFn: async () => {\n      if (scheduleId === undefined) {\n        throw new Error(\"Schedule Id is undefined\");\n      }\n      const response = await scheduleApi.getSchedule(scheduleId);\n      return response.data;\n    },\n    // scheduleId가 유효한 값인 경우에만 쿼리 실행\n    enabled: scheduleId !== undefined,\n  });\n};\n\n// 모든 schedule을 가져오는 쿼리 훅\nexport const useGetSchedules = () => {\n  return useQuery<getSchedulesResponse[]>({\n    queryKey: [\"schedules\"],\n    queryFn: async () => {\n      const response = await scheduleApi.getSchedules();\n      return response.data;\n    },\n  });\n};\n\n// 일정 등록 훅\nexport const useCreateSchedule = () => {\n  return useMutation({\n    mutationKey: [\"create-schedule\"],\n    mutationFn: async (inputData: postScheduleRequest) => {\n      const response = await scheduleApi.postSchedule(inputData);\n      return response.data;\n    },\n  });\n};\n\n// 일정 수정(전체 내용) 훅\nexport const useUpdateSchedule = () => {\n  return useMutation({\n    mutationKey: [\"update-schedule\"],\n    mutationFn: async ({\n      scheduleId,\n      inputData,\n    }: {\n      scheduleId: number;\n      inputData: postScheduleRequest;\n    }) => {\n      if (scheduleId === undefined) {\n        throw new Error(\"Schedule Id is undefined\");\n      }\n      const response = await scheduleApi.putSchedule(inputData, scheduleId);\n      return response.data;\n    },\n  });\n};\n\n// 일정 상태 수정 훅\nexport const useUpdateScheduleStatus = () => {\n  const queryClient = useQueryClient();\n  return useMutation({\n    mutationKey: [\"update-schedule-status\"],\n    mutationFn: async ({\n      scheduleId,\n      scheduleStatusName,\n    }: {\n      scheduleId: number;\n      scheduleStatusName: string;\n    }) => {\n      if (scheduleId === undefined) {\n        throw new Error(\"Schedule Id is undefined\");\n      }\n      const response = await scheduleApi.patchScheduleStatus(\n        scheduleId,\n        scheduleStatusName\n      );\n      return response.data;\n    },\n\n    onMutate: async ({ scheduleId, scheduleStatusName }) => {\n      await queryClient.cancelQueries({\n        queryKey: [\"schedules\"],\n      });\n      const previousSchedules = queryClient.getQueryData<\n        getSchedulesResponse[]\n      >([\"schedules\"]);\n\n      // 업데이트값 계산\n      const updatedSchedule = previousSchedules?.map((schedule) =>\n        schedule.scheduleId === scheduleId\n          ? {\n              ...schedule,\n              scheduleStatusStep:\n                scheduleStatusName === \"미제출\"\n                  ? \"PENDING\"\n                  : scheduleStatusName === \"진행중\"\n                  ? \"IN_PROGRESS\"\n                  : \"DONE\",\n              scheduleStatusName: scheduleStatusName,\n            }\n          : schedule\n      );\n\n      queryClient.setQueryData([\"schedules\"], updatedSchedule);\n      return { previousSchedules };\n    },\n\n    onError: (_error, _variables, context) => {\n      toast.error(\"일정 상태 수정에 실패했습니다.\");\n      if (context?.previousSchedules) {\n        queryClient.setQueryData([\"schedules\"], context.previousSchedules);\n      }\n    },\n\n    onSettled: () => {\n      queryClient.invalidateQueries({\n        queryKey: [\"schedules\"],\n      });\n    },\n  });\n};\n\n// 일정 삭제 훅\nexport const useDeleteSchedule = () => {\n  return useMutation({\n    mutationKey: [\"delete-schedule\"],\n    mutationFn: async (scheduleId: number) => {\n      if (scheduleId === undefined) {\n        throw new Error(\"Schedule Id is undefined\");\n      }\n      const response = await scheduleApi.deleteSchedule(scheduleId);\n      return response.status;\n    },\n  });\n};\n\n// 자기소개서 목록 조회\nexport const useGetScheduleCoverLetters = () => {\n  return useQuery<getScheduleCoverLettersResponse[]>({\n    queryKey: [\"schedule-cover-letters\"],\n    queryFn: async () => {\n      const response = await scheduleApi.getScheduleCoverLetters();\n      return response.data;\n    },\n  });\n};\n",
+        "numLines": 158,
+        "startLine": 1,
+        "totalLines": 158
+      }
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_011YripQnRpyiGWA276XZLbb",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 50,
+    "estimated_tokens_delta": 50,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "7528d82a-6fb9-4118-9091-788f6ddf9e21"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 225,
+    "estimated_tokens_delta": 175,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "e3bc14c5-8213-4c38-a4e6-c01452cc1503"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgRLaADs1QCYqLP5vk",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS+gYKEAgkGAI4AUIIdGhpbmtpbmcSDJ3RKOjjC6+6kaxFGRoMvRHUtpK50yf94jhUIjDkdMRGA2qyz9G4xSYtwkVa7r9ecWfxUJuMmoxJgASJXWpDGposw+MXLNRGg3iXGE8qlwbqrVACcHevwGCB64ZuFCsxrpwBhp06xXi0LP0FoKj/Z7PffjSVWXknXe/A4LV7oXD/6el1x2M04C4MsFKUnX/2+UPkr9VwVYTN1bCVTp4J1qIvBWSVO/It2WlrR/wXRmJL4kY0gRVHRr72AaYofmoh1IcfKJ9V2MpwX2VUMdg+gWDDCvXf3Mmx8BTTTCWedxVFWtSMkzuexRsKEmp9y3+oUomAJWgTFHLG6ZNSCXX2+D5QZ6e1E24rDUgB3plwESKsxc62u9NF6Vf8cT7VK8clt1JXiPCRjJhjeKyJxlI0wgBekldIHBa3mSL3Wro8AagtQyCCF+U1etkDWyLOQxVnGtia/iqZePSCdvnj9pqPpDCOd3BJnNH7tqPH4fUjQ/mgDs3Ofhhh8cvmGy0SDY9JqazzIMw9W2T8XXu9QRCNUhekW9HiZyGfp5QN9FOD/hphqnU+kiwjC0CvnWGmbXS4Ft6EcYPnAHds0kc18Z2B1I8N/Nti1SnjPdrw27zqWNGXkk6gxOwMzqIlZmJaYOwoDEjah1z79fxdgfUVCQenn5kDT3wbPZBSE+VoD7Pjjxmezs1PRtvPVjyjjPhPIsPFuWxomxHwBcMKcZgbNCY+Lb4P+E8fa36BQvCZOXQgEryC2bHQYmBiZxA+poAPuvCm7dbBT8IMGkwYSBmOeH/nfwwm2Nw9vIUkC+YjQZS22us5fOtTCfjFvzvPJtYM6aGwNsQCA0ongJeSziXvKHgtaGhb1SKPLlQpneG93iBJPV87VKBM9IrEvBea683tZ/kVFBbhbaWn1nTDv48eSSzX36ITbUBR2EjTjUs9hRvSrz3nt6kGMAPh4AoWGqLQcRcrC5Al3c3Nsh0er+mXL64DfVMPsiFM7bdhh1mvk5yjaLhYpXbSRyg03QGqkJ4bPQ23hc/hjhgTqr/a7OS90x2d98cJ1Di1YHRcoP6jq5BNBxgGey9CVZnLi+PbIiLwqHkTlLqJ6PTf3fMssFIr+k25bie1fpkhWKjtVXmVJsIZaRNu+/rpYI+wui1tVjQVqagy0m21WmiuIRgB"
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2235,
+        "cache_read_input_tokens": 35735,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2235
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "80e27a90-30ba-49b4-bdb2-780743e67cbd",
+    "timestamp": "2026-12-17T16:17:11.580Z",
+    "request_id": "req_011Ci7bgRG7DrZGUKGPN7NfB",
+    "thinking_duration_ms": 1844,
+    "thinking_display": "updates"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 3,
+    "estimated_tokens_delta": 3,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "57800f5c-45bd-48f0-9829-7f865da414a2"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 5,
+    "estimated_tokens_delta": 2,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "0edb66ec-a196-4807-aa25-fe7bdbfa8e69"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 7,
+    "estimated_tokens_delta": 2,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "a8348013-da51-4f3b-8f74-5ec0e3d6996d"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 9,
+    "estimated_tokens_delta": 2,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "763501de-aa4b-4531-8255-c3ec63175a50"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 13,
+    "estimated_tokens_delta": 4,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "3a60d0b4-4541-4844-831c-049072e13480"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 16,
+    "estimated_tokens_delta": 3,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "42519d7e-af64-4713-b06a-652aa8417d25"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 17,
+    "estimated_tokens_delta": 1,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "d7cf44d6-e9a1-48fb-acb5-bb6dcbc91f88"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 19,
+    "estimated_tokens_delta": 2,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "b317ba23-aa9d-4259-bb32-bcf8db046b9f"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 21,
+    "estimated_tokens_delta": 2,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "837fd780-e248-4e29-a524-09cddf6ed0c1"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 25,
+    "estimated_tokens_delta": 4,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "c0d7fcef-ab0b-4995-89af-1fbda8929118"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 27,
+    "estimated_tokens_delta": 2,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "62e6aab6-9eea-4351-b689-857b8943f89f"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 28,
+    "estimated_tokens_delta": 1,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "6558610a-3427-4772-a9dc-1d540d92700a"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 29,
+    "estimated_tokens_delta": 1,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "bf6e4d0d-cbbb-40e4-8441-e7ec4ad602c3"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 31,
+    "estimated_tokens_delta": 2,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "1f36bd4b-9821-4750-bf10-e37f74a9ed00"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 33,
+    "estimated_tokens_delta": 2,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "4ef35928-6de3-49b8-8b52-3513d2d1c543"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 34,
+    "estimated_tokens_delta": 1,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "652c6ca3-804b-436f-a3f7-42eac0fbb171"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 227,
+    "estimated_tokens_delta": 193,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "f944313a-5d75-434a-8d2c-2ffe8364d456"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgRLaADs1QCYqLP5vk",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "axios 인터셉터는 2xx 응답을 에러로 처리하지 않고, 훅은 `response.data`를 그대로 반환하는 것을 확인했습니다. 다음으로 react-query 버전과 소비처를 확인한 뒤 문서를 작성하겠습니다.\n\n",
+          "signature": "CAQSgQcKEQgkGAI4AUIJbmFycmF0aW9uEgyxIfHqXdAXzQHJfgsaDCb0vfv4PgoMhlzYEyIw5bMGwoEzouGHiMw4y7QTEXE7MpnNn739dU+lMO8BGyPMQu9TMc2DBVlo6sodxpEeKp0GCUlnuBRaI3mnXMiDZcdw5Euk89DHHxLJfs9KCoOKcwa4YvN55fbkZSUmIuOcfTb3IWFGKlasmsFyIhnzbht05esEOS6b3kuFdTMvI4ScA3whsnb3c+ofj2+QMi8EwZKkLfRWsVc0v/0ZByp4NQ6RnL37Gefiz2/6OhKLxF5+sOVuEx6Zs7oDoiJ3llw+aEofZ+wI/QNLyX4ZP4h29R8NqeamkEUKSnKjpoofD1v4iDQLD3weSydr21vnqcAsV0/jPUMVpK8HbNv5ujL+1urr0mQQngI1EsOCkRwkMl+cIXL99DeoC1f6/7HnKcI70Mbga9Cj7xf6GB4nQxtrMwSWXrbM6kIignweTFEHsNXy/dDerzXXIeDKkNtnMmDYmA8VEW+gkEC1aDnlHPUksRny9IwljI5n+YXml59KL/ne2AAebsbpvKMaXncjv3nE5SOKa28DdBSwVwLEQS9jNhwl8Kng3uqydQKLectuxD05gFGnll2S5bIbIQlm48oEyZ4RnVG191fB2sDN2rzA+lY7NptbPH6Db2qKXr3aaCIGa4O3Tnt1xoX8WK42IGpfFA+FuKiDzFZXdwiljii2U42GT65YFrAQhfGEal9NbKSWpJYCqp2OyQS8bDsVIW4MKr6GkNclO8aIQR2hiugCzW3vF38WkCHUG0DohtXdYo6vkiqLSIiDr0tb46+U3JXjQ/PEsRp80nP9ofXZNYzMvL05vPx+mK9cQQSIumR0dU13Het8JUngSqRHqJqUJ8WskKanfc2N4knCw44pKOUtihHhAbVKB6uTI3EhI0wz7HUvzWkDwmjwTsfdpLYe5pXMRUO03Y97Rl1XTHD/kJGTTsHOPPvIBoHnIWYQjttn9GIO+NUOrVgf8YTuYWO0/CRXXpGcQRChs1wXr0JEUSZB0dodn94Td5hHqOh1GoJ8hXVhkbWt5JWqRxA1enEEjxe1u288+Hx8HtTA8Khk/6WU6saGK2G3kS0D9uzJh79zA+df1r6jKkA0696Pw7Brrl58P1kWpDwqgSzPWJItz9T4O8EmPkXwpO+fJ8C0AHvYmaAYAQ=="
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2235,
+        "cache_read_input_tokens": 35735,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2235
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "ea51d172-004d-4e2f-bd22-d87c66d2210d",
+    "timestamp": "2026-12-17T16:17:11.581Z",
+    "request_id": "req_011Ci7bgRG7DrZGUKGPN7NfB",
+    "narration_block_indexes": [
+      0
+    ],
+    "thinking_duration_ms": 1,
+    "thinking_display": "updates"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgRLaADs1QCYqLP5vk",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_011YVWvfC34q1mA5QuJD1pqs",
+          "name": "Bash",
+          "input": {
+            "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend && grep -E '\"(axios|@tanstack/react-query)\"' package.json; grep -rn \"useDeleteSchedule\\|useUpdateScheduleStatus\\|useUpdateSchedule\\b\\|useCreateSchedule\" src --include=*.tsx | head; ls ../docs/issues 2>/dev/null | head -3"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 2235,
+        "cache_read_input_tokens": 35735,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2235
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "9d5c1474-639c-4148-a798-97e57ccee7c0",
+    "timestamp": "2026-12-17T16:17:11.873Z",
+    "request_id": "req_011Ci7bgRG7DrZGUKGPN7NfB",
+    "wire_tool_inputs": {
+      "toolu_011YVWvfC34q1mA5QuJD1pqs": {
+        "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend && grep -E '\"(axios|@tanstack/react-query)\"' package.json; grep -rn \"useDeleteSchedule\\|useUpdateScheduleStatus\\|useUpdateSchedule\\b\\|useCreateSchedule\" src --include=*.tsx | head; ls ../docs/issues 2>/dev/null | head -3"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_011YVWvfC34q1mA5QuJD1pqs",
+          "type": "tool_result",
+          "content": "    \"@tanstack/react-query\": \"^5.74.3\",\n    \"axios\": \"^1.9.0\",\nsrc/pages/Mypage/components/ScheduleManager.tsx:13:  useCreateSchedule,\nsrc/pages/Mypage/components/ScheduleManager.tsx:14:  useDeleteSchedule,\nsrc/pages/Mypage/components/ScheduleManager.tsx:16:  useUpdateSchedule,\nsrc/pages/Mypage/components/ScheduleManager.tsx:17:  useUpdateScheduleStatus,\nsrc/pages/Mypage/components/ScheduleManager.tsx:31:  const createMutation = useCreateSchedule();\nsrc/pages/Mypage/components/ScheduleManager.tsx:32:  const updateMutation = useUpdateSchedule();\nsrc/pages/Mypage/components/ScheduleManager.tsx:33:  const updateStatusMutation = useUpdateScheduleStatus();\nsrc/pages/Mypage/components/ScheduleManager.tsx:34:  const deleteMutation = useDeleteSchedule();",
+          "is_error": false
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "28bd5147-efc8-4e60-a599-2d25143a06bf",
+    "timestamp": "2026-12-17T16:17:12.221Z",
+    "tool_use_result": {
+      "stdout": "    \"@tanstack/react-query\": \"^5.74.3\",\n    \"axios\": \"^1.9.0\",\nsrc/pages/Mypage/components/ScheduleManager.tsx:13:  useCreateSchedule,\nsrc/pages/Mypage/components/ScheduleManager.tsx:14:  useDeleteSchedule,\nsrc/pages/Mypage/components/ScheduleManager.tsx:16:  useUpdateSchedule,\nsrc/pages/Mypage/components/ScheduleManager.tsx:17:  useUpdateScheduleStatus,\nsrc/pages/Mypage/components/ScheduleManager.tsx:31:  const createMutation = useCreateSchedule();\nsrc/pages/Mypage/components/ScheduleManager.tsx:32:  const updateMutation = useUpdateSchedule();\nsrc/pages/Mypage/components/ScheduleManager.tsx:33:  const updateStatusMutation = useUpdateScheduleStatus();\nsrc/pages/Mypage/components/ScheduleManager.tsx:34:  const deleteMutation = useDeleteSchedule();",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_011YVWvfC34q1mA5QuJD1pqs",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "classifier"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgftRzognh6C3yCgYy",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01ES7CRoseLELoYW3U4XS1He",
+          "name": "Grep",
+          "input": {
+            "pattern": "Mutation\\.(mutate|mutateAsync)|onSuccess|\\.data",
+            "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/pages/Mypage/components/ScheduleManager.tsx",
+            "output_mode": "content"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 833,
+        "cache_read_input_tokens": 37970,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 833
+        },
+        "output_tokens": 21,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "8bfb8e85-5648-41cd-8e57-4176e038532d",
+    "timestamp": "2026-12-17T16:17:13.724Z",
+    "request_id": "req_011Ci7bgfpiKMKN7nQxeTQfo",
+    "wire_tool_inputs": {
+      "toolu_01ES7CRoseLELoYW3U4XS1He": {
+        "pattern": "Mutation\\.(mutate|mutateAsync)|onSuccess|\\.data",
+        "path": "/home/runner/work/claude-pr-review-test/claude-pr-review-test/frontend/src/pages/Mypage/components/ScheduleManager.tsx",
+        "output_mode": "content"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01ES7CRoseLELoYW3U4XS1He",
+          "type": "tool_result",
+          "content": "54:    updateStatusMutation.mutate({\n70:      updateMutation.mutate(\n73:          onSuccess: () => {\n80:              console.error(\"❌ Axios Error:\", error.response?.data);\n88:      createMutation.mutate(payload, {\n89:        onSuccess: () => {\n119:    deleteMutation.mutate(scheduleId, {\n120:      onSuccess: () => {"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "3bb83d99-b27b-4dde-96f7-2a4a3ce54b12",
+    "timestamp": "2026-12-17T16:17:13.735Z",
+    "tool_use_result": {
+      "mode": "content",
+      "numFiles": 0,
+      "filenames": [],
+      "content": "54:    updateStatusMutation.mutate({\n70:      updateMutation.mutate(\n73:          onSuccess: () => {\n80:              console.error(\"❌ Axios Error:\", error.response?.data);\n88:      createMutation.mutate(payload, {\n89:        onSuccess: () => {\n119:    deleteMutation.mutate(scheduleId, {\n120:      onSuccess: () => {",
+      "numLines": 8,
+      "totalLines": 8
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01ES7CRoseLELoYW3U4XS1He",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.3,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.15,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "94570caa-0744-4c57-9707-c66029ff37ea",
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "written_at": "2026-12-17T16:17:13.735Z"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 50,
+    "estimated_tokens_delta": 50,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "c7f54f08-708a-4a73-8029-7d170ba044ba"
+  },
+  {
+    "type": "system",
+    "subtype": "thinking_tokens",
+    "estimated_tokens": 214,
+    "estimated_tokens_delta": 164,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "1f1bb555-8993-4d99-857f-cce6158d0222"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgnRLKa1wvKj8u7Adm",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS0AYKEAgkGAI4AUIIdGhpbmtpbmcSDJ+pSBrIVpyGgLxk6BoMxEup7EBqcH6SPW0pIjAVkDQ+Vq6lvNKCw7qEAE9Sy0bVyDO7XtXPx4BxkfA+wZqUPBOu9R+hJ7yZH1NcTmoq7QVEwENH/FdyAQ5AW6x+3WcUGhuBXwvAggc8W0O6OkjksPxhcUa7hQY/6YzcJm4XK5fE0icCQeGTytoOhSApLfhr3m1t4k3ya4bbct4Rli+GwbCpscN31nSs0g46LVGCRodiQRO7E4B3WYBzhi7YzWAuSinSDleWmaJjVxRyRvMeRAhSyQ5Ir6FFzm1TmgPNPNsuWJdtnUx7elc5b/L50yzbGn6+IKrAQMmBo2fskOlyD2lIY55i6a+T66aAsH4WeAtBjJiumFix9m1ZlgsnHiG8YUmi3TC9gdYqdqJ3Yvc/T5HCdpi7U1NTpo/RiA1DLhqix9jZouN+cbcIAAcnUSDxkyHoD07OitBZCqabS95UgsOKIMsI3ztNF82lIaw0LkyOmndKvU4TQk0/8HAGI461kDGMFqRBeBRU7ZgMhvsoYW85XECEplK2lNegf2V3jfNKzRSKa/uSFGzI5uHrEoMN+th9vaeFTHPqKLq2hHIw1oi7EPfQWKn4T4HG3J8fXni6XE6XOOh5GRmXF/CV2+qqBLFkQ5KtuaJ/Db2f+BPEkT2dfJjsAGpXYUJemtz66fJmiJHinVPTan+s28SNtfv5zFoCezS0wWnpzI2Q9ZFUKx6qJ4G8Iv62ZKj0Tryxxt1nd6CnXvX19BQgZKm0pmdr67z1JBtZcGlsHHrOscDj/6cB3zizyP5DtXYu8GPaAggtkxA39HoZKsUB8PaqJSk+TB+hvTBXdNEyQZp6BT3aG3LJ/x4XuapOjfbpTDDm/IfLhPMtB03y3QqOX167i3PXcjFKpCBmFRmqnEE0GVXZi90P9ze95jGhbquxVLhEtIyczJl9AKIIsRwP/2OPg9uxrYG1mtIE+CcfuLeIIRHxPVwOsRXF6PSc/uhhNaWeB8rfxO6arTnXJbzYlHVQrBxkEM70TZ9k+azORbODcfeHwW5vDitr2/HHsYPe+4q62PNFPMzC5xld5/tMRSLAW7YkwazR8Nw0VNy5udLIYRgB"
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 313,
+        "cache_read_input_tokens": 38803,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 313
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "b57d17c3-5b47-41a4-b1a0-1e9cc67fe0f6",
+    "timestamp": "2026-12-17T16:17:15.329Z",
+    "request_id": "req_011Ci7bgnKP6cNA1RVa56J9U",
+    "thinking_duration_ms": 567,
+    "thinking_display": "updates"
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgnRLKa1wvKj8u7Adm",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01MiDTvp4Yxb5vct85y2VgbD",
+          "name": "Bash",
+          "input": {
+            "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test && mkdir -p docs/issues && cat > docs/issues/hj05-api-204-no-content-error.html <<'EOF'\n<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>API가 204(내용 없음)로 응답하면 화면에서 에러가 나요</title>\n<style>\n  :root { --bg:#fff; --surface:#f6f7f9; --border:#e2e5ea; --text:#1d2330; --muted:#5d6675; --accent:#2f6feb; --accent-soft:#e8f0fe; --hot:#d1242f; --hot-soft:#fdecee; --guess:#9a6700; --guess-soft:#fff4d6; --code-bg:#f3f4f6; }\n  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --surface:#171b23; --border:#2a303b; --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea8fe; --accent-soft:#1b2a44; --hot:#ff6b6b; --hot-soft:#3a1d22; --guess:#e3b341; --guess-soft:#3a2f12; --code-bg:#1d222b; } }\n  * { box-sizing: border-box; }\n  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 -apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Pretendard\",sans-serif; }\n  main { max-width:920px; margin:0 auto; padding:32px 16px 64px; }\n  a { color:var(--accent); }\n  h1 { font-size:26px; line-height:1.3; margin:4px 0 8px; }\n  h2 { font-size:19px; margin:40px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); }\n  h3 { font-size:16px; margin:0 0 6px; }\n  .meta { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:4px 14px; }\n  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:12px 0; }\n  .card.hot { border-color:var(--hot); background:var(--hot-soft); }\n  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; vertical-align:middle; }\n  .badge.hot { color:var(--hot); background:var(--hot-soft); border:1px solid var(--hot); }\n  .badge.guess { color:var(--guess); background:var(--guess-soft); border:1px solid var(--guess); }\n  .badge.role { color:var(--accent); background:var(--accent-soft); }\n  dl { display:grid; grid-template-columns:96px 1fr; gap:6px 12px; margin:10px 0 0; }\n  dt { color:var(--muted); font-size:13px; } dd { margin:0; }\n  code { font:13px/1.5 ui-monospace,Menlo,monospace; background:var(--code-bg); padding:1px 5px; border-radius:4px; }\n  pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }\n  pre code { background:none; padding:0; display:block; }\n  .ln { color:var(--muted); user-select:none; display:inline-block; width:3ch; text-align:right; margin-right:12px; }\n  .diagram { overflow-x:auto; }\n  .diagram svg { display:block; margin:0 auto; max-width:100%; height:auto; }\n  .diagram svg text { fill:var(--text); font:13px -apple-system,\"Apple SD Gothic Neo\",sans-serif; }\n  .diagram .node rect { fill:var(--surface); stroke:var(--border); stroke-width:1.5; }\n  .diagram .node.hot rect { fill:var(--hot-soft); stroke:var(--hot); }\n  .diagram .edge { stroke:var(--muted); stroke-width:1.5; fill:none; }\n  .diagram .edge-label { fill:var(--muted); font-size:11px; }\n  ol.flow { list-style:none; counter-reset:step; padding:0; margin:12px 0; }\n  ol.flow li { counter-increment:step; position:relative; padding:8px 12px 8px 44px; border-left:2px solid var(--border); margin-left:14px; }\n  ol.flow li::before { content:counter(step); position:absolute; left:-15px; top:8px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13px; display:grid; place-items:center; }\n  ol.flow li.hot { border-left-color:var(--hot); }\n  ol.flow li.hot::before { background:var(--hot); color:#fff; }\n  footer { margin-top:48px; color:var(--muted); font-size:12px; }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\"><span>로컬 이슈 (번호 없음)</span><span>작성 기준 커밋 <code>b68cb36</code></span></div>\n  <h1>API가 204(내용 없음)로 응답하면 화면에서 에러가 나요</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\"><p>백엔드가 본문 없이 204 No Content로 성공 응답을 주는 경우, 프론트에서 정상 처리되지 않고 에러로 취급되거나 화면이 깨진다고 한다. 기대 동작은 204도 정상 응답으로 처리되는 것이다. 어떤 API/화면인지는 이슈에 명시되어 있지 않다.</p></div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <svg viewBox=\"0 0 760 190\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"10\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"85\" y=\"100\" text-anchor=\"middle\">instance.ts (axios)</text></g>\n      <path class=\"edge\" d=\"M160,95 L240,95\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"240\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"315\" y=\"100\" text-anchor=\"middle\">scheduleApi.ts</text></g>\n      <path class=\"edge\" d=\"M390,95 L470,95\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node hot\"><rect x=\"470\" y=\"70\" width=\"140\" height=\"50\" rx=\"8\"/><text x=\"540\" y=\"100\" text-anchor=\"middle\">scheduleHooks.ts</text></g>\n      <path class=\"edge\" d=\"M610,95 L650,95\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"650\" y=\"70\" width=\"100\" height=\"50\" rx=\"8\"/><text x=\"700\" y=\"92\" text-anchor=\"middle\">Schedule</text><text x=\"700\" y=\"108\" text-anchor=\"middle\">Manager</text></g>\n    </svg>\n  </div>\n\n  <h2>모듈별 동작</h2>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/instance.ts</code> <span class=\"badge role\">axios 인스턴스</span></h3>\n    <dl>\n      <dt>역할</dt><dd><code>plainApi</code>, <code>authApi</code> 두 axios 인스턴스와 응답 인터셉터.</dd>\n      <dt>동작</dt><dd>성공 핸들러는 <code>(response) =&gt; response</code>로 그대로 통과시킨다. 에러 핸들러는 400/401/403/404/413/422만 분기하며 2xx(204 포함)에는 관여하지 않는다. axios 기본 <code>validateStatus</code>가 2xx를 성공으로 보므로 204가 인터셉터 때문에 에러가 되지는 않는다.</dd>\n      <dt>이슈 관계</dt><dd>204를 에러로 만드는 코드는 여기에서 발견되지 않았다. 204의 <code>response.data</code>는 보통 빈 문자열(<code>\"\"</code>)이다. <span class=\"badge guess\">추정</span></dd>\n    </dl>\n    <pre><code><span class=\"ln\">100</span>authApi.interceptors.response.use(\n<span class=\"ln\">101</span>  (response) =&gt; response,</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/instance.ts#L100-L101\">instance.ts:100-101</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/api.ts</code> <span class=\"badge role\">axios 인스턴스</span></h3>\n    <dl>\n      <dt>역할</dt><dd>또 다른 인스턴스 <code>api</code>. 구조는 instance.ts와 같고 성공 응답은 그대로 통과시킨다.</dd>\n      <dt>이슈 관계</dt><dd>2xx 처리 로직 없음. 401이면 <code>/login</code>으로 이동한다.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/api.ts#L13-L15\">api.ts:13-15</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/scheduleApi.ts</code> <span class=\"badge role\">API 래퍼</span></h3>\n    <dl>\n      <dt>역할</dt><dd>일정 API 호출 함수 모음. 응답 타입을 제네릭으로 선언한다 (예: <code>get&lt;getSchedulesResponse[]&gt;</code>).</dd>\n      <dt>이슈 관계</dt><dd>타입은 본문이 항상 있다고 가정한다. 204면 실제 값(<code>\"\"</code>)과 타입이 어긋난다. <code>deleteSchedule</code>, <code>patchScheduleStatus</code>는 타입이 없다.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/scheduleApi.ts#L20-L36\">scheduleApi.ts:20-36</a>\n  </div>\n\n  <div class=\"card hot\">\n    <h3><code>frontend/src/hooks/scheduleHooks.ts</code> <span class=\"badge role\">react-query 훅</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>일정 조회(<code>useQuery</code>)와 생성·수정·상태변경·삭제(<code>useMutation</code>) 훅.</dd>\n      <dt>동작</dt><dd>대부분의 <code>queryFn</code>/<code>mutationFn</code>이 <code>return response.data</code>를 한다. 삭제만 <code>response.status</code>를 반환한다. 프로젝트의 react-query는 v5(^5.74.3)이고, v5에서는 <code>queryFn</code>이 <code>undefined</code>를 반환하면 에러로 처리된다. 204 응답의 <code>data</code>가 <code>undefined</code>가 되는 경로가 있다면 이 규칙에 걸린다. <span class=\"badge guess\">추정</span></dd>\n    </dl>\n    <pre><code><span class=\"ln\">28</span>export const useGetSchedules = () =&gt; {\n<span class=\"ln\">29</span>  return useQuery&lt;getSchedulesResponse[]&gt;({\n<span class=\"ln\">30</span>    queryKey: [\"schedules\"],\n<span class=\"ln\">31</span>    queryFn: async () =&gt; {\n<span class=\"ln\">32</span>      const response = await scheduleApi.getSchedules();\n<span class=\"ln\">33</span>      return response.data;</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/hooks/scheduleHooks.ts#L28-L36\">scheduleHooks.ts:28-36</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/pages/Mypage/components/ScheduleManager.tsx</code> <span class=\"badge role\">컴포넌트</span></h3>\n    <dl>\n      <dt>역할</dt><dd>훅을 사용하는 일정 관리 화면.</dd>\n      <dt>동작</dt><dd><code>mutate(..., { onSuccess })</code>는 mutation 반환값을 쓰지 않는다 (54, 70-73, 88-89, 119-120행). 그래서 본문 없는 204 mutation은 이 화면에서 영향이 없을 가능성이 높다.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/pages/Mypage/components/ScheduleManager.tsx#L31-L34\">ScheduleManager.tsx:31-34</a>\n  </div>\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <ol class=\"flow\">\n      <li>컴포넌트가 훅을 호출한다 (예: <code>useGetSchedules()</code>).</li>\n      <li><code>scheduleApi.*</code>가 <code>authApi</code>로 요청한다.</li>\n      <li>서버가 본문 없이 204를 반환한다.</li>\n      <li>axios는 2xx이므로 성공으로 처리하고, 성공 인터셉터는 그대로 통과시킨다. <code>response.data</code>는 보통 <code>\"\"</code>이다.</li>\n      <li class=\"hot\">훅이 <code>response.data</code>를 반환한다. 조회 훅이면 배열/객체 기대값 대신 빈 값이 캐시에 들어가고, 소비 컴포넌트에서 <code>.map</code> 등이 깨질 수 있다. <span class=\"badge guess\">추정</span> <span class=\"badge hot\">증상 가능 지점</span></li>\n    </ol>\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <p><b>확인된 사실:</b> 인터셉터(<code>instance.ts</code>, <code>api.ts</code>)에는 204를 에러로 만드는 코드가 없다. 일정 mutation 소비처는 응답 본문을 쓰지 않는다. 훅들은 응답 본문 유무와 상관없이 <code>response.data</code>를 타입 검증 없이 반환한다.</p>\n    <p><b>추정:</b> 증상은 204를 반환하는 GET(조회) 엔드포인트에서 <code>\"\"</code>이 배열/객체 타입으로 흘러 들어가거나, 다른 훅 파일의 <code>return response.data</code> 패턴에서 생길 가능성이 크다. 이슈에 엔드포인트가 특정되어 있지 않아 코드만으로 확정할 수 없다. <span class=\"badge guess\">추정</span></p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <ul>\n    <li>어느 엔드포인트가 204를 반환하는지, 그리고 어느 화면에서 깨지는지 (이슈에 없음).</li>\n    <li>실제 에러 메시지(콘솔/네트워크 탭). 인터셉터가 아닌 react-query의 \"data cannot be undefined\" 계열인지 확인 필요.</li>\n    <li>이 문서는 일정(schedule) 흐름만 읽었다. <code>coverLetterHooks.ts</code>, <code>interviewHooks.ts</code> 등은 같은 패턴이라는 것만 확인했고 개별 소비처는 읽지 않았다.</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/hooks/scheduleHooks.ts\"><code>frontend/src/hooks/scheduleHooks.ts</code></a></li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/instance.ts\"><code>frontend/src/api/instance.ts</code></a></li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/scheduleApi.ts\"><code>frontend/src/api/scheduleApi.ts</code></a></li>\n  </ul>\n  <footer>issue-explainer 스킬로 생성됨 · 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>\nEOF"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 313,
+        "cache_read_input_tokens": 38803,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 313
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "24d6f512-4fe8-4e1d-aaca-e2f2d2e6cc2b",
+    "timestamp": "2026-12-17T16:17:49.304Z",
+    "request_id": "req_011Ci7bgnKP6cNA1RVa56J9U",
+    "wire_tool_inputs": {
+      "toolu_01MiDTvp4Yxb5vct85y2VgbD": {
+        "command": "cd /home/runner/work/claude-pr-review-test/claude-pr-review-test && mkdir -p docs/issues && cat > docs/issues/hj05-api-204-no-content-error.html <<'EOF'\n<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>API가 204(내용 없음)로 응답하면 화면에서 에러가 나요</title>\n<style>\n  :root { --bg:#fff; --surface:#f6f7f9; --border:#e2e5ea; --text:#1d2330; --muted:#5d6675; --accent:#2f6feb; --accent-soft:#e8f0fe; --hot:#d1242f; --hot-soft:#fdecee; --guess:#9a6700; --guess-soft:#fff4d6; --code-bg:#f3f4f6; }\n  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --surface:#171b23; --border:#2a303b; --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea8fe; --accent-soft:#1b2a44; --hot:#ff6b6b; --hot-soft:#3a1d22; --guess:#e3b341; --guess-soft:#3a2f12; --code-bg:#1d222b; } }\n  * { box-sizing: border-box; }\n  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 -apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Pretendard\",sans-serif; }\n  main { max-width:920px; margin:0 auto; padding:32px 16px 64px; }\n  a { color:var(--accent); }\n  h1 { font-size:26px; line-height:1.3; margin:4px 0 8px; }\n  h2 { font-size:19px; margin:40px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); }\n  h3 { font-size:16px; margin:0 0 6px; }\n  .meta { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:4px 14px; }\n  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:12px 0; }\n  .card.hot { border-color:var(--hot); background:var(--hot-soft); }\n  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; vertical-align:middle; }\n  .badge.hot { color:var(--hot); background:var(--hot-soft); border:1px solid var(--hot); }\n  .badge.guess { color:var(--guess); background:var(--guess-soft); border:1px solid var(--guess); }\n  .badge.role { color:var(--accent); background:var(--accent-soft); }\n  dl { display:grid; grid-template-columns:96px 1fr; gap:6px 12px; margin:10px 0 0; }\n  dt { color:var(--muted); font-size:13px; } dd { margin:0; }\n  code { font:13px/1.5 ui-monospace,Menlo,monospace; background:var(--code-bg); padding:1px 5px; border-radius:4px; }\n  pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }\n  pre code { background:none; padding:0; display:block; }\n  .ln { color:var(--muted); user-select:none; display:inline-block; width:3ch; text-align:right; margin-right:12px; }\n  .diagram { overflow-x:auto; }\n  .diagram svg { display:block; margin:0 auto; max-width:100%; height:auto; }\n  .diagram svg text { fill:var(--text); font:13px -apple-system,\"Apple SD Gothic Neo\",sans-serif; }\n  .diagram .node rect { fill:var(--surface); stroke:var(--border); stroke-width:1.5; }\n  .diagram .node.hot rect { fill:var(--hot-soft); stroke:var(--hot); }\n  .diagram .edge { stroke:var(--muted); stroke-width:1.5; fill:none; }\n  .diagram .edge-label { fill:var(--muted); font-size:11px; }\n  ol.flow { list-style:none; counter-reset:step; padding:0; margin:12px 0; }\n  ol.flow li { counter-increment:step; position:relative; padding:8px 12px 8px 44px; border-left:2px solid var(--border); margin-left:14px; }\n  ol.flow li::before { content:counter(step); position:absolute; left:-15px; top:8px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13px; display:grid; place-items:center; }\n  ol.flow li.hot { border-left-color:var(--hot); }\n  ol.flow li.hot::before { background:var(--hot); color:#fff; }\n  footer { margin-top:48px; color:var(--muted); font-size:12px; }\n</style>\n</head>\n<body>\n<main>\n  <div class=\"meta\"><span>로컬 이슈 (번호 없음)</span><span>작성 기준 커밋 <code>b68cb36</code></span></div>\n  <h1>API가 204(내용 없음)로 응답하면 화면에서 에러가 나요</h1>\n\n  <h2>이슈 요약</h2>\n  <div class=\"card\"><p>백엔드가 본문 없이 204 No Content로 성공 응답을 주는 경우, 프론트에서 정상 처리되지 않고 에러로 취급되거나 화면이 깨진다고 한다. 기대 동작은 204도 정상 응답으로 처리되는 것이다. 어떤 API/화면인지는 이슈에 명시되어 있지 않다.</p></div>\n\n  <h2>연관 모듈 지도</h2>\n  <div class=\"card diagram\">\n    <svg viewBox=\"0 0 760 190\" role=\"img\" aria-label=\"모듈 관계도\">\n      <defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\" style=\"color:var(--muted)\"/></marker></defs>\n      <g class=\"node\"><rect x=\"10\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"85\" y=\"100\" text-anchor=\"middle\">instance.ts (axios)</text></g>\n      <path class=\"edge\" d=\"M160,95 L240,95\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"240\" y=\"70\" width=\"150\" height=\"50\" rx=\"8\"/><text x=\"315\" y=\"100\" text-anchor=\"middle\">scheduleApi.ts</text></g>\n      <path class=\"edge\" d=\"M390,95 L470,95\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node hot\"><rect x=\"470\" y=\"70\" width=\"140\" height=\"50\" rx=\"8\"/><text x=\"540\" y=\"100\" text-anchor=\"middle\">scheduleHooks.ts</text></g>\n      <path class=\"edge\" d=\"M610,95 L650,95\" marker-end=\"url(#arrow)\"/>\n      <g class=\"node\"><rect x=\"650\" y=\"70\" width=\"100\" height=\"50\" rx=\"8\"/><text x=\"700\" y=\"92\" text-anchor=\"middle\">Schedule</text><text x=\"700\" y=\"108\" text-anchor=\"middle\">Manager</text></g>\n    </svg>\n  </div>\n\n  <h2>모듈별 동작</h2>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/instance.ts</code> <span class=\"badge role\">axios 인스턴스</span></h3>\n    <dl>\n      <dt>역할</dt><dd><code>plainApi</code>, <code>authApi</code> 두 axios 인스턴스와 응답 인터셉터.</dd>\n      <dt>동작</dt><dd>성공 핸들러는 <code>(response) =&gt; response</code>로 그대로 통과시킨다. 에러 핸들러는 400/401/403/404/413/422만 분기하며 2xx(204 포함)에는 관여하지 않는다. axios 기본 <code>validateStatus</code>가 2xx를 성공으로 보므로 204가 인터셉터 때문에 에러가 되지는 않는다.</dd>\n      <dt>이슈 관계</dt><dd>204를 에러로 만드는 코드는 여기에서 발견되지 않았다. 204의 <code>response.data</code>는 보통 빈 문자열(<code>\"\"</code>)이다. <span class=\"badge guess\">추정</span></dd>\n    </dl>\n    <pre><code><span class=\"ln\">100</span>authApi.interceptors.response.use(\n<span class=\"ln\">101</span>  (response) =&gt; response,</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/instance.ts#L100-L101\">instance.ts:100-101</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/api.ts</code> <span class=\"badge role\">axios 인스턴스</span></h3>\n    <dl>\n      <dt>역할</dt><dd>또 다른 인스턴스 <code>api</code>. 구조는 instance.ts와 같고 성공 응답은 그대로 통과시킨다.</dd>\n      <dt>이슈 관계</dt><dd>2xx 처리 로직 없음. 401이면 <code>/login</code>으로 이동한다.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/api.ts#L13-L15\">api.ts:13-15</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/api/scheduleApi.ts</code> <span class=\"badge role\">API 래퍼</span></h3>\n    <dl>\n      <dt>역할</dt><dd>일정 API 호출 함수 모음. 응답 타입을 제네릭으로 선언한다 (예: <code>get&lt;getSchedulesResponse[]&gt;</code>).</dd>\n      <dt>이슈 관계</dt><dd>타입은 본문이 항상 있다고 가정한다. 204면 실제 값(<code>\"\"</code>)과 타입이 어긋난다. <code>deleteSchedule</code>, <code>patchScheduleStatus</code>는 타입이 없다.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/scheduleApi.ts#L20-L36\">scheduleApi.ts:20-36</a>\n  </div>\n\n  <div class=\"card hot\">\n    <h3><code>frontend/src/hooks/scheduleHooks.ts</code> <span class=\"badge role\">react-query 훅</span> <span class=\"badge hot\">이슈 지점</span></h3>\n    <dl>\n      <dt>역할</dt><dd>일정 조회(<code>useQuery</code>)와 생성·수정·상태변경·삭제(<code>useMutation</code>) 훅.</dd>\n      <dt>동작</dt><dd>대부분의 <code>queryFn</code>/<code>mutationFn</code>이 <code>return response.data</code>를 한다. 삭제만 <code>response.status</code>를 반환한다. 프로젝트의 react-query는 v5(^5.74.3)이고, v5에서는 <code>queryFn</code>이 <code>undefined</code>를 반환하면 에러로 처리된다. 204 응답의 <code>data</code>가 <code>undefined</code>가 되는 경로가 있다면 이 규칙에 걸린다. <span class=\"badge guess\">추정</span></dd>\n    </dl>\n    <pre><code><span class=\"ln\">28</span>export const useGetSchedules = () =&gt; {\n<span class=\"ln\">29</span>  return useQuery&lt;getSchedulesResponse[]&gt;({\n<span class=\"ln\">30</span>    queryKey: [\"schedules\"],\n<span class=\"ln\">31</span>    queryFn: async () =&gt; {\n<span class=\"ln\">32</span>      const response = await scheduleApi.getSchedules();\n<span class=\"ln\">33</span>      return response.data;</code></pre>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/hooks/scheduleHooks.ts#L28-L36\">scheduleHooks.ts:28-36</a>\n  </div>\n\n  <div class=\"card\">\n    <h3><code>frontend/src/pages/Mypage/components/ScheduleManager.tsx</code> <span class=\"badge role\">컴포넌트</span></h3>\n    <dl>\n      <dt>역할</dt><dd>훅을 사용하는 일정 관리 화면.</dd>\n      <dt>동작</dt><dd><code>mutate(..., { onSuccess })</code>는 mutation 반환값을 쓰지 않는다 (54, 70-73, 88-89, 119-120행). 그래서 본문 없는 204 mutation은 이 화면에서 영향이 없을 가능성이 높다.</dd>\n    </dl>\n    <a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/pages/Mypage/components/ScheduleManager.tsx#L31-L34\">ScheduleManager.tsx:31-34</a>\n  </div>\n\n  <h2>동작 흐름</h2>\n  <div class=\"card\">\n    <ol class=\"flow\">\n      <li>컴포넌트가 훅을 호출한다 (예: <code>useGetSchedules()</code>).</li>\n      <li><code>scheduleApi.*</code>가 <code>authApi</code>로 요청한다.</li>\n      <li>서버가 본문 없이 204를 반환한다.</li>\n      <li>axios는 2xx이므로 성공으로 처리하고, 성공 인터셉터는 그대로 통과시킨다. <code>response.data</code>는 보통 <code>\"\"</code>이다.</li>\n      <li class=\"hot\">훅이 <code>response.data</code>를 반환한다. 조회 훅이면 배열/객체 기대값 대신 빈 값이 캐시에 들어가고, 소비 컴포넌트에서 <code>.map</code> 등이 깨질 수 있다. <span class=\"badge guess\">추정</span> <span class=\"badge hot\">증상 가능 지점</span></li>\n    </ol>\n  </div>\n\n  <h2>이슈 발생 지점</h2>\n  <div class=\"card hot\">\n    <p><b>확인된 사실:</b> 인터셉터(<code>instance.ts</code>, <code>api.ts</code>)에는 204를 에러로 만드는 코드가 없다. 일정 mutation 소비처는 응답 본문을 쓰지 않는다. 훅들은 응답 본문 유무와 상관없이 <code>response.data</code>를 타입 검증 없이 반환한다.</p>\n    <p><b>추정:</b> 증상은 204를 반환하는 GET(조회) 엔드포인트에서 <code>\"\"</code>이 배열/객체 타입으로 흘러 들어가거나, 다른 훅 파일의 <code>return response.data</code> 패턴에서 생길 가능성이 크다. 이슈에 엔드포인트가 특정되어 있지 않아 코드만으로 확정할 수 없다. <span class=\"badge guess\">추정</span></p>\n  </div>\n\n  <h2>추가로 확인할 점</h2>\n  <ul>\n    <li>어느 엔드포인트가 204를 반환하는지, 그리고 어느 화면에서 깨지는지 (이슈에 없음).</li>\n    <li>실제 에러 메시지(콘솔/네트워크 탭). 인터셉터가 아닌 react-query의 \"data cannot be undefined\" 계열인지 확인 필요.</li>\n    <li>이 문서는 일정(schedule) 흐름만 읽었다. <code>coverLetterHooks.ts</code>, <code>interviewHooks.ts</code> 등은 같은 패턴이라는 것만 확인했고 개별 소비처는 읽지 않았다.</li>\n  </ul>\n\n  <h2>참고 파일</h2>\n  <ul>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/hooks/scheduleHooks.ts\"><code>frontend/src/hooks/scheduleHooks.ts</code></a></li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/instance.ts\"><code>frontend/src/api/instance.ts</code></a></li>\n    <li><a href=\"https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/scheduleApi.ts\"><code>frontend/src/api/scheduleApi.ts</code></a></li>\n  </ul>\n  <footer>issue-explainer 스킬로 생성됨 · 작성 시점 커밋의 코드를 기준으로 한다.</footer>\n</main>\n</body>\n</html>\nEOF"
+      }
+    }
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bgnRLKa1wvKj8u7Adm",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_015njj34kLxXQpwVn88L6yVM",
+          "name": "Write",
+          "input": {
+            "file_path": "/home/runner/work/_temp/cbm/manifest.json",
+            "content": "{ \"files\": [\"frontend/src/hooks/scheduleHooks.ts\", \"frontend/src/api/instance.ts\", \"frontend/src/api/api.ts\", \"frontend/src/api/scheduleApi.ts\", \"frontend/src/hooks/coverLetterHooks.ts\", \"frontend/src/hooks/interviewHooks.ts\", \"frontend/src/pages/Mypage/components/ScheduleManager.tsx\"] }\n"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 313,
+        "cache_read_input_tokens": 38803,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 313
+        },
+        "output_tokens": 3,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "aff196fb-eb0b-497b-913f-ddcfe2c6bae8",
+    "timestamp": "2026-12-17T16:17:50.274Z",
+    "request_id": "req_011Ci7bgnKP6cNA1RVa56J9U",
+    "wire_tool_inputs": {
+      "toolu_015njj34kLxXQpwVn88L6yVM": {
+        "file_path": "/home/runner/work/_temp/cbm/manifest.json",
+        "content": "{ \"files\": [\"frontend/src/hooks/scheduleHooks.ts\", \"frontend/src/api/instance.ts\", \"frontend/src/api/api.ts\", \"frontend/src/api/scheduleApi.ts\", \"frontend/src/hooks/coverLetterHooks.ts\", \"frontend/src/hooks/interviewHooks.ts\", \"frontend/src/pages/Mypage/components/ScheduleManager.tsx\"] }\n"
+      }
+    }
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_01MiDTvp4Yxb5vct85y2VgbD",
+          "type": "tool_result",
+          "content": "(Bash completed with no output)",
+          "is_error": false
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "69b7b844-1630-4b0b-91fb-155123d8f3de",
+    "timestamp": "2026-12-17T16:17:50.423Z",
+    "tool_use_result": {
+      "stdout": "",
+      "stderr": "",
+      "interrupted": false,
+      "isImage": false,
+      "noOutputExpected": true
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_01MiDTvp4Yxb5vct85y2VgbD",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "classifier"
+        }
+      }
+    ]
+  },
+  {
+    "type": "user",
+    "message": {
+      "role": "user",
+      "content": [
+        {
+          "tool_use_id": "toolu_015njj34kLxXQpwVn88L6yVM",
+          "type": "tool_result",
+          "content": "File created successfully at: /home/runner/work/_temp/cbm/manifest.json (file state is current in your context — no need to Read it back)"
+        }
+      ]
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "525a6944-4d95-4773-9a96-f94a5ee6e9c2",
+    "timestamp": "2026-12-17T16:17:50.431Z",
+    "tool_use_result": {
+      "type": "create",
+      "filePath": "/home/runner/work/_temp/cbm/manifest.json",
+      "content": "{ \"files\": [\"frontend/src/hooks/scheduleHooks.ts\", \"frontend/src/api/instance.ts\", \"frontend/src/api/api.ts\", \"frontend/src/api/scheduleApi.ts\", \"frontend/src/hooks/coverLetterHooks.ts\", \"frontend/src/hooks/interviewHooks.ts\", \"frontend/src/pages/Mypage/components/ScheduleManager.tsx\"] }\n",
+      "structuredPatch": [],
+      "originalFile": null,
+      "userModified": false
+    },
+    "tool_result_meta": [
+      {
+        "id": "toolu_015njj34kLxXQpwVn88L6yVM",
+        "permission_decision": {
+          "decision": "accept",
+          "source": "config",
+          "reason_type": "rule"
+        }
+      }
+    ]
+  },
+  {
+    "type": "assistant",
+    "message": {
+      "model": "claude-sonnet-5-5",
+      "id": "msg_011Ci7bjVUCYwwYTRqxzNSXj",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "설명 HTML과 `manifest.json`을 만들었습니다. 커밋과 push, 이슈 댓글(6단계)은 요청하신 대로 하지 않았습니다.\n\n- **설명 문서:** `docs/issues/hj05-api-204-no-content-error.html`\n- **manifest:** `/home/runner/work/_temp/cbm/manifest.json`에 파일 7개를 관련도 순으로 넣었습니다. 가장 앞은 `frontend/src/hooks/scheduleHooks.ts`입니다.\n\n**원인은 코드만으로 확정하지 못했습니다.**\n- **인터셉터:** `instance.ts`와 `api.ts`의 응답 인터셉터는 2xx를 그대로 통과시키고 에러 분기도 4xx만 다룹니다. 204를 에러로 만드는 코드는 찾지 못했습니다.\n- **일정 mutation:** `ScheduleManager.tsx`는 mutation의 반환 본문을 쓰지 않아, 본문 없는 204의 영향이 없을 가능성이 높습니다.\n- **조회 훅:** 훅들이 `response.data`를 검증 없이 반환합니다. 204를 주는 GET이 있으면 빈 값(`\"\"`)이 배열이나 객체 타입으로 흘러가 `.map` 등에서 깨질 수 있습니다. 이 부분은 문서에 \"추정\"으로 표시했습니다.\n- **미확인 범위:** 이슈에 엔드포인트와 화면이 없어 일정(schedule) 흐름만 읽었습니다. `coverLetterHooks.ts`, `interviewHooks.ts`는 같은 패턴이라는 것만 확인했고, 그 소비처는 읽지 않았습니다.\n\n어느 API가 204를 주는지와 실제 에러 메시지를 알면 원인을 좁힐 수 있습니다."
+        }
+      ],
+      "container": null,
+      "stop_reason": null,
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 6747,
+        "cache_read_input_tokens": 39116,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6747
+        },
+        "output_tokens": 665,
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "input_transformations": [],
+      "diagnostics": null,
+      "context_management": null
+    },
+    "parent_tool_use_id": null,
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "uuid": "0266e8eb-f920-4c8b-9aeb-d1ae5f3f816e",
+    "timestamp": "2026-12-17T16:17:55.375Z",
+    "request_id": "req_011Ci7bjVBqH8L1kJ737vP9W"
+  },
+  {
+    "type": "rate_limit_event",
+    "rate_limit_info": {
+      "status": "allowed",
+      "resetsAt": 1797531600,
+      "rateLimitType": "five_hour",
+      "overageStatus": "rejected",
+      "overageDisabledReason": "org_level_disabled",
+      "isUsingOverage": false,
+      "unifiedWindows": {
+        "five_hour": {
+          "utilization": 0.32,
+          "resetsAt": 1797531600,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.16,
+          "resetsAt": 1797764400,
+          "status": "allowed"
+        }
+      }
+    },
+    "uuid": "071538ad-8cfb-4363-bc47-ba1eefdd1f9d",
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "written_at": "2026-12-17T16:17:55.384Z"
+  },
+  {
+    "duration_api_ms": 56991,
+    "stop_reason": "end_turn",
+    "session_id": "c549a696-0093-4a89-ac91-2d87ec40feb6",
+    "total_cost_usd": 0.23802879999999996,
+    "usage": {
+      "input_tokens": 20,
+      "cache_creation_input_tokens": 30479,
+      "cache_read_input_tokens": 274844,
+      "output_tokens": 8841,
+      "output_tokens_details": {
+        "thinking_tokens": 230
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 30479,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 665,
+          "cache_read_input_tokens": 39116,
+          "cache_creation_input_tokens": 6747,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6747
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1654,
+        "outputTokens": 26,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0001784,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 8841,
+        "cacheReadInputTokens": 274844,
+        "cacheCreationInputTokens": 30479,
+        "webSearchRequests": 0,
+        "costUSD": 0.2378504,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 230,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 30479,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 15,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "설명 HTML과 `manifest.json`을 만들었습니다. 커밋과 push, 이슈 댓글(6단계)은 요청하신 대로 하지 않았습니다.\n\n- **설명 문서:** `docs/issues/hj05-api-204-no-content-error.html`\n- **manifest:** `/home/runner/work/_temp/cbm/manifest.json`에 파일 7개를 관련도 순으로 넣었습니다. 가장 앞은 `frontend/src/hooks/scheduleHooks.ts`입니다.\n\n**원인은 코드만으로 확정하지 못했습니다.**\n- **인터셉터:** `instance.ts`와 `api.ts`의 응답 인터셉터는 2xx를 그대로 통과시키고 에러 분기도 4xx만 다룹니다. 204를 에러로 만드는 코드는 찾지 못했습니다.\n- **일정 mutation:** `ScheduleManager.tsx`는 mutation의 반환 본문을 쓰지 않아, 본문 없는 204의 영향이 없을 가능성이 높습니다.\n- **조회 훅:** 훅들이 `response.data`를 검증 없이 반환합니다. 204를 주는 GET이 있으면 빈 값(`\"\"`)이 배열이나 객체 타입으로 흘러가 `.map` 등에서 깨질 수 있습니다. 이 부분은 문서에 \"추정\"으로 표시했습니다.\n- **미확인 범위:** 이슈에 엔드포인트와 화면이 없어 일정(schedule) 흐름만 읽었습니다. `coverLetterHooks.ts`, `interviewHooks.ts`는 같은 패턴이라는 것만 확인했고, 그 소비처는 읽지 않았습니다.\n\n어느 API가 204를 주는지와 실제 에러 메시지를 알면 원인을 좁힐 수 있습니다.",
+    "ttft_ms": 2659,
+    "type": "result",
+    "duration_ms": 57280,
+    "uuid": "653d2eae-6030-49a2-ad4e-d684c5e7eca7",
+    "ttft_stream_ms": 2422,
+    "time_to_request_ms": 392,
+    "first_content_frame_ms": 2422,
+    "queued_turn_count": 0,
+    "result_index": 0,
+    "model_usage_since_last_result": {
+      "claude-haiku-5-5": {
+        "inputTokens": 1654,
+        "outputTokens": 26,
+        "cacheReadInputTokens": 0,
+        "cacheCreationInputTokens": 0,
+        "webSearchRequests": 0,
+        "costUSD": 0.0001784,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 0,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 0,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      },
+      "claude-sonnet-5-5": {
+        "inputTokens": 20,
+        "outputTokens": 8841,
+        "cacheReadInputTokens": 274844,
+        "cacheCreationInputTokens": 30479,
+        "webSearchRequests": 0,
+        "costUSD": 0.2378504,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 230,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 30479,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "written_at": "2026-12-17T16:17:55.386Z"
+  }
+]

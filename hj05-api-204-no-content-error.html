@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API가 204(내용 없음)로 응답하면 화면에서 에러가 나요</title>
+<style>
+  :root { --bg:#fff; --surface:#f6f7f9; --border:#e2e5ea; --text:#1d2330; --muted:#5d6675; --accent:#2f6feb; --accent-soft:#e8f0fe; --hot:#d1242f; --hot-soft:#fdecee; --guess:#9a6700; --guess-soft:#fff4d6; --code-bg:#f3f4f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --surface:#171b23; --border:#2a303b; --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea8fe; --accent-soft:#1b2a44; --hot:#ff6b6b; --hot-soft:#3a1d22; --guess:#e3b341; --guess-soft:#3a2f12; --code-bg:#1d222b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif; }
+  main { max-width:920px; margin:0 auto; padding:32px 16px 64px; }
+  a { color:var(--accent); }
+  h1 { font-size:26px; line-height:1.3; margin:4px 0 8px; }
+  h2 { font-size:19px; margin:40px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  h3 { font-size:16px; margin:0 0 6px; }
+  .meta { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:12px 0; }
+  .card.hot { border-color:var(--hot); background:var(--hot-soft); }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; vertical-align:middle; }
+  .badge.hot { color:var(--hot); background:var(--hot-soft); border:1px solid var(--hot); }
+  .badge.guess { color:var(--guess); background:var(--guess-soft); border:1px solid var(--guess); }
+  .badge.role { color:var(--accent); background:var(--accent-soft); }
+  dl { display:grid; grid-template-columns:96px 1fr; gap:6px 12px; margin:10px 0 0; }
+  dt { color:var(--muted); font-size:13px; } dd { margin:0; }
+  code { font:13px/1.5 ui-monospace,Menlo,monospace; background:var(--code-bg); padding:1px 5px; border-radius:4px; }
+  pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }
+  pre code { background:none; padding:0; display:block; }
+  .ln { color:var(--muted); user-select:none; display:inline-block; width:3ch; text-align:right; margin-right:12px; }
+  .diagram { overflow-x:auto; }
+  .diagram svg { display:block; margin:0 auto; max-width:100%; height:auto; }
+  .diagram svg text { fill:var(--text); font:13px -apple-system,"Apple SD Gothic Neo",sans-serif; }
+  .diagram .node rect { fill:var(--surface); stroke:var(--border); stroke-width:1.5; }
+  .diagram .node.hot rect { fill:var(--hot-soft); stroke:var(--hot); }
+  .diagram .edge { stroke:var(--muted); stroke-width:1.5; fill:none; }
+  .diagram .edge-label { fill:var(--muted); font-size:11px; }
+  ol.flow { list-style:none; counter-reset:step; padding:0; margin:12px 0; }
+  ol.flow li { counter-increment:step; position:relative; padding:8px 12px 8px 44px; border-left:2px solid var(--border); margin-left:14px; }
+  ol.flow li::before { content:counter(step); position:absolute; left:-15px; top:8px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13px; display:grid; place-items:center; }
+  ol.flow li.hot { border-left-color:var(--hot); }
+  ol.flow li.hot::before { background:var(--hot); color:#fff; }
+  footer { margin-top:48px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta"><span>로컬 이슈 (번호 없음)</span><span>작성 기준 커밋 <code>b68cb36</code></span></div>
+  <h1>API가 204(내용 없음)로 응답하면 화면에서 에러가 나요</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card"><p>백엔드가 본문 없이 204 No Content로 성공 응답을 주는 경우, 프론트에서 정상 처리되지 않고 에러로 취급되거나 화면이 깨진다고 한다. 기대 동작은 204도 정상 응답으로 처리되는 것이다. 어떤 API/화면인지는 이슈에 명시되어 있지 않다.</p></div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 190" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="10" y="70" width="150" height="50" rx="8"/><text x="85" y="100" text-anchor="middle">instance.ts (axios)</text></g>
+      <path class="edge" d="M160,95 L240,95" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="240" y="70" width="150" height="50" rx="8"/><text x="315" y="100" text-anchor="middle">scheduleApi.ts</text></g>
+      <path class="edge" d="M390,95 L470,95" marker-end="url(#arrow)"/>
+      <g class="node hot"><rect x="470" y="70" width="140" height="50" rx="8"/><text x="540" y="100" text-anchor="middle">scheduleHooks.ts</text></g>
+      <path class="edge" d="M610,95 L650,95" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="650" y="70" width="100" height="50" rx="8"/><text x="700" y="92" text-anchor="middle">Schedule</text><text x="700" y="108" text-anchor="middle">Manager</text></g>
+    </svg>
+  </div>
+
+  <h2>모듈별 동작</h2>
+
+  <div class="card">
+    <h3><code>frontend/src/api/instance.ts</code> <span class="badge role">axios 인스턴스</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>plainApi</code>, <code>authApi</code> 두 axios 인스턴스와 응답 인터셉터.</dd>
+      <dt>동작</dt><dd>성공 핸들러는 <code>(response) =&gt; response</code>로 그대로 통과시킨다. 에러 핸들러는 400/401/403/404/413/422만 분기하며 2xx(204 포함)에는 관여하지 않는다. axios 기본 <code>validateStatus</code>가 2xx를 성공으로 보므로 204가 인터셉터 때문에 에러가 되지는 않는다.</dd>
+      <dt>이슈 관계</dt><dd>204를 에러로 만드는 코드는 여기에서 발견되지 않았다. 204의 <code>response.data</code>는 보통 빈 문자열(<code>""</code>)이다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">100</span>authApi.interceptors.response.use(
+<span class="ln">101</span>  (response) =&gt; response,</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/instance.ts#L100-L101">instance.ts:100-101</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/api/api.ts</code> <span class="badge role">axios 인스턴스</span></h3>
+    <dl>
+      <dt>역할</dt><dd>또 다른 인스턴스 <code>api</code>. 구조는 instance.ts와 같고 성공 응답은 그대로 통과시킨다.</dd>
+      <dt>이슈 관계</dt><dd>2xx 처리 로직 없음. 401이면 <code>/login</code>으로 이동한다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/api.ts#L13-L15">api.ts:13-15</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/api/scheduleApi.ts</code> <span class="badge role">API 래퍼</span></h3>
+    <dl>
+      <dt>역할</dt><dd>일정 API 호출 함수 모음. 응답 타입을 제네릭으로 선언한다 (예: <code>get&lt;getSchedulesResponse[]&gt;</code>).</dd>
+      <dt>이슈 관계</dt><dd>타입은 본문이 항상 있다고 가정한다. 204면 실제 값(<code>""</code>)과 타입이 어긋난다. <code>deleteSchedule</code>, <code>patchScheduleStatus</code>는 타입이 없다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/scheduleApi.ts#L20-L36">scheduleApi.ts:20-36</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>frontend/src/hooks/scheduleHooks.ts</code> <span class="badge role">react-query 훅</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>일정 조회(<code>useQuery</code>)와 생성·수정·상태변경·삭제(<code>useMutation</code>) 훅.</dd>
+      <dt>동작</dt><dd>대부분의 <code>queryFn</code>/<code>mutationFn</code>이 <code>return response.data</code>를 한다. 삭제만 <code>response.status</code>를 반환한다. 프로젝트의 react-query는 v5(^5.74.3)이고, v5에서는 <code>queryFn</code>이 <code>undefined</code>를 반환하면 에러로 처리된다. 204 응답의 <code>data</code>가 <code>undefined</code>가 되는 경로가 있다면 이 규칙에 걸린다. <span class="badge guess">추정</span></dd>
+    </dl>
+    <pre><code><span class="ln">28</span>export const useGetSchedules = () =&gt; {
+<span class="ln">29</span>  return useQuery&lt;getSchedulesResponse[]&gt;({
+<span class="ln">30</span>    queryKey: ["schedules"],
+<span class="ln">31</span>    queryFn: async () =&gt; {
+<span class="ln">32</span>      const response = await scheduleApi.getSchedules();
+<span class="ln">33</span>      return response.data;</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/hooks/scheduleHooks.ts#L28-L36">scheduleHooks.ts:28-36</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/pages/Mypage/components/ScheduleManager.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>훅을 사용하는 일정 관리 화면.</dd>
+      <dt>동작</dt><dd><code>mutate(..., { onSuccess })</code>는 mutation 반환값을 쓰지 않는다 (54, 70-73, 88-89, 119-120행). 그래서 본문 없는 204 mutation은 이 화면에서 영향이 없을 가능성이 높다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/pages/Mypage/components/ScheduleManager.tsx#L31-L34">ScheduleManager.tsx:31-34</a>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>컴포넌트가 훅을 호출한다 (예: <code>useGetSchedules()</code>).</li>
+      <li><code>scheduleApi.*</code>가 <code>authApi</code>로 요청한다.</li>
+      <li>서버가 본문 없이 204를 반환한다.</li>
+      <li>axios는 2xx이므로 성공으로 처리하고, 성공 인터셉터는 그대로 통과시킨다. <code>response.data</code>는 보통 <code>""</code>이다.</li>
+      <li class="hot">훅이 <code>response.data</code>를 반환한다. 조회 훅이면 배열/객체 기대값 대신 빈 값이 캐시에 들어가고, 소비 컴포넌트에서 <code>.map</code> 등이 깨질 수 있다. <span class="badge guess">추정</span> <span class="badge hot">증상 가능 지점</span></li>
+    </ol>
+  </div>
+
+  <h2>이슈 발생 지점</h2>
+  <div class="card hot">
+    <p><b>확인된 사실:</b> 인터셉터(<code>instance.ts</code>, <code>api.ts</code>)에는 204를 에러로 만드는 코드가 없다. 일정 mutation 소비처는 응답 본문을 쓰지 않는다. 훅들은 응답 본문 유무와 상관없이 <code>response.data</code>를 타입 검증 없이 반환한다.</p>
+    <p><b>추정:</b> 증상은 204를 반환하는 GET(조회) 엔드포인트에서 <code>""</code>이 배열/객체 타입으로 흘러 들어가거나, 다른 훅 파일의 <code>return response.data</code> 패턴에서 생길 가능성이 크다. 이슈에 엔드포인트가 특정되어 있지 않아 코드만으로 확정할 수 없다. <span class="badge guess">추정</span></p>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>어느 엔드포인트가 204를 반환하는지, 그리고 어느 화면에서 깨지는지 (이슈에 없음).</li>
+    <li>실제 에러 메시지(콘솔/네트워크 탭). 인터셉터가 아닌 react-query의 "data cannot be undefined" 계열인지 확인 필요.</li>
+    <li>이 문서는 일정(schedule) 흐름만 읽었다. <code>coverLetterHooks.ts</code>, <code>interviewHooks.ts</code> 등은 같은 패턴이라는 것만 확인했고 개별 소비처는 읽지 않았다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul>
+    <li><a href="https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/hooks/scheduleHooks.ts"><code>frontend/src/hooks/scheduleHooks.ts</code></a></li>
+    <li><a href="https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/instance.ts"><code>frontend/src/api/instance.ts</code></a></li>
+    <li><a href="https://github.com/kub938/hello-job/blob/b68cb36510dad19348ca8a4458f0e0dab06efb5d/frontend/src/api/scheduleApi.ts"><code>frontend/src/api/scheduleApi.ts</code></a></li>
+  </ul>
+  <footer>issue-explainer 스킬로 생성됨 · 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
