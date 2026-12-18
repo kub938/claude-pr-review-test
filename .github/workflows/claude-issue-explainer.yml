@@ -1,6 +1,9 @@
 name: Claude Issue Explainer
 
-# 이슈가 열리면
+# 이슈에 분석 대상 라벨(config.json 의 trigger_labels, 기본 bug · Improvement)이 붙으면
+#  - 이슈를 만들 때 라벨을 같이 붙여도 GitHub가 labeled 이벤트를 보내므로 labeled 하나로 두 경우를 다 잡는다
+#  - 이미 설명 문서가 있으면 건너뛴다 (라벨을 뗐다 다시 붙이거나 bug · Improvement 를 같이 붙여도 한 번만 실행)
+#  - 'explain' 라벨이나 수동 실행은 문서가 있어도 다시 만든다
 #  1) Claude가 issue-explainer 스킬로 설명 HTML(docs/issues/)과 예측 파일 목록(manifest)을 만든다
 #  2) HTML에 측정용 블록(열람 기록 · 피드백 투표)을 넣고 manifest를 측정 저장소로 보낸다
 #  3) main에 커밋 → GitHub Pages(main /docs)로 서비스 → 이슈에 Pages 링크와 요약 댓글
@@ -8,7 +11,7 @@ name: Claude Issue Explainer
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [labeled]
   workflow_dispatch:
     inputs:
       issue_number:
@@ -17,15 +20,13 @@ on:
 
 concurrency:
   group: claude-issue-explainer-${{ github.event.issue.number || inputs.issue_number }}
-  cancel-in-progress: true
+  # 같은 이슈에 라벨이 연달아 붙으면 앞 실행을 취소하지 않고 기다린다 → 뒤 실행은 중복 검사에서 건너뜀
+  cancel-in-progress: false
 
 jobs:
   explain:
-    # 이슈가 새로 열렸을 때, 기존 이슈에 'explain' 라벨을 붙였을 때, 수동 실행했을 때
-    if: >
-      github.event_name == 'workflow_dispatch' ||
-      github.event.action == 'opened' ||
-      github.event.label.name == 'explain'
+    # 라벨이 붙었을 때와 수동 실행했을 때만. 어떤 라벨인지는 아래 '실행 여부 판단' 단계에서 본다
+    if: github.event_name == 'workflow_dispatch' || github.event.action == 'labeled'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -43,10 +44,39 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: 실행 여부 판단
+        id: gate
+        env:
+          ADDED_LABEL: ${{ github.event.label.name }}
+        run: |
+          CONFIG=.github/codebase-map/config.json
+          LABEL="$(echo "$ADDED_LABEL" | tr '[:upper:]' '[:lower:]')"
+          RERUN="$(jq -r '.rerun_label // "explain"' "$CONFIG" | tr '[:upper:]' '[:lower:]')"
+
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ "$LABEL" = "$RERUN" ]; then
+            echo "수동 실행 또는 '$RERUN' 라벨 → 문서가 있어도 다시 생성"
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+
+          if ! jq -e --arg l "$LABEL" '(.trigger_labels // ["bug"]) | map(ascii_downcase) | index($l)' "$CONFIG" > /dev/null; then
+            echo "'$ADDED_LABEL' 라벨은 분석 대상이 아님 → 건너뜀"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+
+          if ls docs/issues/${ISSUE_NUMBER}-*.html > /dev/null 2>&1; then
+            echo "이슈 #${ISSUE_NUMBER} 설명 문서가 이미 있음 → 건너뜀 (다시 만들려면 '$RERUN' 라벨)"
+            echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+
+          echo "'$ADDED_LABEL' 라벨 → 분석 실행"
+          echo "run=true" >> "$GITHUB_OUTPUT"
+
       - name: 작업 폴더 준비
+        if: steps.gate.outputs.run == 'true'
         run: mkdir -p "$RUNNER_TEMP/cbm"
 
       - name: Generate issue explanation
+        if: steps.gate.outputs.run == 'true'
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -79,6 +109,7 @@ jobs:
             --add-dir ${{ runner.temp }}/cbm
 
       - name: 측정 블록 삽입 · manifest 전송
+        if: steps.gate.outputs.run == 'true'
         id: doc
         run: |
           KEY="$(jq -r .issue_key_prefix .github/codebase-map/config.json)${ISSUE_NUMBER}"
@@ -89,6 +120,7 @@ jobs:
           echo "### $KEY → $DOC" >> "$GITHUB_STEP_SUMMARY"
 
       - name: main에 커밋 · push
+        if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -103,6 +135,7 @@ jobs:
           echo "push 실패" && exit 1
 
       - name: 이슈에 Pages 링크 댓글
+        if: steps.gate.outputs.run == 'true'
         run: |
           BASE="$(jq -r .pages_base_url .github/codebase-map/config.json)"
           DOC="${{ steps.doc.outputs.path }}"
