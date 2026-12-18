@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 이동하면 새 페이지가 맨 위가 아니라 중간부터 보여요</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --border: #e2e5ea; --text: #1d2330; --muted: #5d6675;
+    --accent: #2f6feb; --accent-soft: #e8f0fe; --hot: #d1242f; --hot-soft: #fdecee;
+    --guess: #9a6700; --guess-soft: #fff4d6; --code-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1218; --surface: #171b23; --border: #2a303b; --text: #e6e9ef; --muted: #9aa3b2;
+      --accent: #6ea8fe; --accent-soft: #1b2a44; --hot: #ff6b6b; --hot-soft: #3a1d22;
+      --guess: #e3b341; --guess-soft: #3a2f12; --code-bg: #1d222b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 16px 64px; }
+  a { color: var(--accent); }
+  h1 { font-size: 26px; line-height: 1.3; margin: 4px 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+  .card.hot { border-color: var(--hot); background: var(--hot-soft); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+  .badge.hot { color: var(--hot); background: var(--hot-soft); border: 1px solid var(--hot); }
+  .badge.guess { color: var(--guess); background: var(--guess-soft); border: 1px solid var(--guess); }
+  .badge.role { color: var(--accent); background: var(--accent-soft); }
+  dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 0; }
+  code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
+  pre code { background: none; padding: 0; display: block; }
+  .ln { color: var(--muted); user-select: none; display: inline-block; width: 3ch; text-align: right; margin-right: 12px; }
+  .hl { background: var(--hot-soft); display: inline-block; width: 100%; }
+  .diagram { overflow-x: auto; }
+  .diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .diagram svg text { fill: var(--text); font: 13px -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .diagram .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+  .diagram .node.hot rect { fill: var(--hot-soft); stroke: var(--hot); }
+  .diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  .diagram .edge-label { fill: var(--muted); font-size: 11px; }
+  .legend { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--hot-soft); border: 1.5px solid var(--hot); }
+  ol.flow { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+  ol.flow li { counter-increment: step; position: relative; padding: 8px 12px 8px 44px; border-left: 2px solid var(--border); margin-left: 14px; }
+  ol.flow li::before { content: counter(step); position: absolute; left: -15px; top: 8px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+  ol.flow li.hot { border-left-color: var(--hot); }
+  ol.flow li.hot::before { background: var(--hot); color: #fff; }
+  ul.files { padding-left: 18px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span>이슈 HJ-11 (번호 없음)</span>
+    <span>작성 기준 커밋 <code>5e05a03</code></span>
+    <span>2026-12-18</span>
+  </div>
+  <h1>페이지를 이동하면 새 페이지가 맨 위가 아니라 중간부터 보여요</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <dl>
+      <dt>문제</dt><dd>긴 페이지에서 스크롤한 채 헤더 메뉴(예: 기업/직무분석 → 자기소개서)로 이동하면 새 페이지가 맨 위가 아니라 이전 스크롤 위치 근처에서 보인다. 모의 면접 연습 화면만 맨 위부터 보인다.</dd>
+      <dt>문제 원인</dt><dd>라우터(<code>createBrowserRouter</code>)를 쓰는데 이동 시 스크롤을 초기화하는 공통 코드가 없다. 레이아웃·<code>App</code>·<code>main.tsx</code> 어디에도 <code>ScrollRestoration</code>이나 <code>scrollTo</code>가 없고, <code>window.scrollTo(0, 0)</code>은 <a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/pages/Interview/pages/PracticeInterviewPage.tsx#L249-L251">PracticeInterviewPage.tsx:249-251</a> 한 곳에만 있다. 스크롤 컨테이너가 <code>window</code>(문서)라는 점은 레이아웃·CSS에서 내부 스크롤 영역이 없는 것으로 보아 맞다고 판단했다 <span class="badge guess">추정</span></dd>
+      <dt>결과</dt><dd>페이지를 옮길 때마다 사용자가 직접 위로 올려야 하고, 새 페이지 상단 내용을 놓칠 수 있다. 뒤로 가기 때 원래 위치 복원도 명시적으로 처리되는 곳이 없다.</dd>
+    </dl>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 250" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="10" y="20" width="130" height="46" rx="8"/><text x="75" y="48" text-anchor="middle">main.tsx</text></g>
+      <path class="edge" d="M140,43 L190,43" marker-end="url(#arrow)"/>
+      <g class="node hot"><rect x="190" y="20" width="170" height="46" rx="8"/><text x="275" y="48" text-anchor="middle">routes/routes.tsx</text></g>
+      <path class="edge" d="M360,43 L410,43" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="410" y="20" width="130" height="46" rx="8"/><text x="475" y="48" text-anchor="middle">App.tsx</text></g>
+      <path class="edge" d="M475,66 L475,110" marker-end="url(#arrow)"/>
+      <g class="node hot"><rect x="390" y="110" width="170" height="46" rx="8"/><text x="475" y="138" text-anchor="middle">DefaultLayout / Standard</text></g>
+      <path class="edge" d="M390,133 L330,133" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="190" y="110" width="140" height="46" rx="8"/><text x="260" y="138" text-anchor="middle">Header.tsx</text></g>
+      <text class="edge-label" x="360" y="125" text-anchor="middle">Link 클릭</text>
+      <path class="edge" d="M475,156 L475,200" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="390" y="200" width="170" height="40" rx="8"/><text x="475" y="225" text-anchor="middle">페이지 (Outlet)</text></g>
+      <path class="edge" d="M560,220 L600,220" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="600" y="198" width="150" height="44" rx="8"/><text x="675" y="224" text-anchor="middle" style="font-size:12px">PracticeInterviewPage</text></g>
+    </svg>
+    <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>사용자가 기업/직무분석 목록처럼 긴 페이지를 끝까지 스크롤한다 (<code>window</code> 스크롤 위치가 큼).</li>
+      <li>헤더의 <code>&lt;Link to="/cover-letter"&gt;</code>를 클릭한다 → react-router가 클라이언트 사이드로 이동한다.</li>
+      <li>라우터가 <code>lazy</code> 라우트를 로드하고 <code>DefaultLayout</code>의 <code>&lt;Outlet /&gt;</code> 내용만 교체한다. 헤더와 레이아웃은 유지된다.</li>
+      <li class="hot">이동 후 스크롤을 0으로 되돌리는 코드가 실행되지 않아 문서 높이가 허용하는 범위에서 이전 스크롤 위치가 유지된다. <span class="badge hot">증상 발생</span></li>
+      <li>예외: AI 모의 면접 <code>practice</code> 페이지는 마운트 시 <code>useEffect</code>로 <code>window.scrollTo(0, 0)</code>을 호출해 맨 위로 간다.</li>
+    </ol>
+  </div>
+
+  <h2>모듈별 상세 동작</h2>
+
+  <div class="card hot">
+    <h3><code>frontend/src/routes/routes.tsx</code> <span class="badge role">라우터</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>전체 라우트 트리를 정의하고 <code>RouterProvider</code>에 넘긴다. 모든 페이지 이동의 공통 진입점이다.</dd>
+      <dt>입력</dt><dd>URL 변경(Link 클릭, 뒤로 가기)</dd>
+      <dt>동작</dt><dd><code>/</code>의 <code>App</code> 아래에 <code>StandardLayout</code>, <code>DefaultLayout</code>, <code>BlankLayout</code> 그룹을 두고 각 페이지를 <code>lazy</code>로 로드한다.</dd>
+      <dt>출력</dt><dd>해당 레이아웃의 <code>Outlet</code>에 페이지 렌더</dd>
+      <dt>이슈 관계</dt><dd>스크롤 관련 설정이나 라우트가 없다. 이동 후 스크롤 처리를 둘 수 있는 공통 위치이지만 지금은 비어 있다.</dd>
+    </dl>
+    <pre><code><span class="ln">40</span>const router = createBrowserRouter([
+<span class="ln">41</span>  {
+<span class="ln">42</span>    path: "/",
+<span class="ln">43</span>    element: &lt;App /&gt;,
+<span class="ln">44</span>    errorElement: &lt;RouterErrorHandler /&gt;,</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/routes/routes.tsx#L40-L45">routes.tsx:40-45</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>frontend/src/components/layouts/DefaultLayout.tsx</code> <span class="badge role">레이아웃</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>헤더 + <code>main</code> + <code>Outlet</code> 구성. 기업/직무분석, 자기소개서, 면접 등 대부분의 페이지가 쓴다. <code>StandardLayout</code>(자기소개서 작성)도 구조가 같다.</dd>
+      <dt>입력</dt><dd>라우터가 주는 자식 라우트</dd>
+      <dt>동작</dt><dd>상태·effect 없이 <code>Header</code>와 <code>Outlet</code>만 렌더. 경로가 바뀌어도 레이아웃은 재마운트되지 않는다.</dd>
+      <dt>출력</dt><dd>고정 구조의 레이아웃</dd>
+      <dt>이슈 관계</dt><dd>경로 변경에 반응하는 스크롤 초기화 로직이 없다.</dd>
+    </dl>
+    <pre><code><span class="ln">6</span>&lt;Header /&gt;
+<span class="ln">7</span>&lt;main className="grow max-w-screen-xl mx-auto w-full"&gt;
+<span class="ln">8</span>  &lt;Outlet /&gt;
+<span class="ln">9</span>&lt;/main&gt;</code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/components/layouts/DefaultLayout.tsx#L4-L13">DefaultLayout.tsx:4-13</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/components/Common/Header.tsx</code> <span class="badge role">컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>상단 sticky 내비게이션. 이슈의 "헤더 메뉴"에 해당한다.</dd>
+      <dt>입력</dt><dd>현재 경로(<code>nowPath</code>), 로그인 상태</dd>
+      <dt>동작</dt><dd>react-router의 <code>Link</code>로 이동한다. 일반 링크라 스크롤 처리는 라우터에 맡겨진다.</dd>
+      <dt>출력</dt><dd>경로 이동</dd>
+      <dt>이슈 관계</dt><dd>이동 트리거일 뿐 스크롤을 건드리지 않는다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/components/Common/Header.tsx#L86-L110">Header.tsx:86-110</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/App.tsx</code> <span class="badge role">루트 컴포넌트</span></h3>
+    <dl>
+      <dt>역할</dt><dd>루트 라우트 요소. 로그인 확인, 로그인 알림, SSE 연결을 처리하고 <code>Outlet</code>과 <code>Toaster</code>를 렌더한다.</dd>
+      <dt>이슈 관계</dt><dd>경로 변경 시 스크롤을 다루는 코드가 없다. 이슈와는 이 부재를 확인하는 지점이다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/App.tsx#L52-L58">App.tsx:52-58</a>
+  </div>
+
+  <div class="card">
+    <h3><code>frontend/src/pages/Interview/pages/PracticeInterviewPage.tsx</code> <span class="badge role">페이지</span></h3>
+    <dl>
+      <dt>역할</dt><dd>모의 면접 연습 화면.</dd>
+      <dt>동작</dt><dd>마운트 시 한 번 <code>window.scrollTo(0, 0)</code>을 실행한다.</dd>
+      <dt>이슈 관계</dt><dd>이슈에서 "모의 면접 화면은 맨 위부터 보인다"는 이유로 보인다. 코드베이스에서 <code>scrollTo(0, 0)</code>이 쓰이는 유일한 페이지다. (<code>CoverLetter.tsx</code>의 <code>scrollTo</code>는 채팅 컨테이너용)</dd>
+    </dl>
+    <pre><code><span class="hl"><span class="ln">249</span>useEffect(() =&gt; {</span>
+<span class="hl"><span class="ln">250</span>  window.scrollTo(0, 0);</span>
+<span class="hl"><span class="ln">251</span>}, []);</span></code></pre>
+    <a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/pages/Interview/pages/PracticeInterviewPage.tsx#L249-L251">PracticeInterviewPage.tsx:249-251</a>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>이슈의 "모의 면접 화면"이 <code>practice</code> 페이지인지, 모의 면접 하위의 다른 화면(<code>select</code> 등)까지 포함하는지는 코드만으로 확정하지 못했다.</li>
+    <li>뒤로 가기 때 위치 복원: 브라우저 기본 복원이 lazy 로딩과 <code>Suspense</code> 때문에 동작하는지는 실제 브라우저에서 확인하지 않았다.</li>
+    <li>모달이나 내부 <code>overflow-auto</code> 영역이 따로 스크롤되는 화면은 <code>window</code> 스크롤과 별개다.</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/routes/routes.tsx"><code>frontend/src/routes/routes.tsx</code></a> — 라우트 트리</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/components/layouts/DefaultLayout.tsx"><code>frontend/src/components/layouts/DefaultLayout.tsx</code></a> — 공통 레이아웃</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/components/layouts/StandardLayout.tsx"><code>frontend/src/components/layouts/StandardLayout.tsx</code></a> — 자기소개서 작성 레이아웃</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/App.tsx"><code>frontend/src/App.tsx</code></a> — 루트 요소</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/components/Common/Header.tsx"><code>frontend/src/components/Common/Header.tsx</code></a> — 이동 링크</li>
+    <li><a href="https://github.com/kub938/hello-job/blob/5e05a030eef4a1353bde5c651481149c80ecbee3/frontend/src/pages/Interview/pages/PracticeInterviewPage.tsx"><code>frontend/src/pages/Interview/pages/PracticeInterviewPage.tsx</code></a> — 유일한 scrollTo 사용</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+</body>
+</html>
