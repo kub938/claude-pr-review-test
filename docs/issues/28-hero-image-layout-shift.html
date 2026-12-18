@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#28 첫 로딩 때 로고 이미지가 늦게 뜨면서 아래 내용이 밀려요</title>
+<style>
+  :root { --bg:#fff; --surface:#f6f7f9; --border:#e2e5ea; --text:#1d2330; --muted:#5d6675; --accent:#2f6feb; --accent-soft:#e8f0fe; --hot:#d1242f; --hot-soft:#fdecee; --guess:#9a6700; --guess-soft:#fff4d6; --code-bg:#f3f4f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --surface:#171b23; --border:#2a303b; --text:#e6e9ef; --muted:#9aa3b2; --accent:#6ea8fe; --accent-soft:#1b2a44; --hot:#ff6b6b; --hot-soft:#3a1d22; --guess:#e3b341; --guess-soft:#3a2f12; --code-bg:#1d222b; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",sans-serif; }
+  main { max-width:920px; margin:0 auto; padding:32px 16px 64px; }
+  a { color:var(--accent); }
+  h1 { font-size:26px; line-height:1.3; margin:4px 0 8px; }
+  h2 { font-size:19px; margin:40px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  h3 { font-size:16px; margin:0 0 6px; }
+  .meta { color:var(--muted); font-size:13px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:12px 0; }
+  .card.hot { border-color:var(--hot); background:var(--hot-soft); }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; vertical-align:middle; }
+  .badge.hot { color:var(--hot); background:var(--hot-soft); border:1px solid var(--hot); }
+  .badge.guess { color:var(--guess); background:var(--guess-soft); border:1px solid var(--guess); }
+  .badge.role { color:var(--accent); background:var(--accent-soft); }
+  dl { display:grid; grid-template-columns:96px 1fr; gap:6px 12px; margin:10px 0 0; }
+  dt { color:var(--muted); font-size:13px; } dd { margin:0; }
+  code { font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--code-bg); padding:1px 5px; border-radius:4px; }
+  pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }
+  pre code { background:none; padding:0; display:block; }
+  .ln { color:var(--muted); user-select:none; display:inline-block; width:3ch; text-align:right; margin-right:12px; }
+  .hl { background:var(--hot-soft); display:inline-block; width:100%; }
+  .diagram { overflow-x:auto; }
+  .diagram svg { display:block; margin:0 auto; max-width:100%; height:auto; }
+  .diagram svg text { fill:var(--text); font:13px -apple-system,"Apple SD Gothic Neo",sans-serif; }
+  .diagram .node rect { fill:var(--surface); stroke:var(--border); stroke-width:1.5; }
+  .diagram .node.hot rect { fill:var(--hot-soft); stroke:var(--hot); }
+  .diagram .edge { stroke:var(--muted); stroke-width:1.5; fill:none; }
+  .diagram .edge-label { fill:var(--muted); font-size:11px; }
+  ol.flow { list-style:none; counter-reset:step; padding:0; margin:12px 0; }
+  ol.flow li { counter-increment:step; position:relative; padding:8px 12px 8px 44px; border-left:2px solid var(--border); margin-left:14px; }
+  ol.flow li::before { content:counter(step); position:absolute; left:-15px; top:8px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:13px; display:grid; place-items:center; }
+  ol.flow li.hot { border-left-color:var(--hot); }
+  ol.flow li.hot::before { background:var(--hot); color:#fff; }
+  ul.files { padding-left:18px; }
+  footer { margin-top:48px; color:var(--muted); font-size:12px; }
+  @media (max-width:560px) { dl { grid-template-columns:1fr; } dt { margin-top:6px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">
+    <span><a href="https://github.com/kub938/claude-pr-review-test/issues/28">이슈 #28</a></span>
+    <span>작성 기준 커밋 <code>1e8dc55</code></span>
+    <span>2026-12-18</span>
+  </div>
+  <h1>첫 로딩 때 로고 이미지가 늦게 뜨면서 아래 내용이 밀려요</h1>
+
+  <h2>이슈 요약</h2>
+  <div class="card">
+    <p>느린 네트워크(Slow 4G)에서 메인 화면을 열면 상단 히어로 이미지(hero.png, React/Vite 로고)가 늦게 뜨고, 그때 아래 제목(<code>h1</code>)과 카운터 버튼이 아래로 밀립니다. Lighthouse에서 CLS 경고가 납니다. 기대 동작은 이미지가 로드되기 전에도 이미지 자리가 확보되어 있는 것입니다.</p>
+  </div>
+
+  <h2>연관 모듈 지도</h2>
+  <div class="card diagram">
+    <svg viewBox="0 0 760 210" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="10" y="80" width="130" height="50" rx="8"/><text x="75" y="110" text-anchor="middle">main.tsx</text></g>
+      <path class="edge" d="M140,105 L200,105" marker-end="url(#arrow)"/>
+      <g class="node hot"><rect x="200" y="80" width="150" height="50" rx="8"/><text x="275" y="110" text-anchor="middle">App.tsx (.hero)</text></g>
+      <path class="edge" d="M350,95 L430,50" marker-end="url(#arrow)"/>
+      <path class="edge" d="M350,105 L430,105" marker-end="url(#arrow)"/>
+      <path class="edge" d="M350,115 L430,160" marker-end="url(#arrow)"/>
+      <g class="node"><rect x="430" y="25" width="150" height="50" rx="8"/><text x="505" y="55" text-anchor="middle">App.css (.hero)</text></g>
+      <g class="node"><rect x="430" y="80" width="150" height="50" rx="8"/><text x="505" y="110" text-anchor="middle">index.css (#root)</text></g>
+      <g class="node"><rect x="430" y="135" width="150" height="50" rx="8"/><text x="505" y="165" text-anchor="middle">assets/*.png, *.svg</text></g>
+    </svg>
+  </div>
+
+  <h2>모듈별 동작</h2>
+  <div class="card hot">
+    <h3><code>src/App.tsx</code> <span class="badge role">컴포넌트</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>히어로 이미지 3장, 제목, 카운터 버튼을 렌더하는 단일 화면.</dd>
+      <dt>입력</dt><dd>버튼 클릭 → <code>setCount</code>.</dd>
+      <dt>동작</dt><dd>이미지는 import한 번들 URL을 <code>img src</code>로 사용. 첫 렌더에서 <code>&lt;img&gt;</code>가 DOM에 들어가고 브라우저가 비동기로 받아옵니다.</dd>
+      <dt>출력</dt><dd><code>.hero</code> 안에 <code>.base</code>(hero.png), <code>.framework</code>, <code>.vite</code> 이미지.</dd>
+      <dt>이슈 관계</dt><dd><code>.base</code>에만 <code>width</code>/<code>height</code> 속성이 있고 <code>.framework</code>, <code>.vite</code>에는 없습니다.</dd>
+    </dl>
+    <pre><code><span class="ln">13</span>&lt;div className="hero"&gt;
+<span class="hl"><span class="ln">14</span>  &lt;img src={heroImg} className="base" width="170" height="179" alt="" /&gt;</span>
+<span class="hl"><span class="ln">15</span>  &lt;img src={reactLogo} className="framework" alt="React logo" /&gt;</span>
+<span class="hl"><span class="ln">16</span>  &lt;img src={viteLogo} className="vite" alt="Vite logo" /&gt;</span>
+<span class="ln">17</span>&lt;/div&gt;</code></pre>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/1e8dc55473186afb20671a0ed9850cfd6e44e838/src/App.tsx#L13-L17">src/App.tsx:13-17</a>
+  </div>
+
+  <div class="card hot">
+    <h3><code>src/App.css</code> <span class="badge role">스타일</span> <span class="badge hot">이슈 지점</span></h3>
+    <dl>
+      <dt>역할</dt><dd>히어로 이미지의 겹침 배치와 크기 지정.</dd>
+      <dt>동작</dt><dd><code>.base</code>는 <code>position: relative; width: 170px</code>로 흐름 안에 있어 <code>.hero</code>의 높이를 결정합니다. <code>.framework</code>/<code>.vite</code>는 <code>position: absolute</code>라 레이아웃 높이에 기여하지 않습니다.</dd>
+      <dt>이슈 관계</dt><dd><code>.base</code>의 CSS에는 height가 없고(auto), 높이는 HTML <code>width/height</code> 속성이 만드는 종횡비(170:179)에 의존합니다. hero.png 실제 크기는 343×361(0.950)로 170/179(0.950)와 일치합니다.</dd>
+    </dl>
+    <pre><code><span class="ln">30</span>.base {
+<span class="hl"><span class="ln">31</span>  width: 170px;</span>
+<span class="ln">32</span>  position: relative;
+<span class="ln">33</span>  z-index: 0;
+<span class="ln">34</span>}
+<span class="ln">36</span>.framework, .vite { position: absolute; }</code></pre>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/1e8dc55473186afb20671a0ed9850cfd6e44e838/src/App.css#L20-L57">src/App.css:20-57</a>
+  </div>
+
+  <div class="card">
+    <h3><code>src/index.css</code> <span class="badge role">전역 스타일</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>#root</code>를 세로 flex 컨테이너(<code>min-height: 100svh</code>)로 만들고 <code>h1</code> 여백(<code>margin: 32px 0</code>)을 지정.</dd>
+      <dt>이슈 관계</dt><dd>히어로 아래 <code>h1</code>의 위치는 <code>.hero</code> 높이에 직접 좌우됩니다.</dd>
+    </dl>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/1e8dc55473186afb20671a0ed9850cfd6e44e838/src/index.css#L53-L82">src/index.css:53-82</a>
+  </div>
+
+  <div class="card">
+    <h3><code>src/main.tsx</code>, <code>index.html</code> <span class="badge role">진입점</span></h3>
+    <dl>
+      <dt>역할</dt><dd><code>index.html</code>의 빈 <code>#root</code>에 클라이언트 렌더링으로 <code>App</code>을 마운트.</dd>
+      <dt>이슈 관계</dt><dd>HTML에 이미지 태그가 없고 JS 실행 후에야 <code>&lt;img&gt;</code>가 생겨, 이미지 요청이 JS 로드 이후에 시작됩니다(preload 없음).</dd>
+    </dl>
+    <a href="https://github.com/kub938/claude-pr-review-test/blob/1e8dc55473186afb20671a0ed9850cfd6e44e838/src/main.tsx#L1-L10">src/main.tsx:1-10</a>
+  </div>
+
+  <h2>동작 흐름</h2>
+  <div class="card">
+    <ol class="flow">
+      <li>브라우저가 <code>index.html</code>(빈 <code>#root</code>)과 JS/CSS 번들을 받는다.</li>
+      <li><code>main.tsx</code>가 <code>App</code>을 렌더 → <code>.hero</code> 안에 <code>&lt;img&gt;</code> 3개 생성, 이미지 요청 시작.</li>
+      <li><code>.base</code>는 속성(170×179) 종횡비로 높이 약 179px을 먼저 확보한다. <code>.framework</code>/<code>.vite</code>는 absolute라 높이에 영향 없음.</li>
+      <li class="hot">이미지 로드 완료 시점에 아래 내용이 밀린다면 여기서 <code>.hero</code> 높이가 변한 것이다. <span class="badge hot">증상 발생</span> <span class="badge guess">추정</span></li>
+    </ol>
+  </div>
+
+  <h2>이슈 발생 지점</h2>
+  <div class="card hot">
+    <p><b>확인된 사실:</b> 코드상 <code>.hero</code>의 높이를 만드는 이미지는 <code>.base</code> 하나뿐이고, 여기엔 <code>width="170" height="179"</code>가 있으며 실제 파일 비율과 일치합니다. 따라서 최신 브라우저에서는 로드 전에도 약 179px이 예약될 것으로 보입니다. <code>.framework</code>/<code>.vite</code>는 absolute여서 이들의 로드가 레이아웃을 밀 수는 없습니다.</p>
+    <p><span class="badge guess">추정</span> 그럼에도 이동이 관측된다면 후보는 (1) <code>height</code> 속성의 종횡비 힌트가 <code>.base</code>의 CSS <code>width: 170px</code>와 함께 기대대로 적용되지 않는 경우, (2) 이미지 로드 후 JS/CSS 번들이 늦게 적용되어 <code>h1</code> 크기·<code>#root</code> flex 배치가 바뀌는 경우(클라이언트 렌더링이라 첫 페인트에 내용 자체가 없음), (3) 웹폰트가 아닌 system-ui지만 폰트 교체로 인한 이동 정도입니다. 코드만으로는 어느 쪽인지 확정할 수 없습니다.</p>
+  </div>
+
+  <h2>추가로 확인할 점</h2>
+  <ul>
+    <li>Lighthouse/Performance 패널의 Layout Shift 항목에서 실제로 이동하는 요소가 무엇인지(<code>h1</code>인지 버튼인지, 이동 시점이 이미지 로드인지 JS 렌더인지).</li>
+    <li>이슈의 "이미지가 늦게 뜬다"가 hero.png인지 react/vite 로고인지. 후자는 absolute라 코드상 밀림 원인이 되기 어렵습니다.</li>
+    <li>CLS가 이미지가 아닌 <code>#root</code> 비어 있음 → 렌더 후 콘텐츠 삽입 때문인 가능성(빈 <code>#root</code>의 높이는 0).</li>
+  </ul>
+
+  <h2>참고 파일</h2>
+  <ul class="files">
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/1e8dc55473186afb20671a0ed9850cfd6e44e838/src/App.tsx"><code>src/App.tsx</code></a> — 히어로 이미지 마크업</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/1e8dc55473186afb20671a0ed9850cfd6e44e838/src/App.css"><code>src/App.css</code></a> — <code>.hero</code>, <code>.base</code>, absolute 로고 스타일</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/1e8dc55473186afb20671a0ed9850cfd6e44e838/src/index.css"><code>src/index.css</code></a> — <code>#root</code>, <code>h1</code> 스타일</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/1e8dc55473186afb20671a0ed9850cfd6e44e838/index.html"><code>index.html</code></a> — 빈 <code>#root</code>, 이미지 preload 없음</li>
+  </ul>
+
+  <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
+</main>
+<!-- codebase-map:start -->
+<!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
+<!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
+<script type="application/json" id="codebase-map-manifest">{"issue": "GH-28", "generated_at": "2026-12-18T09:00:21+00:00", "files": ["src/App.tsx", "src/App.css", "src/index.css", "index.html", "src/main.tsx"]}</script>
+
+<!-- 2) 피드백 패널 -->
+<style>
+  #cbm-feedback { position: fixed; right: 16px; bottom: 16px; z-index: 2147483647;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fff; color: #1f2328; border: 1px solid #d0d7de; border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12); padding: 12px 14px; width: 260px; }
+  #cbm-feedback p { margin: 0 0 8px; font-weight: 600; }
+  #cbm-feedback .cbm-row { display: flex; gap: 6px; }
+  #cbm-feedback button { flex: 1; padding: 6px 4px; border: 1px solid #d0d7de; border-radius: 6px;
+    background: #f6f8fa; color: inherit; font: inherit; cursor: pointer; }
+  #cbm-feedback button:hover:not(:disabled) { background: #eaeef2; }
+  #cbm-feedback button:disabled { cursor: default; opacity: .55; }
+  #cbm-feedback button.cbm-picked { opacity: 1; border-color: #0969da; background: #ddf4ff; }
+  #cbm-feedback .cbm-msg { margin-top: 8px; color: #59636e; min-height: 1em; }
+  #cbm-feedback .cbm-close { position: absolute; top: 4px; right: 8px; border: 0; background: none;
+    flex: none; padding: 2px; color: #59636e; }
+</style>
+<div id="cbm-feedback" role="region" aria-label="분석 피드백">
+  <button class="cbm-close" type="button" aria-label="닫기">×</button>
+  <p>이 분석이 이슈 파악에 도움이 됐나요?</p>
+  <div class="cbm-row">
+    <button type="button" data-vote="helpful">도움됨</button>
+    <button type="button" data-vote="not_helpful">도움 안 됨</button>
+    <button type="button" data-vote="wrong">분석 오류</button>
+  </div>
+  <div class="cbm-msg" aria-live="polite"></div>
+</div>
+
+<!-- 3) 열람 기록 + 투표 전송 -->
+<script>
+(function () {
+  var SINK_URL = "https://script.google.com/macros/s/AKfycbwEH670ZwEqUj1yiK8wxKkR8IDyCQHqZ0qatUbkpeYvJRuqeRCFj1w81WFewfzZv-wo/exec";
+  var VIEWER_KEY = "codebase-map-viewer";
+  var LABELS = { helpful: "도움됨", not_helpful: "도움 안 됨", wrong: "분석 오류" };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function getViewer(ask) {
+    var v = store(VIEWER_KEY);
+    if (!v && ask) {
+      v = (window.prompt("측정용으로 GitHub 아이디를 입력해 주세요 (처음 한 번만 물어봐요)") || "").trim();
+      if (v) store(VIEWER_KEY, v);
+    }
+    return v;
+  }
+
+  var manifest;
+  try { manifest = JSON.parse(document.getElementById("codebase-map-manifest").textContent); } catch (e) { return; }
+  var issue = manifest.issue;
+  var voteKey = "codebase-map-vote:" + issue;
+
+  // --- 열람 기록 (실패해도 HTML 사용에는 영향 없음)
+  try {
+    var viewPayload = JSON.stringify({ type: "view", issue: issue, viewer: getViewer(true) || "unknown",
+                                       page: String(location.href).slice(0, 200) });
+    if (navigator.sendBeacon) navigator.sendBeacon(SINK_URL, new Blob([viewPayload], { type: "text/plain" }));
+    else fetch(SINK_URL, { method: "POST", mode: "no-cors", body: viewPayload });
+  } catch (e) {}
+
+  // --- 투표
+  var panel = document.getElementById("cbm-feedback");
+  var msg = panel.querySelector(".cbm-msg");
+  var buttons = panel.querySelectorAll("button[data-vote]");
+  panel.querySelector(".cbm-close").onclick = function () { panel.style.display = "none"; };
+
+  function lock(vote, text) {
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (buttons[i].getAttribute("data-vote") === vote) buttons[i].className = "cbm-picked";
+    }
+    msg.textContent = text;
+  }
+
+  var previous = store(voteKey);
+  if (previous) lock(previous, "이미 '" + (LABELS[previous] || previous) + "'(으)로 투표하셨어요.");
+
+  function send(vote) {
+    var viewer = getViewer(true);
+    if (!viewer) { msg.textContent = "GitHub 아이디가 있어야 투표할 수 있어요."; return; }
+    var reason = "";
+    if (vote === "wrong") {
+      reason = (window.prompt("어떤 부분이 틀렸나요? (선택, 비워도 돼요)") || "").trim().slice(0, 300);
+    }
+    lock(vote, "전송 중...");
+    // Content-Type을 지정하지 않으면 text/plain 단순 요청이라 CORS 사전 요청이 없다
+    fetch(SINK_URL, { method: "POST",
+                      body: JSON.stringify({ type: "vote", issue: issue, viewer: viewer, vote: vote, reason: reason }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res.ok) { store(voteKey, vote); lock(vote, "감사합니다! 투표가 기록됐어요."); }
+        else if (res.error === "already_voted") { store(voteKey, res.vote); lock(res.vote, "이미 '" + (LABELS[res.vote] || res.vote) + "'(으)로 투표하셨어요."); }
+        else { unlock("전송 실패: " + res.error); }
+      })
+      .catch(function () { unlock("전송에 실패했어요. 잠시 후 다시 눌러 주세요."); });
+  }
+
+  function unlock(text) {
+    for (var i = 0; i < buttons.length; i++) { buttons[i].disabled = false; buttons[i].className = ""; }
+    msg.textContent = text;
+  }
+
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function () { send(this.getAttribute("data-vote")); };
+  }
+})();
+</script>
+<!-- codebase-map:end -->
+</body>
+</html>
