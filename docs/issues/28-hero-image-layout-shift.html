@@ -35,6 +35,8 @@
   dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 10px 0 0; }
   dt { color: var(--muted); font-size: 13px; }
   dd { margin: 0; }
+  dd ol, dd ul { margin: 0; padding-left: 20px; }
+  dd li + li { margin-top: 4px; }
   code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
   pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; margin: 10px 0; }
   pre code { background: none; padding: 0; display: block; }
@@ -64,120 +66,116 @@
 <main>
   <div class="meta">
     <span><a href="https://github.com/kub938/claude-pr-review-test/issues/28">이슈 #28</a></span>
-    <span>작성 기준 커밋 <code>ab39ffe</code></span>
+    <span>작성 기준 커밋 <code>0b65b24</code></span>
     <span>2026-12-18</span>
   </div>
   <h1>첫 로딩 때 로고 이미지가 늦게 뜨면서 아래 내용이 밀려요</h1>
 
   <h2>이슈 요약</h2>
   <div class="card">
+    <!-- 세 항목 모두 1~3문장. 수정안은 쓰지 않는다.
+         문제: 기대 동작과 실제 동작의 차이, 재현 조건 (이슈 본문 기준)
+         문제 원인: 코드상 어디서, 왜 그렇게 동작하는지. 핵심 위치는 경로:라인 링크. 확인 못 한 부분은 추정 배지
+           원인이 하나면 문장, 여러 단계로 이어지면 <ol>, 독립 원인이 여러 개면 <ul>. 예:
+           <dd><ol><li>... <a href="...">경로:라인</a></li><li>...</li></ol></dd>
+         결과: 그 원인 때문에 사용자·데이터·시스템에 실제로 생기는 영향 -->
     <dl>
-      <dt>문제</dt><dd>느린 네트워크(Slow 4G)에서 첫 화면을 열면 상단 이미지가 늦게 뜨고, 그 아래 제목·카운터 버튼이 한 번 아래로 밀립니다. Lighthouse에서 CLS 경고가 나옵니다. 이미지 자리가 미리 잡혀 있기를 기대합니다.</dd>
-      <dt>문제 원인</dt><dd>히어로 영역 <a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/App.tsx#L13-L17"><code>src/App.tsx:13-17</code></a>에서 <code>.base</code>(hero.png)만 <code>width/height</code> 속성이 있고, react·vite 로고는 속성이 없지만 <a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/App.css#L36-L56"><code>src/App.css:36-56</code></a>에서 <code>position: absolute</code>라 높이에 기여하지 않습니다. 따라서 코드상 이미지 로드가 높이를 바꾸는 경로는 확인되지 않았고, 실제 이동 요소는 <code>#root</code>가 JS 실행 전까지 비어 있는 CSR 구조(<a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/index.html#L9-L10"><code>index.html:9-10</code></a>) 또는 <a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/App.css#L114-L116"><code>src/App.css:114-116</code></a>의 <code>.logo</code>(height만 지정) 같은 곳일 수 있습니다. <span class="badge guess">추정</span></dd>
-      <dt>결과</dt><dd>느린 회선에서 첫 화면이 단계적으로 그려지며 레이아웃 이동이 생겨 Lighthouse CLS 점수가 나빠지고, 사용자가 버튼을 누르려는 순간 위치가 바뀌어 오클릭할 수 있습니다. <span class="badge guess">추정</span></dd>
+      <dt>문제</dt><dd>느린 네트워크(Slow 4G)에서 메인 화면을 열면 상단 이미지가 늦게 뜨면서 아래 제목과 카운터 버튼이 한 번 아래로 밀리고, Lighthouse에서 CLS 경고가 납니다. 기대 동작은 이미지가 뜨기 전에도 자리가 잡혀 있는 것입니다.</dd>
+      <dt>문제 원인</dt><dd><ul>
+        <li>히어로의 메인 이미지 <code>.base</code>는 <code>width="170" height="179"</code> 속성이 있어 로드 전에도 자리가 예약되는 것으로 보입니다 (<a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/App.tsx#L14"><code>src/App.tsx:14</code></a>). hero.png 원본 비율(343×361)과도 맞습니다.</li>
+        <li>react·vite 로고는 <code>position: absolute</code>라 로드돼도 <code>.hero</code> 높이를 바꾸지 못합니다 (<a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/App.css#L36-L39"><code>src/App.css:36-39</code></a>).</li>
+        <li>그래서 이미지 때문에 위쪽 내용이 밀리는 경로는 코드에서 확인되지 않았습니다. 실제로 이동하는 요소와 시점은 브라우저 측정이 필요합니다 <span class="badge guess">추정</span></li>
+        <li>후보 1: 빈 <code>#root</code>를 받고 JS 실행 후에야 <code>App</code>이 그려지는 CSR 구조라, 이미지가 아니라 첫 렌더 자체가 이동으로 잡혔을 수 있습니다 (<a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/index.html#L10"><code>index.html:10</code></a>, <a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/main.tsx#L6-L10"><code>src/main.tsx:6-10</code></a>) <span class="badge guess">추정</span></li>
+        <li>후보 2: 하단 문서 링크의 <code>.logo</code>는 높이만 지정하고 너비·height 속성이 없어 로드 시 링크 폭이 변합니다 (<a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/App.tsx#L45"><code>src/App.tsx:45</code></a>, <a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/App.css#L114-L116"><code>src/App.css:114-116</code></a>) <span class="badge guess">추정</span></li>
+      </ul></dd>
+      <dt>결과</dt><dd>느린 회선에서 화면이 단계적으로 그려지며 레이아웃이 이동해 CLS 점수가 나빠지고, 이동 중 클릭 위치가 어긋날 수 있습니다 <span class="badge guess">추정</span></dd>
     </dl>
   </div>
 
   <h2>연관 모듈 지도</h2>
   <div class="card diagram">
-    <svg viewBox="0 0 760 250" role="img" aria-label="모듈 관계도">
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
-<g class="node"><rect x="10" y="20" width="150" height="50" rx="8"/><text x="85" y="50" text-anchor="middle">index.html</text></g>
-<g class="node"><rect x="10" y="100" width="150" height="50" rx="8"/><text x="85" y="130" text-anchor="middle">src/main.tsx</text></g>
-<g class="node"><rect x="10" y="180" width="150" height="50" rx="8"/><text x="85" y="210" text-anchor="middle">src/index.css</text></g>
-<path class="edge" d="M85,70 L85,100" marker-end="url(#arrow)"/>
-<g class="node"><rect x="230" y="100" width="150" height="50" rx="8"/><text x="305" y="130" text-anchor="middle">src/App.tsx</text></g>
-<path class="edge" d="M160,125 L230,125" marker-end="url(#arrow)"/><text class="edge-label" x="195" y="118" text-anchor="middle">render</text>
-<g class="node hot"><rect x="470" y="30" width="160" height="50" rx="8"/><text x="550" y="60" text-anchor="middle">.hero (App.css)</text></g>
-<path class="edge" d="M380,115 L470,60" marker-end="url(#arrow)"/><text class="edge-label" x="410" y="75">className</text>
-<g class="node"><rect x="470" y="110" width="160" height="50" rx="8"/><text x="550" y="140" text-anchor="middle">h1 / .counter 영역</text></g>
-<path class="edge" d="M380,125 L470,135" marker-end="url(#arrow)"/>
-<g class="node"><rect x="470" y="190" width="160" height="50" rx="8"/><text x="550" y="220" text-anchor="middle">assets/*.png, *.svg</text></g>
-<path class="edge" d="M380,140 L470,205" marker-end="url(#arrow)"/><text class="edge-label" x="400" y="190">import</text>
-<path class="edge" d="M160,205 L470,215" marker-end="url(#arrow)" stroke-dasharray="4 3"/><text class="edge-label" x="250" y="228">#root flex·h1 여백</text>
-</svg>
+    <svg viewBox="0 0 760 230" role="img" aria-label="모듈 관계도">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <g class="node"><rect x="20" y="20" width="150" height="46" rx="8"/><text x="95" y="48" text-anchor="middle">index.html</text></g>
+      <g class="node"><rect x="20" y="95" width="150" height="46" rx="8"/><text x="95" y="123" text-anchor="middle">main.tsx</text></g>
+      <g class="node hot"><rect x="260" y="95" width="150" height="46" rx="8"/><text x="335" y="123" text-anchor="middle">App.tsx</text></g>
+      <g class="node"><rect x="520" y="20" width="150" height="46" rx="8"/><text x="595" y="48" text-anchor="middle">App.css</text></g>
+      <g class="node"><rect x="520" y="95" width="150" height="46" rx="8"/><text x="595" y="123" text-anchor="middle">index.css</text></g>
+      <g class="node"><rect x="520" y="170" width="150" height="46" rx="8"/><text x="595" y="198" text-anchor="middle">assets/*.png, *.svg</text></g>
+      <path class="edge" d="M95,66 L95,95" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="140" y="84" text-anchor="middle">script</text>
+      <path class="edge" d="M170,118 L260,118" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="215" y="111" text-anchor="middle">render</text>
+      <path class="edge" d="M410,105 L520,50" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="470" y="66" text-anchor="middle">import</text>
+      <path class="edge" d="M410,200 L520,193" marker-end="url(#arrow)" style="display:none"/>
+      <path class="edge" d="M410,130 L520,190" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="458" y="170" text-anchor="middle">import</text>
+      <path class="edge" d="M170,125 C300,235 450,235 520,125" marker-end="url(#arrow)"/>
+      <text class="edge-label" x="345" y="218" text-anchor="middle">import</text>
+    </svg>
     <div class="legend"><span class="swatch"></span>빨간색 칸 = 이슈 발생 지점</div>
   </div>
 
   <h2>동작 흐름</h2>
   <div class="card">
     <ol class="flow">
-      <li>브라우저가 <code>index.html</code>을 받는다. <code>#root</code>는 비어 있고 <code>main.tsx</code> 모듈 스크립트만 있다.</li>
-      <li>스크립트·CSS 번들이 도착하면 <code>createRoot(...).render(&lt;App /&gt;)</code>가 실행된다.</li>
-      <li><code>App</code>이 <code>&lt;img&gt;</code> 3개를 DOM에 넣고, 이때 비로소 이미지 요청이 시작된다.</li>
-      <li><code>.base</code>는 <code>width:170px</code>(CSS) + <code>height="179"</code>(속성)로 자리가 잡힌다. 로고 둘은 absolute라 흐름에서 빠진다.</li>
-      <li class="hot">이미지가 늦게 도착하는 동안 <code>.hero</code> 높이가 달라지는 지점이 있다면 여기서 제목·버튼이 밀린다. <span class="badge hot">증상 발생</span> <span class="badge guess">추정</span></li>
-      <li>이미지 디코딩이 끝나면 화면이 완성된다.</li>
+      <li>사용자가 느린 네트워크에서 메인 화면을 연다. 서버는 빈 <code>&lt;div id="root"&gt;</code>가 든 HTML을 준다.</li>
+      <li>JS 번들을 내려받아 <code>createRoot(...).render(&lt;App /&gt;)</code>가 실행된다.</li>
+      <li><code>App</code>이 한 번에 제목·카운터·하단 섹션과 <code>&lt;img&gt;</code> 3개를 DOM에 넣고, 이미지 요청이 시작된다.</li>
+      <li><code>.base</code>는 width/height 속성으로 170×179 자리를 먼저 확보하고, 로고 둘은 absolute라 자리를 차지하지 않는다.</li>
+      <li class="hot">이미지가 도착하는 시점에 제목·카운터가 아래로 밀린다고 보고된다. 코드상 이 이동의 원인 요소는 확인되지 않았다 <span class="badge hot">증상 발생</span> <span class="badge guess">추정</span></li>
     </ol>
   </div>
 
   <h2>모듈별 상세 동작</h2>
   <div class="card hot">
     <h3><code>src/App.tsx</code> <span class="badge role">컴포넌트</span> <span class="badge hot">이슈 지점</span></h3>
-    <dl>
-      <dt>역할</dt><dd>히어로 이미지 3장, 제목, 카운터 버튼을 렌더한다.</dd>
-      <dt>입력</dt><dd>없음(props 없음). 상태는 <code>count</code> 하나.</dd>
-      <dt>동작</dt><dd>첫 렌더에서 정적 JSX를 반환한다. 이미지는 import한 URL을 <code>src</code>로 쓴다.</dd>
-      <dt>출력</dt><dd><code>.hero</code> 안 이미지 3개, 그 아래 <code>h1</code>·<code>p</code>·버튼.</dd>
-      <dt>이슈 관계</dt><dd><code>.base</code>만 크기 속성이 있고 react/vite 로고에는 없다. 로고는 absolute라 직접적인 밀림 원인은 아니다. <span class="badge guess">추정</span></dd>
-    </dl>
-    <pre><code><span class="ln">14</span>&lt;img src={heroImg} className="base" width="170" height="179" alt="" /&gt;
-<span class="ln">15</span>&lt;img src={reactLogo} className="framework" alt="React logo" /&gt;
-<span class="ln">16</span>&lt;img src={viteLogo} className="vite" alt="Vite logo" /&gt;</code></pre>
-    <a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/App.tsx#L13-L17"><code>src/App.tsx:13-17</code></a>
+    <dl><dt>역할</dt><dd>히어로 이미지 3장, 제목, 카운터, 하단 링크 섹션을 렌더한다.</dd><dt>입력</dt><dd>없음 (내부 상태 <code>count</code>만)</dd><dt>동작</dt><dd>첫 렌더에서 <code>&lt;img&gt;</code>들을 한꺼번에 생성한다. 메인 이미지만 width/height 속성이 있다.</dd><dt>출력</dt><dd>히어로 → 제목 → 카운터 순의 DOM</dd><dt>이슈 관계</dt><dd>이슈 증상이 보이는 영역. 이미지 3장 중 2장은 크기 속성이 없다(둘 다 absolute라 직접 영향은 확인 안 됨) <span class="badge guess">추정</span></dd></dl>
+    <pre><code><span class="ln">13</span>&lt;div className="hero"&gt;
+<span class="hl"><span class="ln">14</span>  &lt;img src={heroImg} className="base" width="170" height="179" alt="" /&gt;</span>
+<span class="ln">15</span>  &lt;img src={reactLogo} className="framework" alt="React logo" /&gt;
+<span class="ln">16</span>  &lt;img src={viteLogo} className="vite" alt="Vite logo" /&gt;
+<span class="ln">17</span>&lt;/div&gt;</code></pre>
   </div>
-  <div class="card hot">
+  <a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/App.tsx#L13-L17"><code>src/App.tsx:13-17</code></a>
+<div class="card hot">
     <h3><code>src/App.css</code> <span class="badge role">스타일</span> <span class="badge hot">이슈 지점</span></h3>
-    <dl>
-      <dt>역할</dt><dd><code>.hero</code> 겹침 배치와 <code>#center</code> 세로 flex 레이아웃.</dd>
-      <dt>동작</dt><dd><code>.hero</code>는 relative. <code>.base</code>는 relative + <code>width:170px</code>, 높이는 CSS 지정 없이 <code>height="179"</code> 속성을 따른다(원본 343×361과 비율 거의 동일). <code>.framework</code>/<code>.vite</code>는 absolute + 고정 height.</dd>
-      <dt>출력</dt><dd><code>.hero</code> 높이 ≈ 179px. <code>#center</code>의 <code>gap</code>으로 아래 요소 위치가 결정된다.</dd>
-      <dt>이슈 관계</dt><dd>높이는 <code>.base</code>의 속성값에만 의존한다. 속성이 없거나 CSS가 <code>height:auto</code>로 덮어쓰면 로드 전 높이가 0이 되어 밀림이 생긴다. 현재는 속성이 있어 예약될 것으로 보인다. <span class="badge guess">추정</span></dd>
-    </dl>
+    <dl><dt>역할</dt><dd><code>.hero</code> 겹침 배치와 로고 변형을 정의한다.</dd><dt>입력</dt><dd><code>.hero</code> 안의 <code>.base</code>, <code>.framework</code>, <code>.vite</code></dd><dt>동작</dt><dd><code>.base</code>는 relative + 너비 170px, 높이는 auto(속성의 종횡비로 계산). 로고 둘은 absolute.</dd><dt>출력</dt><dd><code>.hero</code> 높이 ≈ 179px</dd><dt>이슈 관계</dt><dd><code>.hero</code> 높이를 <code>.base</code>만 결정하므로 이론상 이미지 로드로 높이가 변하지 않는다. 그런데도 이동이 보고된 이유는 미확인 <span class="badge guess">추정</span></dd></dl>
     <pre><code><span class="ln">30</span>.base {
 <span class="ln">31</span>  width: 170px;
 <span class="ln">32</span>  position: relative;
 <span class="ln">33</span>  z-index: 0;
 <span class="ln">34</span>}</code></pre>
-    <a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/App.css#L20-L57"><code>src/App.css:20-57</code></a>
   </div>
-  <div class="card">
+  <a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/App.css#L20-L57"><code>src/App.css:20-57</code></a>
+<div class="card">
     <h3><code>src/index.css</code> <span class="badge role">전역 스타일</span></h3>
-    <dl>
-      <dt>역할</dt><dd><code>#root</code> flex 컬럼, <code>h1</code> 크기·여백.</dd>
-      <dt>동작</dt><dd><code>h1</code>은 56px, 위아래 margin 32px. 폰트는 시스템 폰트라 웹폰트 교체로 인한 이동은 없다.</dd>
-      <dt>이슈 관계</dt><dd><code>h1</code> 위치가 <code>.hero</code> 높이에 의존한다. <a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/index.css#L53-L63"><code>src/index.css:53-63</code></a>, <a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/index.css#L76-L84"><code>src/index.css:76-84</code></a></dd>
-    </dl>
+    <dl><dt>역할</dt><dd><code>#root</code> 레이아웃과 <code>h1</code> 여백 등 전역 스타일.</dd><dt>입력</dt><dd>없음</dd><dt>동작</dt><dd><code>#root</code>는 flex column, <code>min-height: 100svh</code>. <code>h1</code>은 위아래 32px 여백.</dd><dt>출력</dt><dd>제목 위치가 <code>.hero</code> 바로 아래로 결정됨</dd><dt>이슈 관계</dt><dd>제목·카운터가 밀린다면 위쪽 <code>.hero</code> 높이나 상위 컨테이너 변화에 의존한다.</dd></dl>
   </div>
-  <div class="card">
-    <h3><code>index.html</code> · <code>src/main.tsx</code> <span class="badge role">진입점</span></h3>
-    <dl>
-      <dt>역할</dt><dd>빈 <code>#root</code>를 두고 JS가 <code>App</code>을 렌더한다(StrictMode).</dd>
-      <dt>이슈 관계</dt><dd>이미지 요청이 JS 실행 이후에야 시작되어 느린 네트워크에서 첫 페인트와 이미지 도착 사이 간격이 길어진다. <a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/main.tsx#L6-L10"><code>src/main.tsx:6-10</code></a></dd>
-    </dl>
+  <a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/index.css#L53-L63"><code>src/index.css:53-63</code></a>
+<div class="card">
+    <h3><code>index.html / src/main.tsx</code> <span class="badge role">진입점</span></h3>
+    <dl><dt>역할</dt><dd>빈 <code>#root</code>를 두고 JS가 실행된 뒤 <code>App</code>을 마운트한다.</dd><dt>입력</dt><dd>번들 JS</dd><dt>동작</dt><dd><code>createRoot(...).render(&lt;StrictMode&gt;&lt;App /&gt;)</code></dd><dt>출력</dt><dd>첫 페인트 이후 한꺼번에 나타나는 콘텐츠</dd><dt>이슈 관계</dt><dd>첫 화면이 비어 있다가 채워지는 구조라 CLS 측정에 잡힐 수 있다 <span class="badge guess">추정</span></dd></dl>
   </div>
-  <div class="card">
-    <h3><code>src/assets/*</code> <span class="badge role">정적 자산</span></h3>
-    <dl>
-      <dt>역할</dt><dd>hero.png(343×361), react.svg(viewBox 256×228), vite.svg(77×47).</dd>
-      <dt>이슈 관계</dt><dd>Vite는 작은 자산만 data URI로 인라인하므로 큰 파일은 별도 요청이 되어 늦게 도착할 수 있다. <span class="badge guess">추정</span></dd>
-    </dl>
-  </div>
+  <a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/index.html#L10"><code>index.html:10</code></a> · <a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/main.tsx#L6-L10"><code>src/main.tsx:6-10</code></a>
 
   <h2>추가로 확인할 점</h2>
+  <!-- 코드만으로 확인하지 못한 것, 재현 환경 의존 요소, 열린 질문. 없으면 섹션 삭제. -->
   <ul>
-    <li>DevTools Performance의 Layout Shift 항목이나 Lighthouse 리포트에서 실제로 이동한 요소가 무엇인지. 코드만으로는 <code>.hero</code> 이미지가 원인이라고 확정되지 않습니다.</li>
-    <li>하단 <code>#next-steps</code>의 <code>.logo</code>(<a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/App.tsx#L45"><code>src/App.tsx:45</code></a>)는 height만 지정되어 로드 시 링크 너비가 변할 수 있습니다.</li>
-    <li>JS 실행 전 빈 화면에서 전체가 한꺼번에 나타나는 것이 CLS로 집계되는지.</li>
+    <li>DevTools Performance 패널 또는 Lighthouse의 "Layout shift culprits"로 실제로 이동한 요소와 이동 시점을 확인해야 합니다.</li>
+    <li>캐시를 비운 상태에서 이미지 요청만 차단했을 때도 이동이 재현되는지 보면 이미지 원인인지 CSR 첫 렌더 원인인지 가를 수 있습니다.</li>
+    <li>하단 <code>.logo</code>(vite.svg)의 너비 변화가 보고된 "상단" 이동과 같은 현상인지 확인이 필요합니다.</li>
   </ul>
 
   <h2>참고 파일</h2>
   <ul class="files">
-    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/App.tsx"><code>src/App.tsx</code></a> — 히어로 이미지 마크업</li>
-    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/App.css"><code>src/App.css</code></a> — <code>.hero</code> 배치</li>
-    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/index.css"><code>src/index.css</code></a> — <code>#root</code>, <code>h1</code></li>
-    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/index.html"><code>index.html</code></a> — 빈 <code>#root</code></li>
-    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/ab39ffe5ad584869fb2a65b712dc98ed76639161/src/main.tsx"><code>src/main.tsx</code></a> — 렌더 진입점</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/App.tsx"><code>src/App.tsx</code></a> — 히어로 이미지·제목·카운터 마크업</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/App.css"><code>src/App.css</code></a> — .hero 겹침 배치</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/index.css"><code>src/index.css</code></a> — #root, h1 전역 스타일</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/index.html"><code>index.html</code></a> — 빈 #root 진입점</li>
+    <li><a href="https://github.com/kub938/claude-pr-review-test/blob/0b65b24b32648b9e059a67c82fe3d852d3e48328/src/main.tsx"><code>src/main.tsx</code></a> — React 마운트</li>
   </ul>
 
   <footer>issue-explainer 스킬로 생성됨 · 이 문서는 작성 시점 커밋의 코드를 기준으로 한다.</footer>
@@ -185,7 +183,7 @@
 <!-- codebase-map:start -->
 <!-- codebase-map: 측정용 블록 (inject_snippet.py가 자동 삽입, 직접 수정하지 말 것) -->
 <!-- 1) manifest: HTML이 "고칠 곳"이라고 판단한 파일 목록 (관련도 높은 순, 저장소 루트 기준 상대 경로) -->
-<script type="application/json" id="codebase-map-manifest">{"issue": "GH-28", "generated_at": "2026-12-18T09:55:07+00:00", "files": ["src/App.css", "src/App.tsx", "index.html", "src/index.css", "src/main.tsx", "vite.config.ts"]}</script>
+<script type="application/json" id="codebase-map-manifest">{"issue": "GH-28", "generated_at": "2026-12-18T10:06:34+00:00", "files": ["src/App.tsx", "src/App.css", "src/index.css", "index.html", "src/main.tsx", "vite.config.ts"]}</script>
 
 <!-- 2) 피드백 패널 -->
 <style>
